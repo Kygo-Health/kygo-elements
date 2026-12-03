@@ -1266,7 +1266,7 @@ class CaloriesInAnything extends HTMLElement {
               </div>
               <div class="kband-actions">
                 <kygo-cta compact slug="calories-early" surface="tool"
-                  note="Free plan available on web or in the app. Cancel anytime."></kygo-cta>
+                  note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
               </div>
             </div>
           </div>
@@ -1280,11 +1280,11 @@ class CaloriesInAnything extends HTMLElement {
               <p>Kygo connects your meals with sleep, HRV, and recovery data from Oura, Fitbit, Garmin & Apple Watch to reveal which foods help you perform best.</p>
               <div class="cta-buttons">
                 <kygo-cta theme="green" slug="calories-footer" surface="tool"
-                  note="Free plan available on web or in the app. No card to start. Cancel anytime."></kygo-cta>
+                  note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
               </div>
               <div class="cta-features">
-                <span class="cta-feature"><span class="cta-check">${Icons.check}</span> Free forever plan</span>
-                <span class="cta-feature"><span class="cta-check">${Icons.check}</span> Syncs with 4+ wearables</span>
+                <span class="cta-feature"><span class="cta-check">${Icons.check}</span> 3-day free trial</span>
+                <span class="cta-feature"><span class="cta-check">${Icons.check}</span> Syncs with 7 wearables</span>
                 <span class="cta-feature"><span class="cta-check">${Icons.check}</span> AI food logging</span>
               </div>
             </div>
@@ -1327,7 +1327,7 @@ class CaloriesInAnything extends HTMLElement {
               ${this.renderFaqItem(1, "What info does each scan include?", "Every scan returns calories, six macronutrients (protein, carbs, fat, fiber, sugar, sodium), a 1\u201310 health score, key vitamins and minerals with % daily value, dietary tags like <strong>High Protein</strong> or <strong>Heart Healthy</strong>, and actionable health insights specific to that food.")}
               ${this.renderFaqItem(2, "What photo formats are supported?", "JPG, PNG, WebP, and HEIC (iPhone photos). You can upload from your camera roll, take a photo directly, or drag and drop. Images are compressed client-side before analysis\u2014your original photo never leaves your device.")}
               ${this.renderFaqItem(3, "How does this connect to the Kygo app?", "This scanner gives you instant one-off nutrition checks. The <a href=\"https://www.kygo.app\" target=\"_blank\">Kygo app</a> takes it further\u2014log meals daily and connect your wearable (Oura, Apple Watch, Fitbit, Garmin, Whoop, or Health Connect) to discover how specific foods affect your sleep, HRV, energy, and recovery over time.")}
-              ${this.renderFaqItem(4, "Is there a daily limit?", `You get ${this.dailyLimit} free scans per day with no sign-up required. The Kygo app includes unlimited AI-powered food logging along with wearable correlations and a free forever plan.`)}
+              ${this.renderFaqItem(4, "Is there a daily limit?", `You get ${this.dailyLimit} free scans per day with no sign-up required. The Kygo app includes unlimited AI-powered food logging and wearable correlations. Try it free for 3 days.`)}
               ${this.renderFaqItem(5, "What if I scan something that isn't food?", "The AI will detect non-food items and let you know. You'll see a notice that the image doesn't appear to be food, along with a prompt to try again with a meal photo.")}
             </div>
           </div>

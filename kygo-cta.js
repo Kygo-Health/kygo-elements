@@ -575,7 +575,7 @@ class KygoCta extends HTMLElement {
   render() {
     const platform = this._platform();
     const hook = this._getSetting('hook', '');
-    const note = this._getSetting('note', 'Free plan available on web or in the app. No card to start. Cancel anytime.');
+    const note = this._getSetting('note', '3-day free trial, then $34.99/year. Cancel anytime.');
     // light = on white, dark = on the navy card, green = on a Kygo-green card
     // (there the filled button has to go white, or it disappears into the card).
     const themeName = String(this._getSetting('theme', 'light')).toLowerCase();

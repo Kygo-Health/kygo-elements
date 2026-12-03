@@ -830,7 +830,7 @@
               <p class="kicker">Kygo app</p>
               <h2 id="cta-heading">${heading}</h2>
               <kygo-cta theme="dark" align="left" slug="${slug}" surface="blog" hook="${hook}"
-                note="7-day free trial. Free plan on web or in the app. Cancel anytime."></kygo-cta>
+                note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
             </div>
             <div class="phone-crop" aria-hidden="true"><div class="phone"><div class="scr">
               <div class="notch"></div>
@@ -877,7 +877,7 @@
         'See how your food affects your <span class="hl">sleep, energy, and recovery</span>';
       const sub = this.getAttribute('subheading') ||
         'Kygo connects your wearable data with AI-powered nutrition tracking, then surfaces the personal correlations between what you eat and how you sleep, recover, and perform.';
-      const pill = this.getAttribute('pill-text') || 'Free 7-Day Trial';
+      const pill = this.getAttribute('pill-text') || '3-Day Free Trial';
       const hook = (this.getAttribute('hook') ||
         'Keep reading, then let your own data answer the same question for you.').replace(/"/g, '&quot;');
       const slug = postSlug(this, 'mid');
@@ -961,7 +961,7 @@
           <h3>${heading}</h3>
           <p>${sub}</p>
           <kygo-cta theme="dark" slug="${slug}" surface="blog" hook="${hook}"
-            note="Free plan available on web or in the app. Save 58% on yearly. Cancel anytime."></kygo-cta>
+            note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
         </aside>
       `;
     }

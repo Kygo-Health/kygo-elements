@@ -900,13 +900,13 @@ class KygoPicks extends HTMLElement {
     return `
       <div class="kc-card animate-on-scroll" id="get-the-app">
         <div class="kc-left">
-          <span class="kc-pill"><span class="kc-dot"></span> Free 7-day trial</span>
+          <span class="kc-pill"><span class="kc-dot"></span> 3-day free trial</span>
           <h3 class="kc-h">See which of these actually <span>moves your numbers.</span></h3>
           <p class="kc-p">Kygo connects to your wearable and cross-checks your sleep, HRV and recovery against what you actually eat, take and do.</p>
         </div>
         <div class="kc-right">
           <kygo-cta theme="dark" slug="best-wearables" surface="tool" content="mid" hook="Already wearing one? See what actually moves your sleep and HRV, with your own data behind it."
-            note="Start with a free 7-day trial. Save 58% on yearly. Cancel anytime."></kygo-cta>
+            note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
         </div>
       </div>`;
   }

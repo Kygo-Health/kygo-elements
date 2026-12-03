@@ -582,10 +582,6 @@ class KygoContactSection extends HTMLElement {
                 </h3>
                 <div class="faq-list">
                   <div class="faq-item">
-                    <div class="faq-question">Is Kygo really free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-                    <div class="faq-answer"><div class="faq-answer-content"><p>Yes, there's a free tier that's free forever. It includes voice, barcode, and text logging, all wearable connections, health trends, and macro/micronutrient tracking, plus 5 AI photo scans a month.</p><p>Pro adds food-body insights, supplement tracking, unlimited photo logging, a daily factor spotlight, and nutrition write-back to Apple Health &amp; Health Connect. Upgrade anytime.</p></div></div>
-                  </div>
-                  <div class="faq-item">
                     <div class="faq-question">How is Kygo different from MyFitnessPal?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
                     <div class="faq-answer"><div class="faq-answer-content"><p>MyFitnessPal tracks calories for weight loss. Kygo shows you how food affects your sleep, HRV, energy, and recovery.</p><p>We correlate your nutrition with wearable data to find patterns unique to YOUR body.</p></div></div>
                   </div>

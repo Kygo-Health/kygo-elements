@@ -111,7 +111,7 @@ day 14, etc.).
 
 ## Free vs. Pro
 
-- **Free:** voice / barcode / text logging, nutrition import, wearable syncing, full macro +
+- **Free (legacy, pre-Dec 2026 accounts only; not offered to new users):** voice / barcode / text logging, nutrition import, wearable syncing, full macro +
   micronutrient tracking, water, weight, and Quick-Add — plus **5 AI photo scans per
   calendar month** (photo logging is metered, not locked; only the exhausted state paywalls).
   All read paths to already-logged data are always free.
@@ -120,13 +120,12 @@ day 14, etc.).
   & Health Connect**, personalized recommendations from the **"Kygo Advisor,"** factor pinning, and
   experiment tracking.
 
-> Grandfathered accounts keep unlimited photo scans and write-back for free. Pricing: **$9.99/mo**;
-> yearly **$49.99 in the iOS/Android apps** (App Store / Google Play billing, 58% less than monthly)
-> or **$39.99 on the web** at app.kygo.app (Stripe; Pro bought on the web also unlocks the apps on
-> the same account); **$99.99 once for lifetime**. The price is *not* the same on web and app —
-> never write that it is. The trial-vs-discount A/B test has ended: **every new user
-> now gets a 7-day free trial of the yearly plan**, so marketing copy can say so, e.g. "7-day free
-> trial. Save 58% on yearly. Cancel anytime." (don't state the dollar price in CTA notes) (live on `kygo-hrv-factors`).
+> **Pricing (Dec 2026):** no free plan for new accounts. Kygo is free to download and starts with a
+> **3-day free trial, then $34.99/year**; monthly ($9.99) and lifetime ($99.99 once) are also
+> available. Lead with the annual plan and the trial; never put "free trial" next to monthly.
+> Accounts created before the change keep the features that were free when they signed up
+> (and grandfathered accounts keep unlimited photo scans and write-back). CTA note:
+> "3-day free trial, then $34.99/year. Cancel anytime."
 
 ## Settings & support
 
@@ -150,6 +149,5 @@ day 14, etc.).
 - **Supported wearables/sources:** Oura, Apple Health, Health Connect, Fitbit, Garmin, WHOOP, Polar.
 - **Nutrition data sources:** Nutritionix (dietitian verified, primary), Edamam, USDA, Open Food Facts (barcodes), + AI photo/voice estimate.
 - **Core differentiator:** food↔body-performance correlations (sleep, HRV, readiness, stress, energy).
-- **Monetization:** freemium — free logging/syncing/tracking (photo logging metered at 5 AI scans/mo);
-  Pro ($9.99/mo; $49.99/yr in the apps or $39.99/yr on the web, 7-day trial on yearly; $99.99 lifetime) unlocks insights, unlimited photo logging, daily spotlight, nutrition write-back, and the advisor.
+- **Monetization:** subscription — 3-day free trial, then $34.99/yr; $9.99/mo and $99.99 lifetime also available. Pre-change accounts keep what was free at signup.
 - **"Kygo Advisor":** the Pro personalized-recommendation feature name.

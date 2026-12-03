@@ -1337,7 +1337,7 @@ class KygoBlog extends HTMLElement {
                 </div>
                 <div class="kband-actions">
                   <kygo-cta compact slug="blog-mid" surface="blog"
-                    note="Free plan available on web or in the app. Cancel anytime."></kygo-cta>
+                    note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
                 </div>
               </div>
             </div>
@@ -1354,12 +1354,12 @@ class KygoBlog extends HTMLElement {
       <section class="final-cta">
         <div class="container">
           <div class="kygo-cta-card animate-on-scroll">
-            <div class="cta-pill"><span class="dot"></span> Free 7-Day Trial</div>
+            <div class="cta-pill"><span class="dot"></span> 3-Day Free Trial</div>
             <h2>Research talks averages. <span>Your body doesn't.</span></h2>
             <p>Kygo cross-checks your own wearable data against what you eat, train, and sleep, so you see what's actually true for you.</p>
             <div class="cta-buttons">
               <kygo-cta theme="dark" slug="blog-footer" surface="blog"
-                note="Free plan available on web or in the app. No card to start. Cancel anytime."></kygo-cta>
+                note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
             </div>
             <div class="cta-works">
               <span>Works with</span>
