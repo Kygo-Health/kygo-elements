@@ -548,6 +548,6 @@ postMessage/structured clone, which can't serialize functions).
    plumbing already covered by the click listener or not conversion-relevant.
 3. **`page_view` is the only built-in pageview** — SPA-style route changes on Wix won't refire it;
    each component page is a full load so this is generally fine.
-4. No consent/CMP gating is present for GA4 in `kygo-tracking.js`; GA loads immediately when
+4. **Resolved 2026-12-18:** GA4 is consent gated by the Kygo Consent Banner, the only loader of `kygo-tracking.js` live (outside Europe it runs until opt-out; in Europe only after opt-in). Original note: No consent/CMP gating is present for GA4 in `kygo-tracking.js`; GA loads immediately when
    `data-ga-id` is set. Confirm this matches the site's privacy/cookie policy. (The Reddit Pixel
    *is* gated on Wix advertising consent, since 2026-11-02.)

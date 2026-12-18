@@ -18,7 +18,7 @@
 | 1 | Head | **Custom** | Google Fonts `preconnect` + stylesheet (`DM Sans`, `Space Grotesk`) |
 | 2 | Head | **JSON-LD Structured Data** | `SoftwareApplication` schema (standalone) |
 | 3 | Head | **Homepage JSON-LD Schema** | `@graph`: `Organization` + `SoftwareApplication` + `WebSite` |
-| 4 | Head | **Kygo GA4 Tracking** | loads `kygo-tracking.js` with `data-ga-id` |
+| 4 | Head | **Kygo GA4 Tracking** | **NOT LIVE (checked 2026-12-18).** `kygo-tracking.js` is loaded only by the consent banner (block 7). |
 | 5 | Body – start | **Kygo Custom Header** | fixed nav bar (logo, links, iOS/Android CTAs, mobile menu) |
 | 6 | Body – end | **Kygo Custom Footer** | dark footer (brand, socials, link columns, CTAs, legal disclaimer) |
 | 7 | Body – end | **Kygo Promo Card Sizing** (NOT YET INSTALLED as of 2026-10-25; ESSENTIAL, all pages, load on each page) | sizes the blog promo card iframes (Kygo Picks, report card) to their content from `{kygo:'promo', type:'height'}` messages; tracks nothing, so it runs without consent. Source: `docs/wix-snippets/promo-card-bridge.html`. Card clicks are filed by `kygo-tracking.js` (`gate_blog`, `cta_click` related_tool_click), which the **Kygo Consent Banner** embed loads after analytics consent |
@@ -149,6 +149,8 @@ These are the repo-wide canonical values (see `internal-and-app-store-links.md`,
 ```
 
 ## Block 4 — Head: GA4 tracking (`Kygo GA4 Tracking`)
+
+> **Not live (checked 2026-12-18 on /, /tools/hrv-factors, /blog).** The consent banner (block 7, `loadAnalytics`) is the only loader of `kygo-tracking.js`. Do not re-add this block: it would load GA4 twice and before consent in Europe. The `kygo-inline-subscribe.js` loader below was not found live either.
 
 ```html
 <script src="https://kygo-health.github.io/kygo-elements/kygo-tracking.js" data-ga-id="G-P2224N75KY"></script>
