@@ -6,6 +6,8 @@ Guidance for working in this repo. Read this before editing or creating componen
 
 @~/kygo-hub/KYGO.md
 
+**No hub text above (cloud chats)?** Look for a `kygo-hub` folder next to this repo, else run `git clone https://github.com/Robzud/kygo-hub.git ~/kygo-hub`. Then read its `KYGO.md` and follow its Hub rules. If the clone is refused, tell Ryan the hub repo is not attached to this session; do not guess hub facts.
+
 ## Tracking source of truth
 
 `~/kygo-hub/tracking/` is the single place that records how Kygo tracks visitors, installs, signups, trials and revenue (this repo, Wix, Tenjin, GA4, RevenueCat, Mixpanel): `README.md` (index, who owns which number), `attribution.md` (website tracking map, Tenjin campaign ids, Reddit measurement, gaps), `events.md` (every event on every surface), `mismatches.md`. Read it before changing any link, tag, campaign, event or data pull, and after a change update the file it touches and its change log, then commit in `~/kygo-hub`. The old Claude Doc "Kygo Tracking & Attribution" is frozen (moved 2026-12-18). The repo docs below say how the code does it.
