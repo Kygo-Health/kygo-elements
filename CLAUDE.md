@@ -74,8 +74,9 @@ and an Android campaign in Tenjin under the **Website** account and add one row.
 (Ryan, 2026-12-20): an iPhone goes to the App Store, an Android phone to Play (with a small "Or use
 it on the web" link), and a computer gets the **"Get Kygo" popup** (`kygo-get.js`, loaded on
 computers only): a QR code plus "Continue on the web". The QR holds `https://www.kygo.app/scan?…`,
-a **Wix redirect to `get.html`** in this repo, which forwards the phone to its store through the same
-Tenjin links (`creative_name=qr-<slug>`, or the paid campaign's own tags). Any link with
+a **Wix redirect to the backend function `get_scan`** (`velo/http-functions.js`), which sends the phone
+straight to its store (no page in between; only a non-phone falls back to `get.html`) through the same
+Tenjin links. Its `SCAN_LINKS` copies `CAMPAIGN_STORE_LINKS`: add a paid campaign in both (`creative_name=qr-<slug>`, or the paid campaign's own tags). Any link with
 `data-destination="popup"` opens the popup; its href is the web app, the fallback until the file has
 loaded. A button inside a blog iframe asks the page to open it (`popup?` / `popup-ready` / `popup-open` messages in `kygo-cta.js`). It fires Mixpanel `cta_clicked` `{slug, surface, destination}` (`popup` when the popup opens,
 then `web` if they carry on there), mirrors it as a `kygo-cta-click` CustomEvent, and

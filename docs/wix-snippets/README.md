@@ -32,7 +32,10 @@ submit shows the retry error and no GA4 event fires.
 Each block shows one button for the visitor's device: an iPhone goes to the App Store, an Android
 phone to Play (each with a small "Or use it on the web"), and a computer opens the "Get Kygo" popup
 (`kygo-get.js`; the link itself is the web app, so it still works if the popup file does not load).
-The QR in the popup needs a Wix redirect `/scan` to `https://kygo-health.github.io/kygo-elements/get.html`.
+The QR holds `kygo.app/scan`, a Wix redirect to `/_functions/scan` (`get_scan` in `velo/http-functions.js`, live
+2026-12-20), which sends a phone straight to its store. Only a device that is not clearly a phone (an iPad calls
+itself a Mac) still goes through `get.html`. **`SCAN_LINKS` there copies the store links in `kygo-cta.js`
+(`CAMPAIGN_STORE_LINKS`, `REDDIT_ORGANIC_STORE_LINKS`): a new campaign row must go in both.**
 Order for launch: push the code, add the redirect, then paste blocks 1, 5 and 6. The store buttons keep
 their **Tenjin** attribution links; the web app goes to `app.kygo.app/start` with
 `utm_source=kygo.app&utm_medium=header|footer` (the header adds the page as `utm_campaign` when pressed; the footer adds none). Both blocks load `kygo-cta.js`,
