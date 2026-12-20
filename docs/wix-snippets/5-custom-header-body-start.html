@@ -241,8 +241,7 @@
 <script>
 (function() {
   // Destinations. The stores keep their Tenjin attribution links; the web app
-  // carries its own utm set so header traffic stays separable. No utm_campaign:
-  // this snippet runs on every page and cannot know which one.
+  // carries its own utm set so header traffic stays separable.
   var IOS_URL = 'https://track.tenjin.com/v0/click/cD7zgIPLuiZMMWmWkXLsvy';
   var ANDROID_URL = 'https://track.tenjin.com/v0/click/eMjS3ZkseCvs2lO9AVESkO';
   var WEB_URL = 'https://app.kygo.app/start?utm_source=kygo.app&utm_medium=header';
@@ -300,6 +299,24 @@
   if (!rootEl) return;
   rootEl.innerHTML = headerHTML;
 
+  // The page goes on web app links as utm_campaign when the link is pressed
+  // (Wix changes pages without reloading, so it cannot be set once up front).
+  function kygoPageSlug() {
+    var p = (location.pathname || '/').replace(/\/+$/, '').split('/').pop();
+    return p ? p.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 60) : 'home';
+  }
+  ['pointerdown', 'click', 'auxclick'].forEach(function (t) {
+    window.addEventListener(t, function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('#kygo-header-root [data-kygo-dest="web"], #kygo-header-root [data-kygo-dest="popup"]') : null;
+      if (!link) return;
+      try {
+        var u = new URL(link.href);
+        u.searchParams.set('utm_campaign', kygoPageSlug());
+        link.href = u.toString();
+      } catch (err) { /* keep the plain link */ }
+    }, true);
+  });
+
   // Same event the in-page <kygo-cta> buttons fire, so header and in-page
   // conversions sit in one report. Never let analytics block a click.
   rootEl.addEventListener('click', function (e) {
@@ -308,7 +325,7 @@
     try {
       var mp = window.mixpanel;
       if (mp && typeof mp.track === 'function') {
-        mp.track('cta_clicked', { slug: 'nav', surface: 'header', destination: link.getAttribute('data-kygo-dest') });
+        mp.track('cta_clicked', { slug: 'nav', surface: 'header', destination: link.getAttribute('data-kygo-dest'), page: kygoPageSlug() });
       }
     } catch (err) { /* analytics never blocks navigation */ }
   });

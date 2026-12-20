@@ -6,12 +6,12 @@ Wix slot. See `../wix-global-code.md` for the audit and rationale behind each va
 
 | File | Wix slot | Action |
 |---|---|---|
-| `1-fonts-head.html` | Head → "Custom" | Replace block (Space Grotesk only; 2026-12-20, not pasted into Wix yet) |
+| `1-fonts-head.html` | Head → "Custom" | Replace block (Space Grotesk only; live 2026-12-20, embed revision 12; **Wix caps a block at 15,000 characters and this one is 14,788**, so no code comments in it) |
 | *(none)* | Head → "JSON-LD Structured Data" | **DELETE** — the duplicate `SoftwareApplication`; folded into the file below |
 | `3-homepage-jsonld-head.html` | Head → "Homepage JSON-LD Schema" | Replace block (one `@graph`, `www` host, no fake rating/screenshot) |
 | `4-ga4-tracking-head.html` | **Not live (2026-12-18); do not paste.** Head → "Kygo GA4 Tracking" | Replace block — **adds the site-wide `kygo-inline-subscribe.js` loader** (email-capture pass) |
-| `5-custom-header-body-start.html` | Body – start → "Kygo Custom Header" | Replace block — **re-synced from the live embed 2026-09-14**, then one "Start free trial" button (2026-12-20, not pasted into Wix yet) |
-| `6-custom-footer-body-end.html` | Body – end → "Kygo Custom Footer" | Replace block — **re-synced from the live embed 2026-09-14** (subscribe strip, `info@kygo.app`, consumer-health-data link), then the Web app link and one "Start your free trial" button (2026-12-20, not pasted into Wix yet) |
+| `5-custom-header-body-start.html` | Body – start → "Kygo Custom Header" | Replace block — **re-synced from the live embed 2026-09-14**, then one "Start free trial" button (live 2026-12-20, embed revision 14) |
+| `6-custom-footer-body-end.html` | Body – end → "Kygo Custom Footer" | Replace block — **re-synced from the live embed 2026-09-14** (subscribe strip, `info@kygo.app`, consumer-health-data link), then the Web app link and one "Start your free trial" button (live 2026-12-20, embed revision 12; **Wix caps a block at 15,000 characters and this one is 14,788**, so no code comments in it) |
 | `blog-cta-card.html` | **Not global.** Blog post editor → Add → HTML code, mid-article | Template, one per card: edit copy/design, a unique `slug` and `hook`. Clicks reach GA4 through `kygo-tracking.js` (see `../schemas-and-tracking.md`, "Blog HTML-embed cards") |
 
 ## Email-capture pass (spec 24) — deploy order
@@ -35,7 +35,7 @@ phone to Play (each with a small "Or use it on the web"), and a computer opens t
 The QR in the popup needs a Wix redirect `/scan` to `https://kygo-health.github.io/kygo-elements/get.html`.
 Order for launch: push the code, add the redirect, then paste blocks 1, 5 and 6. The store buttons keep
 their **Tenjin** attribution links; the web app goes to `app.kygo.app/start` with
-`utm_source=kygo.app&utm_medium=header|footer` (no `utm_campaign`). Both blocks load `kygo-cta.js`,
+`utm_source=kygo.app&utm_medium=header|footer` (the header adds the page as `utm_campaign` when pressed; the footer adds none). Both blocks load `kygo-cta.js`,
 whose listener swaps in a visitor's inbound `utm_*` and forwards `fbclid` / `gclid` on press. Both fire the same Mixpanel
 `cta_clicked` `{slug:"nav", surface, destination}` that the in-page `<kygo-cta>` element sends.
 
