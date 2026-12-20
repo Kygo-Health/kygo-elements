@@ -70,13 +70,17 @@ campaign or any later `utm_*` visit wins. **Cross-origin frames** (blog "HTML co
 `{kygo:'embed', type:'hello'}` to `window.top` and adopts the `attr` reply from `kygo-tracking.js`
 (`{utm, click, reddit}`) through `KygoAttribution.adopt()`, which replaces the frame's record and
 never invents a utm value; the frame's links then swap and tag exactly as on the top page. New paid campaign = create an iOS
-and an Android campaign in Tenjin under the **Website** account and add one row. All three
-platforms stay on screen: the visitor's device takes the filled primary button, the other two
-follow as outline buttons, on one row where there is room and two-up under the primary where
-there is not — measured from the element's own width, not the viewport. It fires Mixpanel
-`cta_clicked` `{slug, surface, destination}`, mirrors it as a `kygo-cta-click` CustomEvent, and
+and an Android campaign in Tenjin under the **Website** account and add one row. **One button**
+(Ryan, 2026-12-20): an iPhone goes to the App Store, an Android phone to Play (with a small "Or use
+it on the web" link), and a computer gets the **"Get Kygo" popup** (`kygo-get.js`, loaded on
+computers only): a QR code plus "Continue on the web". The QR holds `https://www.kygo.app/scan?…`,
+a **Wix redirect to `get.html`** in this repo, which forwards the phone to its store through the same
+Tenjin links (`creative_name=qr-<slug>`, or the paid campaign's own tags). Any link with
+`data-destination="popup"` opens the popup; its href is the web app, the fallback until the file has
+loaded. It fires Mixpanel `cta_clicked` `{slug, surface, destination}` (`popup` when the popup opens,
+then `web` if they carry on there), mirrors it as a `kygo-cta-click` CustomEvent, and
 each anchor carries `data-destination` so `kygo-tracking.js` files the click in GA4 as
-`ios_download` / `android_download` / `web_signup`. A default or `compact` element in the page
+`ios_download` / `android_download` / `web_signup` / `get_app_popup`. A default or `compact` element in the page
 itself (not framed) also sends one GA4 `cta_view` when half of it is first on screen.
 
 Variants, for placements the default cluster does not fit:
@@ -88,7 +92,7 @@ Variants, for placements the default cluster does not fit:
 | `single` | a card whose whole point is one action (the `/how-it-works` pricing plans) | the visitor's own destination alone; takes `label`, `block` and `variant="outline"` |
 | `apps` | no file at present (built for the blog HTML-embed CTA cards; `<kygo-app-card>` renders its own store buttons) | app stores only, no web button: phones get their own store alone, desktop gets iPhone filled plus Android; primary reads "Start your free trial" unless `label` is set |
 
-`single` is the one exception to "all three platforms on screen" — never use it for a page's
+`single` drops the "Or use it on the web" link phones get — never use it for a page's
 main CTA. `theme="green"` is the palette for a Kygo-green card, where the filled button goes
 white.
 

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get Kygo</title>
+<!--
+  Where the QR code in the "Get Kygo" popup (kygo-get.js) lands:
+  https://www.kygo.app/scan?s=&p=&c=&t=&r= is a Wix redirect to this page.
+  It sends the phone to its store through Tenjin, with the page, placement and
+  campaign of the visit on the computer. kygo-cta.js owns the links and tags.
+-->
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F1F5F9;color:#0F172A;font:400 16px/1.5 'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;text-align:center}
+main{padding:24px}
+a{display:block;margin-top:12px;padding:14px 24px;border-radius:12px;background:#22C55E;color:#0F172A;font-weight:600;text-decoration:none}
+</style>
+<script src="kygo-cta.js"></script>
+</head>
+<body>
+<main>
+  <p>Opening Kygo…</p>
+  <a id="ios" href="https://track.tenjin.com/v0/click/cD7zgIPLuiZMMWmWkXLsvy">iPhone</a>
+  <a id="android" href="https://track.tenjin.com/v0/click/eMjS3ZkseCvs2lO9AVESkO">Android</a>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ua = navigator.userAgent || '';
+  var ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = !ios && /Android/i.test(ua);
+  var K = window.KygoAttribution;
+  var tag = function (href) { return href; };
+  if (K) {
+    var utm = {};
+    if (q.get('c')) utm.utm_campaign = q.get('c');
+    if (q.get('t')) utm.utm_content = q.get('t');
+    K.adopt({ utm: utm, reddit: q.get('r') || '' });
+    tag = function (href) {
+      return K.storeUrl(href + '?site_id=' + encodeURIComponent(q.get('p') || '/') +
+        '&creative_name=' + encodeURIComponent('qr-' + (q.get('s') || 'site')));
+    };
+  }
+  var go = '';
+  ['ios', 'android'].forEach(function (p) {
+    var a = document.getElementById(p);
+    a.href = tag(a.href);
+    if ((p === 'ios' && ios) || (p === 'android' && android)) go = a.href;
+  });
+  if (!go) go = K ? K.webUrl({ medium: 'qr', campaign: q.get('s') || 'site' }) : 'https://app.kygo.app/start';
+  location.replace(go);
+})();
+</script>
+</body>
+</html>

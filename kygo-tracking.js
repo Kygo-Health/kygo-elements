@@ -263,7 +263,7 @@
     try {
       var root = el.getRootNode && el.getRootNode();
       var host = root && root.host;
-      return host && (host.tagName === 'KYGO-CTA' || host.tagName === 'KYGO-APP-CARD') ? host : null;
+      return host && (host.tagName === 'KYGO-CTA' || host.tagName === 'KYGO-APP-CARD' || host.tagName === 'KYGO-GET-APP') ? host : null;
     } catch (e) { return null; }
   }
 
@@ -302,6 +302,17 @@
     // more reliable than sniffing the href — and it is the only CTA on the site
     // that offers a web destination alongside the two stores.
     var destination = el.getAttribute('data-destination');
+    // A computer pressing the single CTA opens the QR popup (kygo-get.js): not
+    // a signup yet. The popup's own web button is the web_signup.
+    if (destination === 'popup') {
+      var opener = ctaHost(el);
+      return {
+        category: 'get_app_popup',
+        label: (opener && opener.getAttribute('slug')) || getLabel(el),
+        url: href,
+        position: opener && opener.getAttribute('surface')
+      };
+    }
     if (destination === 'ios' || destination === 'android' || destination === 'web') {
       var host = ctaHost(el);
       return {

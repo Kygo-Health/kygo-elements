@@ -82,11 +82,6 @@
   .kygo-nav-links a:hover::after {
     width: 100%;
   }
-  .kygo-nav-cta-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
   .kygo-nav-cta {
     background: #22C55E;
     color: #0F172A !important;
@@ -106,86 +101,6 @@
   .kygo-nav-cta:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
-  }
-  .kygo-nav-cta svg {
-    flex-shrink: 0;
-  }
-  .kygo-nav-cta-android {
-    background: transparent;
-    border: 2px solid #22C55E;
-    color: #15803D !important;
-    padding: 9px 18px;
-    border-radius: 12px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: none;
-    transition: all 0.25s ease;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-  }
-  .kygo-nav-cta-android:hover {
-    background: rgba(34, 197, 94, 0.08);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.15);
-  }
-  .kygo-nav-cta-android svg {
-    flex-shrink: 0;
-  }
-  /* Segmented iOS | Android pair that sits left of the web-app button. */
-  .kygo-nav-stores {
-    display: flex;
-    align-items: center;
-    background: #fff;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .kygo-nav-store {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    color: #0F172A !important;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background 0.2s, color 0.2s;
-  }
-  .kygo-nav-store + .kygo-nav-store {
-    border-left: 1px solid #E2E8F0;
-  }
-  .kygo-nav-store:hover {
-    background: rgba(34, 197, 94, 0.08);
-    color: #15803D !important;
-  }
-  .kygo-nav-store svg {
-    flex-shrink: 0;
-  }
-  /* Phone bar: one button matched to the device, beside the hamburger. */
-  .kygo-nav-mobile-cta {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-    margin-right: 12px;
-    background: #22C55E;
-    color: #0F172A !important;
-    padding: 10px 16px;
-    border-radius: 12px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.25);
-  }
-  .kygo-nav-mobile-cta svg {
-    flex-shrink: 0;
   }
   .kygo-hamburger {
     display: flex;
@@ -277,19 +192,12 @@
     border-bottom: none !important;
     text-decoration: none;
   }
-  .kygo-mobile-cta-android {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: transparent;
-    border: 2px solid #22C55E;
-    color: #15803D !important;
-    padding: 12px 24px;
-    border-radius: 12px;
-    font-weight: 600;
+  .kygo-mobile-web {
+    text-align: center;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+    padding: 6px 0 !important;
     border-bottom: none !important;
-    text-decoration: none;
   }
   .kygo-nav-spacer {
     height: 70px;
@@ -306,18 +214,17 @@
     }
   }
   @media (max-width: 767px) {
-    .kygo-nav-cta-group.desktop-only {
-      display: none;
-    }
-    .kygo-nav-mobile-cta {
-      display: flex;
+    .kygo-nav-cta {
+      margin-left: auto;
+      margin-right: 12px;
+      padding: 10px 16px;
     }
   }
   @media (max-width: 400px) {
     .kygo-nav-logo span {
       font-size: 18px;
     }
-    .kygo-nav-mobile-cta {
+    .kygo-nav-cta {
       padding: 10px 13px;
       margin-right: 8px;
     }
@@ -346,9 +253,9 @@
     }
   }
 
-  // Detection only decides which option leads. Every platform stays reachable
-  // on every device, and anything unrecognised (or a navigator that throws)
-  // falls back to the web app, which works everywhere.
+  // One button, matched to the device: App Store, Google Play, or on a computer
+  // the "Get Kygo" popup (kygo-cta.js opens it for data-destination="popup";
+  // the link itself is the web app, for a click before that file has loaded).
   var isIOS = false, isAndroid = false;
   try {
     var ua = (navigator && navigator.userAgent) || '';
@@ -357,34 +264,17 @@
     isAndroid = !isIOS && /Android/i.test(ua);
   } catch (e) { /* fall back to the web app */ }
 
-  var appleIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>';
-  var androidIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 2.236a.5.5 0 0 0-.86.508l1.08 1.83a7.504 7.504 0 0 0-11.486 0l1.08-1.83a.5.5 0 0 0-.86-.508L5.28 5.12A7.502 7.502 0 0 0 1.5 11.5h21A7.502 7.502 0 0 0 18.72 5.12l-1.197-2.884zM8.5 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM3.5 13v6.5A2.5 2.5 0 0 0 6 22h1v-9H3.5zm14 0H17v9h1a2.5 2.5 0 0 0 2.5-2.5V13zM7 13v9h4v-9H7zm4 0v9h4v-9h-4zM1 13.5a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-3 0v-5zm19 0a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-3 0v-5z"/></svg>';
-  var phoneIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg>';
-  var globeIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
-
-  // The one button the phone bar shows, matched to the device.
-  var mobileCta = isIOS
-    ? { href: IOS_URL, label: 'iPhone app', icon: phoneIcon, dest: 'ios', track: 'header-mobile-ios' }
-    : isAndroid
-      ? { href: ANDROID_URL, label: 'Android app', icon: androidIcon, dest: 'android', track: 'header-mobile-android' }
-      : { href: WEB_URL, label: 'Open web app', icon: globeIcon, dest: 'web', track: 'header-mobile-web' };
-
-  // Store buttons for the menu, the device's own one first.
-  var iosMenuBtn = '<a href="' + IOS_URL + '" class="kygo-mobile-cta-android cta-primary" data-kygo-dest="ios" data-track-position="header" data-track-label="header-menu-ios" target="_blank" rel="noopener">' + appleIcon + 'iPhone app</a>';
-  var androidMenuBtn = '<a href="' + ANDROID_URL + '" class="kygo-mobile-cta-android cta-android" data-action="android-download" data-kygo-dest="android" data-track-position="header" data-track-label="header-menu-android" target="_blank" rel="noopener">' + androidIcon + 'Android app</a>';
-  var menuStores = isAndroid ? androidMenuBtn + iosMenuBtn : iosMenuBtn + androidMenuBtn;
+  var dest = isIOS ? 'ios' : isAndroid ? 'android' : 'popup';
+  var href = isIOS ? IOS_URL : isAndroid ? ANDROID_URL : WEB_URL;
+  function cta(cls, where) {
+    return '<a href="' + href + '" class="' + cls + '" data-destination="' + dest + '" data-kygo-dest="' + dest + '"'
+      + ' data-track-position="header" data-track-label="' + where + '-' + dest + '" target="_blank" rel="noopener">Start free trial</a>';
+  }
 
   var headerHTML = '<nav class="kygo-nav" id="kygo-nav"><div class="kygo-nav-inner">'
     + '<a href="https://www.kygo.app/" class="kygo-nav-logo"><img src="https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png" alt="Kygo Health" /><span>Kygo</span></a>'
     + '<div class="kygo-nav-links"><a href="https://www.kygo.app/how-it-works">How It Works</a><a href="https://www.kygo.app/faq">FAQ</a><a href="https://www.kygo.app/blog">Blog</a><a href="https://www.kygo.app/tools">Tools</a><a href="https://www.kygo.app/contact">Contact</a></div>'
-    + '<div class="kygo-nav-cta-group desktop-only">'
-    + '<div class="kygo-nav-stores">'
-    + '<a href="' + IOS_URL + '" class="kygo-nav-store cta-primary" data-kygo-dest="ios" data-track-position="header" data-track-label="header-ios" target="_blank" rel="noopener">' + phoneIcon + 'iOS</a>'
-    + '<a href="' + ANDROID_URL + '" class="kygo-nav-store cta-android" data-action="android-download" data-kygo-dest="android" data-track-position="header" data-track-label="header-android" target="_blank" rel="noopener">' + androidIcon + 'Android</a>'
-    + '</div>'
-    + '<a href="' + WEB_URL + '" class="kygo-nav-cta" data-kygo-dest="web" data-track-position="header" data-track-label="header-web">' + globeIcon + 'Open web app</a>'
-    + '</div>'
-    + '<a href="' + mobileCta.href + '" class="kygo-nav-mobile-cta' + (mobileCta.dest === 'android' ? ' cta-android' : mobileCta.dest === 'ios' ? ' cta-primary' : '') + '"' + (mobileCta.dest === 'android' ? ' data-action="android-download"' : '') + ' data-kygo-dest="' + mobileCta.dest + '" data-track-position="header" data-track-label="' + mobileCta.track + '"' + (mobileCta.dest === 'web' ? '' : ' target="_blank" rel="noopener"') + '>' + mobileCta.icon + mobileCta.label + '</a>'
+    + cta('kygo-nav-cta', 'header')
     + '<div class="kygo-hamburger" id="kygo-hamburger" onclick="toggleKygoMobile()"><span></span><span></span><span></span></div>'
     + '</div></nav>'
     + '<div class="kygo-mobile-menu" id="kygo-mobile-menu">'
@@ -394,8 +284,8 @@
     + '<a href="https://www.kygo.app/tools" onclick="closeKygoMobile()">Tools</a>'
     + '<a href="https://www.kygo.app/contact" onclick="closeKygoMobile()">Contact</a>'
     + '<div class="kygo-mobile-cta-group">'
-    + '<a href="' + WEB_URL + '" class="kygo-mobile-cta" data-kygo-dest="web" data-track-position="header" data-track-label="header-menu-web">' + globeIcon + 'Open web app</a>'
-    + menuStores
+    + cta('kygo-mobile-cta', 'header-menu')
+    + (dest === 'popup' ? '' : '<a href="' + WEB_URL + '" class="kygo-mobile-web" data-kygo-dest="web" data-track-position="header" data-track-label="header-menu-web" target="_blank" rel="noopener">Or use it on the web</a>')
     + '</div></div>'
     + '<div class="kygo-nav-spacer"></div>';
   var rootEl = document.getElementById('kygo-header-root');

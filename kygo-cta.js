@@ -26,9 +26,8 @@
  *   mini    header/sub-nav variant: one nowrap row of small pills, no hook and
  *           no note, labels dropping away as the header narrows. Use it only in
  *           a page header, where the element spans the page width.
- *   single  renders the visitor's own destination alone, for a card whose whole
- *           point is one action (a pricing plan). Never the page's main CTA —
- *           those keep all three platforms on screen. Takes `label` for the
+ *   single  the button alone, without the web link under it, for a card whose
+ *           whole point is one action (a pricing plan). Takes `label` for the
  *           button wording, `block` to fill the card width and
  *           variant="outline" for the quieter of two plan buttons.
  *   apps    app stores only, no web button (blog HTML-embed cards). Phones show
@@ -53,15 +52,16 @@
  * links; otherwise the link's own, else utm_campaign, else "organic"),
  * so Tenjin can split installs by page, card and campaign.
  *
- * Layout: all three platforms are always on screen. The visitor's own device
- * takes the filled primary button and leads; the other two follow as outline
- * buttons, on one row where there is room and as a two-up row under the
- * primary where there is not. That choice is made from this element's own
- * measured width, not the viewport, so the same CTA fits a full-width hero
- * and a thin band beside a headline without overflowing either.
+ * One button, matched to the visitor (Ryan, 2026-12-20): an iPhone goes to the
+ * App Store and an Android phone to Play, with a small "Or use it on the web"
+ * link under the default and compact button. A computer gets the "Get Kygo"
+ * popup (kygo-get.js): a QR code for the phone, or carry on in the web app.
+ * Until that file has loaded, or inside a frame, the computer button simply
+ * opens the web app. It spans its column when that is under 480px wide.
  *
  * Analytics: fires Mixpanel `cta_clicked` with {slug, surface, destination} on
- * every button click, and mirrors the same payload as a bubbling `kygo-cta-click`
+ * every button click (destination ios | android | web, or popup when a computer
+ * opens the popup; the popup sends its own web click), and mirrors the same payload as a bubbling `kygo-cta-click`
  * CustomEvent so Wix Velo and GA4 can listen without a second wiring pass.
  * A default or compact element in the page itself also sends one GA4
  * `cta_view` {cta_label: slug, component: 'kygo-cta', position: surface,
@@ -392,6 +392,45 @@ const __kygoAttr = window.KygoAttribution || (function () {
   return (window.KygoAttribution = { capture, decorate, webUrl, storeUrl, adopt, platformOf });
 })();
 
+/** 'ios' | 'android' | 'desktop' for this visitor. Anything unrecognised is
+ *  treated as a computer, where the popup offers both ways in. */
+function __kygoPlatform() {
+  try {
+    const ua = (navigator && navigator.userAgent) || '';
+    const touch = (navigator && navigator.maxTouchPoints) || 0;
+    if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1)) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+  } catch (e) { /* fall through to desktop */ }
+  return 'desktop';
+}
+
+/** The popup for computers lives in its own file, so phones never download it.
+ *  Any link with data-destination="popup" (this element's, the header's) opens
+ *  it; the link's own href is the web app, so a click before the file arrives,
+ *  a modified click or a failed load still leads somewhere. */
+(function () {
+  if (window.__kygoPopup || __kygoPlatform() !== 'desktop') return;
+  let framed = true;
+  try { framed = window.top !== window; } catch (e) { /* cross-origin frame */ }
+  if (framed) return;
+  window.__kygoPopup = true;
+  const s = document.createElement('script');
+  s.src = 'https://kygo-health.github.io/kygo-elements/kygo-get.js';
+  s.async = true;
+  document.head.appendChild(s);
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.KygoGet) return;
+    const link = e.composedPath().filter((n) => n && n.tagName === 'A' && n.getAttribute('data-destination') === 'popup')[0];
+    if (!link) return;
+    const root = link.getRootNode();
+    const cta = root && root.host && root.host.tagName === 'KYGO-CTA' ? root.host : null;
+    const opened = window.KygoGet.open(cta
+      ? { slug: cta._slug, surface: cta._surface, content: cta._content, webUrl: link.href }
+      : { slug: link.getAttribute('data-track-label') || 'site', surface: link.getAttribute('data-track-position') || 'home', webUrl: link.href, mpSlug: 'nav' });
+    if (opened) e.preventDefault();
+  });
+})();
+
 /** Injects accessible text into light DOM so crawlers and AI tools can read component content */
 function __ctaSeo(el, text) {
   if (el.querySelector('[data-seo]')) return;
@@ -492,19 +531,7 @@ class KygoCta extends HTMLElement {
 
   get _androidUrl() { return this._getSetting('android-link', TENJIN_ANDROID); }
 
-  /** ios | android | desktop. Detection only decides which button leads: all
-   *  three platforms render either way, and anything unrecognised (or a
-   *  navigator that throws) falls back to desktop, so a visitor is never left
-   *  without a way in. */
-  _platform() {
-    try {
-      const ua = (navigator && navigator.userAgent) || '';
-      const touch = (navigator && navigator.maxTouchPoints) || 0;
-      if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1)) return 'ios';
-      if (/Android/i.test(ua)) return 'android';
-    } catch (e) { /* fall through to desktop */ }
-    return 'desktop';
-  }
+  _platform() { return __kygoPlatform(); }
 
   /* ── Analytics ────────────────────────────────────────────────────────── */
 
@@ -602,35 +629,27 @@ class KygoCta extends HTMLElement {
 
     const apple = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.5c-.02-2.1 1.71-3.11 1.79-3.16-.98-1.43-2.5-1.62-3.03-1.64-1.29-.13-2.52.76-3.17.76-.65 0-1.66-.74-2.73-.72-1.4.02-2.7.82-3.42 2.07-1.46 2.54-.37 6.3 1.05 8.36.7 1.01 1.53 2.14 2.62 2.1 1.05-.04 1.45-.68 2.72-.68 1.27 0 1.63.68 2.74.66 1.13-.02 1.85-1.03 2.54-2.04.8-1.17 1.13-2.3 1.15-2.36-.03-.01-2.2-.84-2.22-3.35zM15.02 5.9c.58-.7.97-1.68.86-2.65-.83.03-1.84.55-2.44 1.25-.53.62-1 1.61-.88 2.56.93.07 1.88-.47 2.46-1.16z"/></svg>';
     const android = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9v7a1 1 0 001 1h1v3a1 1 0 002 0v-3h4v3a1 1 0 002 0v-3h1a1 1 0 001-1V9H6zM4.5 9A1.5 1.5 0 003 10.5v4a1.5 1.5 0 003 0v-4A1.5 1.5 0 004.5 9zm15 0a1.5 1.5 0 00-1.5 1.5v4a1.5 1.5 0 003 0v-4A1.5 1.5 0 0019.5 9zM15.5 4.2l1-1.4a.3.3 0 00-.5-.35l-1.1 1.53a5.9 5.9 0 00-3.8 0L9.99 2.45a.3.3 0 00-.5.35l1 1.4A5.28 5.28 0 006 8.2h12a5.28 5.28 0 00-2.5-4zM9.5 6.4a.6.6 0 110-1.2.6.6 0 010 1.2zm5 0a.6.6 0 110-1.2.6.6 0 010 1.2z"/></svg>';
-    const globe = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
 
     // aria-label carries the full wording even where the visible label is
     // dropped for width, so an icon-only pill still announces itself.
-    const web = (cls, label) =>
-      `<a class="${cls}" href="${this._webUrl()}" data-destination="web" target="_blank" rel="noopener" aria-label="Start Kygo on the web">${globe}<span class="lbl">${label}</span></a>`;
     const ios = (cls, label) =>
       `<a class="${cls}" href="${this._iosUrl}" data-destination="ios" target="_blank" rel="noopener" aria-label="Get Kygo on the App Store">${apple}<span class="lbl">${label}</span></a>`;
     const play = (cls, label) =>
       `<a class="${cls}" href="${this._androidUrl}" data-destination="android" target="_blank" rel="noopener" aria-label="Get Kygo on Google Play">${android}<span class="lbl">${label}</span></a>`;
 
-    // Every platform stays on screen; the visitor's own device just goes first
-    // and takes the filled button. The other two sit beside it as outline
-    // buttons on desktop, and as a two-up row under it on a phone.
-    // A header has room for a verb and not much else, so mini shortens the
-    // primary label rather than dropping a platform.
-    let primary, alts;
+    // One button for the visitor's own device. A phone also gets a quiet link
+    // to the web app; a computer's popup already offers it.
+    let primary, alts = '';
     const apps = this.hasAttribute('apps') || String(this._getSetting('apps', '')) === 'true';
     const primaryCls = 'btn ' + (outline ? 'secondary' : 'primary');
-    if (platform === 'ios') {
-      primary = ios(primaryCls, label || (mini ? 'Get the app' : 'Start your free trial'));
-      alts = play('btn secondary', 'Android') + web('btn secondary', 'Web');
-    } else if (platform === 'android') {
-      primary = play(primaryCls, label || (mini ? 'Get the app' : 'Start your free trial'));
-      alts = ios('btn secondary', 'iPhone') + web('btn secondary', 'Web');
-    } else {
-      primary = web(primaryCls, label || (mini ? 'Start free' : 'Start on the web'));
-      alts = ios('btn secondary', 'iPhone') + play('btn secondary', 'Android');
+    const text = label || (mini ? 'Start free' : 'Start your free trial');
+    if (platform === 'ios') primary = ios(primaryCls, text);
+    else if (platform === 'android') primary = play(primaryCls, text);
+    else {
+      primary = `<a class="${primaryCls}" href="${this._webUrl()}" data-destination="popup" target="_blank" rel="noopener"><span class="lbl">${text}</span></a>`;
     }
+    const webLink = platform === 'desktop' || apps || mini || single ? ''
+      : `<a class="weblink" href="${this._webUrl()}" data-destination="web" target="_blank" rel="noopener">Or use it on the web</a>`;
     // apps: app stores only, no web button (blog cards). Phones get their own
     // store alone, full width; desktop gets both stores filled.
     if (apps) {
@@ -660,20 +679,17 @@ class KygoCta extends HTMLElement {
         .btn.secondary:hover{border-color:${palette.sHoverBorder};color:${palette.sHoverFg};transform:translateY(-1px)}
         .btn:focus-visible{outline:2px solid ${palette.outline};outline-offset:3px}
         .note{font-size:13px;line-height:1.5;color:${palette.note}}
+        .weblink{font-size:15px;font-weight:500;color:${palette.hook};text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+        .weblink:focus-visible{outline:2px solid ${palette.outline};outline-offset:3px;border-radius:4px}
         /* Layout is driven by the element's own width, not the viewport: the
            same CTA sits in a full-width hero and in a thin band beside a
-           headline, and only its own box tells it which. The stack and tight classes
-           are set by _applyLayout() from a measurement of the button row. */
+           headline, and only its own box tells it which. The stack class is
+           set by _applyLayout(). */
         .cta.stack .btns{flex-direction:column;align-items:stretch;gap:10px}
         .cta.stack .btn.primary{width:100%}
+        .cta.stack .weblink{align-self:center}
         .cta.stack .alts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
         .cta.stack .alts .btn{width:100%}
-        .cta.tight .alts{grid-template-columns:minmax(0,1fr)}
-        /* Measurement pass: lay the buttons out on one unconstrained row so
-           _applyLayout() can read their natural width. */
-        .cta.measuring .btns{flex-direction:row!important;flex-wrap:nowrap!important;width:max-content!important;max-width:none!important}
-        .cta.measuring .alts{display:flex!important;flex-wrap:nowrap!important;width:auto!important}
-        .cta.measuring .btn{width:auto!important}
         ${compact ? `
         .cta{gap:10px}
         .btn{padding:10px 16px;font-size:14px}
@@ -698,52 +714,32 @@ class KygoCta extends HTMLElement {
         .btn svg{width:15px;height:15px}
         .btn.primary{box-shadow:none}
         .btn.primary:hover,.btn.secondary:hover{transform:none}
-        @media(max-width:520px){.btn.secondary .lbl{display:none}.btn.secondary{padding:8px 10px}}
-        @media(max-width:360px){.btn .lbl{display:none}.btn{padding:8px 10px}}
         ` : ''}
       </style>
       <div class="cta">
         ${hook && !mini ? `<p class="hook">${hook}</p>` : ''}
         <div class="btns">
           ${primary}
-          ${single ? '' : `<div class="alts">${alts}</div>`}
+          ${alts ? `<div class="alts">${alts}</div>` : ''}
         </div>
+        ${webLink}
         ${note && !mini ? `<p class="note">${note}</p>` : ''}
       </div>`;
 
-    this._rowWidth = 0;
-    this._altsWidth = 0;
     this._applyLayout();
   }
 
   /* ── Responsive layout ────────────────────────────────────────────────── */
 
-  /** Natural widths of the one-row button cluster and of the two outline
-   *  buttons on their own, measured once per render from a throwaway layout
-   *  pass. Measuring beats a hardcoded breakpoint because the primary label
-   *  changes with the visitor's platform. */
-  _measure(root) {
-    const btns = root.querySelector('.btns');
-    const alts = root.querySelector('.alts');
-    if (!btns) return;
-    root.classList.add('measuring');
-    this._rowWidth = Math.ceil(btns.scrollWidth);
-    this._altsWidth = alts ? Math.ceil(alts.scrollWidth) : 0;
-    root.classList.remove('measuring');
-  }
-
-  /** Stack the primary above a two-up row of the other platforms as soon as
-   *  one row no longer fits the space this element was actually given, and
-   *  drop to a single column when even two buttons side by side do not fit. */
+  /** The button fills its column when the space this element was given is
+   *  phone sized, and keeps its natural width when there is more room. */
   _applyLayout() {
     const root = this.shadowRoot && this.shadowRoot.querySelector('.cta');
     if (!root) return;
-    if (this.hasAttribute('mini') || this.hasAttribute('single')) { root.classList.remove('stack', 'tight'); return; }
+    if (this.hasAttribute('mini') || this.hasAttribute('single')) { root.classList.remove('stack'); return; }
     const width = root.getBoundingClientRect().width;
     if (!width) return; // not laid out yet; the ResizeObserver will call back
-    if (!this._rowWidth) this._measure(root);
-    root.classList.toggle('stack', width < this._rowWidth);
-    root.classList.toggle('tight', width < this._altsWidth);
+    root.classList.toggle('stack', width < 480);
   }
 
   _observeSize() {
