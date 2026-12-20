@@ -55,7 +55,7 @@
  * One button, matched to the visitor (Ryan, 2026-12-20): an iPhone goes to the
  * App Store and an Android phone to Play, with a small "Or use it on the web"
  * link under the default and compact button. A computer gets the "Get Kygo"
- * popup (kygo-get.js): a QR code for the phone, or carry on in the web app.
+ * popup (kygo-get.js), with "iPhone, Android and web" under the button: a QR code for the phone, or carry on in the web app.
  * Until that file has loaded, or inside a frame, the computer button simply
  * opens the web app. It spans its column when that is under 480px wide.
  *
@@ -627,15 +627,15 @@ class KygoCta extends HTMLElement {
     const outline = String(this._getSetting('variant', '')).toLowerCase() === 'outline';
     const label = this._getSetting('label', '');
 
-    const apple = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.5c-.02-2.1 1.71-3.11 1.79-3.16-.98-1.43-2.5-1.62-3.03-1.64-1.29-.13-2.52.76-3.17.76-.65 0-1.66-.74-2.73-.72-1.4.02-2.7.82-3.42 2.07-1.46 2.54-.37 6.3 1.05 8.36.7 1.01 1.53 2.14 2.62 2.1 1.05-.04 1.45-.68 2.72-.68 1.27 0 1.63.68 2.74.66 1.13-.02 1.85-1.03 2.54-2.04.8-1.17 1.13-2.3 1.15-2.36-.03-.01-2.2-.84-2.22-3.35zM15.02 5.9c.58-.7.97-1.68.86-2.65-.83.03-1.84.55-2.44 1.25-.53.62-1 1.61-.88 2.56.93.07 1.88-.47 2.46-1.16z"/></svg>';
-    const android = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9v7a1 1 0 001 1h1v3a1 1 0 002 0v-3h4v3a1 1 0 002 0v-3h1a1 1 0 001-1V9H6zM4.5 9A1.5 1.5 0 003 10.5v4a1.5 1.5 0 003 0v-4A1.5 1.5 0 004.5 9zm15 0a1.5 1.5 0 00-1.5 1.5v4a1.5 1.5 0 003 0v-4A1.5 1.5 0 0019.5 9zM15.5 4.2l1-1.4a.3.3 0 00-.5-.35l-1.1 1.53a5.9 5.9 0 00-3.8 0L9.99 2.45a.3.3 0 00-.5.35l1 1.4A5.28 5.28 0 006 8.2h12a5.28 5.28 0 00-2.5-4zM9.5 6.4a.6.6 0 110-1.2.6.6 0 010 1.2zm5 0a.6.6 0 110-1.2.6.6 0 010 1.2z"/></svg>';
+    // One arrow on every device (Ryan, 2026-12-20): no Apple or Android logos.
+    const arrow = mini ? '' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
     // aria-label carries the full wording even where the visible label is
     // dropped for width, so an icon-only pill still announces itself.
     const ios = (cls, label) =>
-      `<a class="${cls}" href="${this._iosUrl}" data-destination="ios" target="_blank" rel="noopener" aria-label="Get Kygo on the App Store">${apple}<span class="lbl">${label}</span></a>`;
+      `<a class="${cls}" href="${this._iosUrl}" data-destination="ios" target="_blank" rel="noopener" aria-label="Get Kygo on the App Store"><span class="lbl">${label}</span>${arrow}</a>`;
     const play = (cls, label) =>
-      `<a class="${cls}" href="${this._androidUrl}" data-destination="android" target="_blank" rel="noopener" aria-label="Get Kygo on Google Play">${android}<span class="lbl">${label}</span></a>`;
+      `<a class="${cls}" href="${this._androidUrl}" data-destination="android" target="_blank" rel="noopener" aria-label="Get Kygo on Google Play"><span class="lbl">${label}</span>${arrow}</a>`;
 
     // One button for the visitor's own device. A phone also gets a quiet link
     // to the web app; a computer's popup already offers it.
@@ -646,9 +646,10 @@ class KygoCta extends HTMLElement {
     if (platform === 'ios') primary = ios(primaryCls, text);
     else if (platform === 'android') primary = play(primaryCls, text);
     else {
-      primary = `<a class="${primaryCls}" href="${this._webUrl()}" data-destination="popup" target="_blank" rel="noopener"><span class="lbl">${text}</span></a>`;
+      primary = `<a class="${primaryCls}" href="${this._webUrl()}" data-destination="popup" target="_blank" rel="noopener"><span class="lbl">${text}</span>${arrow}</a>`;
     }
-    const webLink = platform === 'desktop' || apps || mini || single ? ''
+    const webLink = apps || mini || single ? ''
+      : platform === 'desktop' ? '<p class="note">iPhone, Android and web</p>'
       : `<a class="weblink" href="${this._webUrl()}" data-destination="web" target="_blank" rel="noopener">Or use it on the web</a>`;
     // apps: app stores only, no web button (blog cards). Phones get their own
     // store alone, full width; desktop gets both stores filled.
