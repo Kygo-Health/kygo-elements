@@ -27,7 +27,7 @@
   // ──────────────────────────────────────────────────────────────────────
   // Shared constants
   // ──────────────────────────────────────────────────────────────────────
-  const BRAND_LOGO = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+  const BRAND_LOGO = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
 
   /** Loads the shared <kygo-cta> element on demand. Wix embeds this file on its
    *  own, so the CTA definition has to come along rather than be assumed. */
@@ -67,15 +67,15 @@
   ];
 
   const CORE_TOKENS = `
-    --dark: #1E293B;
-    --dark-card: #0F172A;
-    --light: #F8FAFC;
+    --dark: #0F172A;
+    --dark-card: #1E293B;
+    --light: #F1F5F9;
     --green: #22C55E;
     --green-dark: #16A34A;
     --green-light: rgba(34, 197, 94, 0.10);
     --green-glow: rgba(34, 197, 94, 0.30);
     --green-border: rgba(34, 197, 94, 0.30);
-    --gray-50: #F9FAFB;
+    --gray-50: #F1F5F9;
     --gray-100: #F1F5F9;
     --gray-200: #E2E8F0;
     --gray-400: #94A3B8;
@@ -90,7 +90,7 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--dark);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -216,7 +216,7 @@
           .pill:hover { border-color: var(--gray-400); color: var(--dark); }
           .pill.active {
             background: var(--green);
-            color: #fff;
+            color: #0F172A;
             border-color: var(--green);
           }
           @media (min-width: 768px) {
@@ -350,10 +350,10 @@
           .see-all {
             display: inline-flex; align-items: center; gap: 6px;
             font-size: 14px; font-weight: 600;
-            color: var(--green-dark);
+            color: #15803D;
             white-space: nowrap;
           }
-          .see-all:hover { color: var(--green); }
+          .see-all:hover { color: #15803D; }
           .see-all svg { width: 14px; height: 14px; }
 
           .grid {
@@ -366,7 +366,7 @@
             display: flex; flex-direction: column;
             background: #fff;
             border: 1.5px solid var(--gray-200);
-            border-radius: 16px;
+            border-radius: 20px;
             overflow: hidden;
             text-align: left;
             transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
@@ -404,7 +404,7 @@
             color: var(--dark); margin: 0 0 8px;
             transition: color 180ms ease;
           }
-          .card:hover h3 { color: var(--green-dark); }
+          .card:hover h3 { color: #15803D; }
           @media (min-width: 768px) { .card h3 { font-size: 17px; } }
           .excerpt {
             font-size: 13.5px; line-height: 1.55;
@@ -557,7 +557,7 @@
           .kicker {
             display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
             font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; font-weight: 700;
-            letter-spacing: .8px; text-transform: uppercase; color: #15803D;
+            letter-spacing: .8px; text-transform: uppercase; color: #166534;
           }
           .kicker img { width: 22px; height: 22px; object-fit: contain; }
           h2 { font-size: clamp(22px, 3vw, 26px); font-weight: 700; color: #0F172A; max-width: 20ch; margin-bottom: 6px; }
@@ -571,22 +571,22 @@
             transition: border-color 180ms ease, box-shadow 180ms ease;
           }
           input:focus { border-color: var(--green); box-shadow: 0 0 0 4px var(--green-light); }
-          input::placeholder { color: var(--gray-400); }
+          input::placeholder { color: #475569; }
           button {
-            height: 48px; padding: 0 20px; border: 0; border-radius: 10px;
+            height: 48px; padding: 0 20px; border: 0; border-radius: 12px;
             background: var(--green); color: #0F172A; font-weight: 700; font-size: 15px; white-space: nowrap;
             transition: background 180ms ease;
           }
           @media (min-width: 520px) { input, button { height: 44px; } }
           button:hover { background: #4ADE80; }
           button[disabled] { opacity: .6; cursor: not-allowed; }
-          .error { margin-top: 10px; font-size: 13px; color: #DC2626; }
+          .error { margin-top: 10px; font-size: 13px; color: #B91C1C; }
           .success {
             margin-top: 16px; max-width: 440px; display: flex; align-items: center; gap: 10px;
             padding: 12px 14px; border-radius: 10px; background: #F0FDF4; border: 1.5px solid #BBF7D0;
             font-size: 14px; font-weight: 600; color: #14532D;
           }
-          .success svg { width: 20px; height: 20px; color: var(--green-dark); flex: none; }
+          .success svg { width: 20px; height: 20px; color: #15803D; flex: none; }
           .mail {
             display: none; width: 100%; max-width: 360px; margin-left: auto; border-radius: 14px; overflow: hidden;
             background: #fff; border: 1px solid var(--gray-200); box-shadow: 0 18px 40px -14px rgba(15,23,42,.25);
@@ -595,12 +595,12 @@
           .mail-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--gray-100); }
           .mail-head img { width: 22px; height: 22px; object-fit: contain; }
           .mail-from { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; }
-          .mail-when { margin-left: auto; font-size: 11px; color: var(--gray-400); }
+          .mail-when { margin-left: auto; font-size: 11px; color: #475569; }
           .mail-cover { width: 100%; height: 92px; object-fit: cover; background: var(--gray-200); }
           .mail-body { padding: 14px 16px 16px; }
           .mail-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.3; font-weight: 700; margin-bottom: 6px; }
           .mail-text { font-size: 12.5px; line-height: 1.45; color: var(--gray-600); margin-bottom: 12px; }
-          .mail-btn { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--green); color: #0F172A; font-size: 12px; font-weight: 700; }
+          .mail-btn { display: inline-block; padding: 6px 12px; border-radius: 12px; background: var(--green); color: #0F172A; font-size: 12px; font-weight: 700; }
         </style>
         <section class="wrap" aria-labelledby="subscribe-heading">
           <div class="card">
@@ -812,16 +812,16 @@
           .s-head { background: #fff; padding: 42px 15px 10px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
           .s-title { ${G}; font-weight: 700; font-size: 17px; }
           .s-day { justify-self: end; background: #22C55E; color: #fff; ${G}; font-weight: 700; font-size: 11px; padding: 5px 10px; border-radius: 999px; }
-          .s-tabs { background: #fff; display: flex; justify-content: center; gap: 18px; padding: 0 15px; border-bottom: 1px solid #F1F5F9; font-size: 11px; font-weight: 700; color: #94A3B8; }
+          .s-tabs { background: #fff; display: flex; justify-content: center; gap: 18px; padding: 0 15px; border-bottom: 1px solid #F1F5F9; font-size: 11px; font-weight: 700; color: #475569; }
           .s-tabs span { padding: 8px 0 10px; }
           .s-tabs .on { color: #0F172A; border-bottom: 2px solid #22C55E; }
           .s-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 12px; }
-          .s-src { font-size: 10.5px; font-weight: 600; color: #94A3B8; }
-          .s-card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(15,23,42,.06); }
-          .s-cap { font-size: 9.5px; font-weight: 700; letter-spacing: .5px; color: #94A3B8; margin-bottom: 8px; }
+          .s-src { font-size: 10.5px; font-weight: 600; color: #475569; }
+          .s-card { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 4px 14px rgba(15,23,42,.06); }
+          .s-cap { font-size: 9.5px; font-weight: 700; letter-spacing: .5px; color: #475569; margin-bottom: 8px; }
           .s-see { ${G}; font-weight: 700; font-size: 19px; line-height: 1.22; margin-bottom: 16px; }
           .s-stats { display: flex; justify-content: space-between; border-top: 1px solid #F1F5F9; padding-top: 13px; }
-          .s-lbl { display: block; font-size: 9px; font-weight: 700; letter-spacing: .4px; color: #94A3B8; }
+          .s-lbl { display: block; font-size: 9px; font-weight: 700; letter-spacing: .4px; color: #475569; }
           .s-val { ${G}; font-weight: 700; font-size: 15px; }
         </style>
         <section class="wrap" aria-labelledby="cta-heading">
@@ -835,7 +835,7 @@
             <div class="phone-crop" aria-hidden="true"><div class="phone"><div class="scr">
               <div class="notch"></div>
               <div class="s-head"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" style="width:17px;height:17px"><path d="M15 18l-6-6 6-6"/></svg><span class="s-title">HRV</span><span class="s-day">Day 52</span></div>
-              <div class="s-tabs"><span class="on">Helping <span style="color:#16A34A">3</span></span><span>Hurting <span style="color:#EF4444">2</span></span><span>Developing 54</span></div>
+              <div class="s-tabs"><span class="on">Helping <span style="color:#15803D">3</span></span><span>Hurting <span style="color:#EF4444">2</span></span><span>Developing 54</span></div>
               <div class="s-body">
                 <span class="s-src">Data from Oura &middot; Apple Health</span>
                 <div class="s-card">
@@ -907,7 +907,7 @@
             padding: 5px 12px;
             border: 1px solid var(--green-border);
             background: rgba(34,197,94,0.08);
-            color: var(--green);
+            color: #22C55E;
             font-size: 11.5px; font-weight: 600;
             border-radius: 9999px;
             margin-bottom: 14px;
@@ -941,9 +941,9 @@
             border: 1.5px solid transparent;
             flex: 1;
           }
-          .btn.ios { background: var(--green); color: #fff; }
+          .btn.ios { background: var(--green); color: #0F172A; }
           .btn.ios:hover { background: var(--green-dark); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(34,197,94,0.3); }
-          .btn.android { background: transparent; color: var(--green); border-color: var(--green); }
+          .btn.android { background: transparent; color: #15803D; border-color: var(--green); }
           .btn.android:hover { background: rgba(34,197,94,0.08); }
           .btn svg { width: 16px; height: 16px; }
 
@@ -954,7 +954,7 @@
             justify-content: center;
           }
           .trust span { display: inline-flex; align-items: center; gap: 4px; }
-          .trust svg { width: 11px; height: 11px; color: var(--green); }
+          .trust svg { width: 11px; height: 11px; color: #15803D; }
         </style>
         <aside class="card" role="complementary" aria-label="Start using Kygo">
           <span class="pill">${pill}</span>

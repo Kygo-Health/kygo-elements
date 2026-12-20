@@ -198,23 +198,23 @@ class KygoHiw extends HTMLElement {
       return `<figure style="flex:0 0 auto;width:clamp(300px,80vw,360px);margin-right:16px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px 22px;box-shadow:0 4px 16px rgba(15,23,42,.05);display:flex;flex-direction:column;gap:16px;">
         <blockquote style="border:0;display:flex;flex-direction:column;gap:12px;flex:1;margin:0;">
           <div style="display:flex;gap:3px;color:#22C55E;">${this._stars()}</div>
-          <p style="color:#1E293B;font-size:15px;line-height:1.6;font-weight:500;">${t.quote}</p>
+          <p style="color:#0F172A;font-size:15px;line-height:1.6;font-weight:500;">${t.quote}</p>
         </blockquote>
         <figcaption style="display:flex;align-items:center;gap:11px;padding-top:14px;border-top:1px solid #F1F5F9;">
-          <span style="width:36px;height:36px;flex-shrink:0;border-radius:50%;background:rgba(34,197,94,.12);color:#16A34A;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;">${initial}</span>
-          <span style="color:#1E293B;font-size:13.5px;font-weight:600;">${t.name}</span>
+          <span style="width:36px;height:36px;flex-shrink:0;border-radius:50%;background:rgba(34,197,94,.12);color:#15803D;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;">${initial}</span>
+          <span style="color:#0F172A;font-size:13.5px;font-weight:600;">${t.name}</span>
         </figcaption>
       </figure>`;
     }).join('');
 
     const faqs = d.faqs.map(f => {
       const answer = f.link
-        ? `${f.a}<a href="${f.link.href}" target="_blank" rel="noopener" style="color:#16A34A;font-weight:600;white-space:nowrap;">${f.link.text}</a>`
+        ? `${f.a}<a href="${f.link.href}" target="_blank" rel="noopener" style="color:#15803D;font-weight:600;white-space:nowrap;">${f.link.text}</a>`
         : f.a;
       return `<details class="hiwfaq" style="background:#fff;border:2px solid #E2E8F0;border-radius:20px;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,.04);">
-        <summary style="padding:20px 24px;font-weight:600;font-size:16px;color:#1E293B;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;">
+        <summary style="padding:20px 24px;font-weight:600;font-size:16px;color:#0F172A;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;">
           <span>${f.q}</span>
-          <svg class="hiwchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;width:20px;height:20px;color:#94A3B8;"><path d="M6 9l6 6 6-6"/></svg>
+          <svg class="hiwchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;width:20px;height:20px;color:#475569;"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div style="padding:0 24px 20px;color:#475569;font-size:15px;line-height:1.7;">${answer}</div>
       </details>`;
@@ -223,7 +223,7 @@ class KygoHiw extends HTMLElement {
     const timeline = !d.showTimeline ? '' : `
     <section style="position:relative;padding:clamp(56px,7vw,92px) 20px;background:#fff;border-bottom:1px solid #F1F5F9;">
       <div style="max-width:960px;margin:0 auto;text-align:center;">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#16A34A;">Your first two weeks</span>
+        <span style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#15803D;">Your first two weeks</span>
         <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-0.03em;margin:12px 0 14px;color:#0F172A;">Answers in days, not months</h2>
         <p style="font-size:clamp(16px,2.2vw,18px);color:#475569;max-width:520px;margin:0 auto 56px;">Log a little each day. The picture sharpens fast.</p>
         <div class="hiw-tl">
@@ -233,25 +233,25 @@ class KygoHiw extends HTMLElement {
             <div class="hiw-tl-node">
               <div class="hiw-tl-dot hiw-tl-dot-a"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" style="width:20px;height:20px;"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
               <div class="hiw-tl-text">
-                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#16A34A;margin-bottom:4px;">Day 1</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#15803D;margin-bottom:4px;">Day 1</div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px;">Log and sync</div>
-                <p style="font-size:14px;color:#64748B;">Log your meals and connect your wearable. Kygo starts building your baseline.</p>
+                <p style="font-size:14px;color:#475569;">Log your meals and connect your wearable. Kygo starts building your baseline.</p>
               </div>
             </div>
             <div class="hiw-tl-node">
               <div class="hiw-tl-dot hiw-tl-dot-b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:20px;height:20px;"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z"/></svg></div>
               <div class="hiw-tl-text">
-                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#16A34A;margin-bottom:4px;">Day 7</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#15803D;margin-bottom:4px;">Day 7</div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px;">Patterns emerge</div>
-                <p style="font-size:14px;color:#64748B;">Your first correlations unlock. Kygo Advisor starts calling out what helps and hurts.</p>
+                <p style="font-size:14px;color:#475569;">Your first correlations unlock. Kygo Advisor starts calling out what helps and hurts.</p>
               </div>
             </div>
             <div class="hiw-tl-node">
               <div class="hiw-tl-dot hiw-tl-dot-c"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" style="width:20px;height:20px;"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div>
               <div class="hiw-tl-text">
-                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#16A34A;margin-bottom:4px;">Day 14</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#15803D;margin-bottom:4px;">Day 14</div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px;">The full picture</div>
-                <p style="font-size:14px;color:#64748B;">More metrics dial in. Pin experiments and watch the evidence grow stronger.</p>
+                <p style="font-size:14px;color:#475569;">More metrics dial in. Pin experiments and watch the evidence grow stronger.</p>
               </div>
             </div>
           </div>
@@ -260,48 +260,48 @@ class KygoHiw extends HTMLElement {
     </section>`;
 
     const pricing = !d.showFreeVsPro ? '' : `
-    <section style="position:relative;padding:clamp(56px,7vw,92px) 20px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;">
+    <section style="position:relative;padding:clamp(56px,7vw,92px) 20px;background:#F1F5F9;border-bottom:1px solid #E2E8F0;">
       <div style="max-width:940px;margin:0 auto;text-align:center;">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#16A34A;">One plan. Pick your billing.</span>
+        <span style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#15803D;">One plan. Pick your billing.</span>
         <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-0.03em;margin:12px 0 14px;color:#0F172A;">Same Kygo. Better yearly.</h2>
         <p style="font-size:clamp(16px,2.2vw,18px);color:#475569;max-width:540px;margin:0 auto 48px;">Same full feature set either way. Go yearly to save 70%, with 3 days free to try it.</p>
         <div style="display:flex;flex-wrap:wrap;gap:22px;justify-content:center;text-align:left;">
           <div style="flex:1 1 320px;max-width:400px;position:relative;background:#fff;border:2px solid #22C55E;border-radius:20px;padding:30px 26px;box-shadow:0 20px 48px -24px rgba(34,197,94,.45);">
-            <span style="position:absolute;top:-13px;left:26px;background:#22C55E;color:#fff;font-weight:700;font-size:11px;letter-spacing:.6px;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:0 8px 18px -6px rgba(34,197,94,.6);">Save 70% &middot; best value</span>
-            <div style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#16A34A;margin-bottom:6px;">Yearly</div>
-            <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:2px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;color:#0F172A;">$2.92</span><span style="font-size:14px;color:#94A3B8;font-weight:500;">/mo</span></div>
-            <p style="font-size:13px;color:#94A3B8;font-weight:500;margin-bottom:14px;">3 days free, then $34.99 billed yearly&nbsp;&nbsp;•&nbsp;&nbsp;cancel anytime</p>
-            <p style="font-size:14px;color:#64748B;margin-bottom:22px;">Everything Kygo does, for less than half the monthly price.</p>
+            <span style="position:absolute;top:-13px;left:26px;background:#22C55E;color:#0F172A;font-weight:700;font-size:11px;letter-spacing:.6px;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:0 8px 18px -6px rgba(34,197,94,.6);">Save 70% &middot; best value</span>
+            <div style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#15803D;margin-bottom:6px;">Yearly</div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:2px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;color:#0F172A;">$2.92</span><span style="font-size:14px;color:#475569;font-weight:500;">/mo</span></div>
+            <p style="font-size:13px;color:#475569;font-weight:500;margin-bottom:14px;">3 days free, then $34.99 billed yearly&nbsp;&nbsp;•&nbsp;&nbsp;cancel anytime</p>
+            <p style="font-size:14px;color:#475569;margin-bottom:22px;">Everything Kygo does, for less than half the monthly price.</p>
             <div class="hiwplan" style="display:flex;flex-direction:column;gap:12px;margin-bottom:26px;">${features}</div>
             <kygo-cta single block slug="how-it-works-pricing-yearly" surface="home" label="Get Kygo" note=""></kygo-cta>
           </div>
           <div style="flex:1 1 320px;max-width:400px;background:#fff;border:2px solid #E2E8F0;border-radius:20px;padding:30px 26px;box-shadow:0 4px 12px rgba(15,23,42,.04);">
-            <div style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#94A3B8;margin-bottom:6px;">Monthly</div>
-            <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:2px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;color:#0F172A;">$9.99</span><span style="font-size:14px;color:#94A3B8;font-weight:500;">/mo</span></div>
-            <p style="font-size:13px;color:#94A3B8;font-weight:500;margin-bottom:14px;">Billed monthly. Cancel anytime.</p>
-            <p style="font-size:14px;color:#64748B;margin-bottom:24px;">The same full Kygo feature set, month to month, no commitment.</p>
+            <div style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#475569;margin-bottom:6px;">Monthly</div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:2px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;color:#0F172A;">$9.99</span><span style="font-size:14px;color:#475569;font-weight:500;">/mo</span></div>
+            <p style="font-size:13px;color:#475569;font-weight:500;margin-bottom:14px;">Billed monthly. Cancel anytime.</p>
+            <p style="font-size:14px;color:#475569;margin-bottom:24px;">The same full Kygo feature set, month to month, no commitment.</p>
             <kygo-cta single block variant="outline" slug="how-it-works-pricing-monthly" surface="home" label="Choose monthly" note=""></kygo-cta>
           </div>
         </div>
-        <p style="font-size:14px;color:#94A3B8;font-weight:500;margin-top:28px;">Cancel anytime.</p>
+        <p style="font-size:14px;color:#475569;font-weight:500;margin-top:28px;">Cancel anytime.</p>
       </div>
     </section>`;
 
     this.shadowRoot.innerHTML = `
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
       *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
       :host {
         display:block;
-        font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+        font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
         background:#fff;
-        color:#1E293B;
+        color:#0F172A;
         line-height:1.6;
         -webkit-font-smoothing:antialiased;
         overflow-x:hidden;
       }
       .hiw-root { overflow-x:hidden; }
-      a { color:#16A34A; text-decoration:none; }
+      a { color: #15803D; text-decoration:none; }
       a:hover { color:#15803d; }
 
       /* Store CTA buttons */
@@ -337,16 +337,16 @@ class KygoHiw extends HTMLElement {
       details.hiwfaq summary { list-style:none; }
       details.hiwfaq summary::-webkit-details-marker { display:none; }
       details.hiwfaq summary .hiwchev { transition:transform .25s ease; }
-      details.hiwfaq[open] summary .hiwchev { transform:rotate(180deg); color:#22C55E; }
+      details.hiwfaq[open] summary .hiwchev { transform:rotate(180deg); color: #15803D; }
       details.hiwfaq[open] { border-color:#22C55E !important; box-shadow:0 4px 20px rgba(34,197,94,.1); }
-      details.hiwfaq[open] summary { color:#16A34A; }
+      details.hiwfaq[open] summary { color: #15803D; }
       details.hiwfaq:hover { border-color:#94A3B8; }
       details.hiwfaq[open]:hover { border-color:#22C55E; }
 
       /* Wearable chips (logo tile + brand label) — always one line, 7 brands */
       .hiw-logos { display:flex; flex-wrap:nowrap; align-items:flex-start; gap:12px; margin-bottom:22px; }
       .hiw-chip { display:flex; flex-direction:column; align-items:center; gap:6px; flex:0 0 auto; }
-      .hiw-chip-label { font-size:11px; font-weight:600; color:#64748B; white-space:nowrap; }
+      .hiw-chip-label { font-size:11px; font-weight:600; color: #475569; white-space:nowrap; }
       .hiw-logo { width:52px; height:52px; flex:0 0 auto; border-radius:12px; border:1px solid #E2E8F0; overflow:hidden; display:flex; align-items:center; justify-content:center; }
       @media (max-width:560px){
         .hiw-logos { gap:6px; justify-content:space-between; }
@@ -431,29 +431,29 @@ class KygoHiw extends HTMLElement {
         <div style="max-width:1180px;margin:0 auto;position:relative;">
           <div style="display:flex;flex-wrap:wrap;gap:clamp(40px,5vw,64px);align-items:center;">
             <div style="flex:1 1 420px;">
-              <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.1);color:#16A34A;padding:8px 15px;border-radius:999px;font-weight:600;font-size:13px;margin-bottom:22px;animation:hiwUp .6s ease-out both;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px;"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Setup in minutes. Answers in days.</div>
-              <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,52px);line-height:1.05;letter-spacing:-0.03em;margin-bottom:20px;animation:hiwUp .6s ease-out .06s both;">How Kygo connects your food to your <span style="color:#22C55E;">sleep, HRV &amp; recovery</span></h1>
+              <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.1);color:#15803D;padding:8px 15px;border-radius:999px;font-weight:600;font-size:13px;margin-bottom:22px;animation:hiwUp .6s ease-out both;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px;"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Setup in minutes. Answers in days.</div>
+              <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,52px);line-height:1.05;letter-spacing:-0.03em;margin-bottom:20px;animation:hiwUp .6s ease-out .06s both;">How Kygo connects your food to your <span style="color:#16A34A;">sleep, HRV &amp; recovery</span></h1>
               <p style="font-size:clamp(16px,2.2vw,19px);color:#475569;max-width:440px;margin-bottom:30px;line-height:1.6;animation:hiwUp .6s ease-out .12s both;">Kygo pairs your wearables with effortless food logging to reveal the personal patterns a calorie counter never could.</p>
               <div class="hiw-btnrow" style="margin-bottom:16px;animation:hiwUp .6s ease-out .18s both;">
                 <kygo-cta slug="how-it-works-hero" surface="home" align="left" note=""></kygo-cta>
               </div>
-              <p style="font-size:14px;color:#94A3B8;font-weight:500;animation:hiwUp .6s ease-out .24s both;">Two minute setup&nbsp;&nbsp;•&nbsp;&nbsp;3-day free trial&nbsp;&nbsp;•&nbsp;&nbsp;Cancel anytime</p>
+              <p style="font-size:14px;color:#475569;font-weight:500;animation:hiwUp .6s ease-out .24s both;">Two minute setup&nbsp;&nbsp;•&nbsp;&nbsp;3-day free trial&nbsp;&nbsp;•&nbsp;&nbsp;Cancel anytime</p>
             </div>
             <div style="flex:1 1 380px;position:relative;animation:hiwUp .7s ease-out .2s both;">
               <div style="position:relative;max-width:430px;margin:0 auto;">
                 <div style="position:relative;z-index:2;background:#fff;border:2px solid #E2E8F0;border-radius:20px;overflow:hidden;box-shadow:0 34px 70px -30px rgba(15,23,42,.42);animation:hiwFloat 6s ease-in-out infinite;">
                   <div style="padding:24px 24px 18px;">
-                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:30px;height:30px;border-radius:9px;background:rgba(34,197,94,.12);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" style="width:16px;height:16px;"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z"/></svg></div><span style="font-weight:600;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#94A3B8;">Kygo Advisor</span></div>
-                    <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;line-height:1.25;margin-bottom:8px;">Late caffeine is costing you <span style="color:#EF4444;">8 ms</span> of HRV</div>
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div style="width:30px;height:30px;border-radius:9px;background:rgba(34,197,94,.12);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" style="width:16px;height:16px;"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z"/></svg></div><span style="font-weight:600;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#475569;">Kygo Advisor</span></div>
+                    <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:22px;line-height:1.25;margin-bottom:8px;">Late caffeine is costing you <span style="color:#B91C1C;">8 ms</span> of HRV</div>
                     <p style="font-size:14px;color:#475569;margin-bottom:18px;">On days you go over 95mg, your HRV runs lower the next morning.</p>
-                    <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#94A3B8;width:78px;flex-shrink:0;">Confidence</span><div style="flex:1;height:9px;background:#F1F5F9;border-radius:99px;overflow:hidden;"><div style="width:80%;height:100%;background:#22C55E;border-radius:99px;transform-origin:left;animation:hiwBar 6s ease-in-out infinite;"></div></div></div>
+                    <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#475569;width:78px;flex-shrink:0;">Confidence</span><div style="flex:1;height:9px;background:#F1F5F9;border-radius:99px;overflow:hidden;"><div style="width:80%;height:100%;background:#22C55E;border-radius:99px;transform-origin:left;animation:hiwBar 6s ease-in-out infinite;"></div></div></div>
                   </div>
-                  <div style="display:flex;background:#F8FAFC;border-top:1px solid #E2E8F0;">
-                    <div style="flex:1;padding:13px 20px;border-right:1px solid #E2E8F0;"><div style="font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px;">Oura · HRV</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;">42<span style="font-size:11px;color:#94A3B8;font-weight:600;"> ms</span></div></div>
-                    <div style="flex:1;padding:13px 20px;"><div style="font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px;">Lunch logged</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;">690<span style="font-size:11px;color:#94A3B8;font-weight:600;"> kcal</span></div></div>
+                  <div style="display:flex;background:#F1F5F9;border-top:1px solid #E2E8F0;">
+                    <div style="flex:1;padding:13px 20px;border-right:1px solid #E2E8F0;"><div style="font-size:10px;color:#475569;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px;">Oura · HRV</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;">42<span style="font-size:11px;color:#475569;font-weight:600;"> ms</span></div></div>
+                    <div style="flex:1;padding:13px 20px;"><div style="font-size:10px;color:#475569;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px;">Lunch logged</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;">690<span style="font-size:11px;color:#475569;font-weight:600;"> kcal</span></div></div>
                   </div>
                 </div>
-                <div class="hiw-synced" style="position:absolute;top:-24px;right:-24px;z-index:3;background:#1E293B;color:#fff;border-radius:16px;padding:12px 17px 12px 14px;box-shadow:0 20px 40px -16px rgba(15,23,42,.5);animation:hiwFloatB 5s ease-in-out infinite;"><div style="display:flex;align-items:center;gap:10px;"><span style="display:flex;"><span class="hiw-synced-av" style="width:26px;height:26px;border-radius:7px;overflow:hidden;border:1.5px solid #1E293B;background:#fff;"><img src="${d.logos.oura}" alt="Oura" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></span><span class="hiw-synced-av hiw-synced-av2" style="width:26px;height:26px;border-radius:7px;overflow:hidden;border:1.5px solid #1E293B;background:#fff;margin-left:-9px;padding:4px;"><img src="${d.logos.apple}" alt="Apple Health" loading="lazy" style="width:100%;height:100%;object-fit:contain;"></span></span><span style="display:flex;align-items:center;gap:7px;"><span style="width:8px;height:8px;border-radius:99px;background:#22C55E;animation:hiwPulse 2.2s ease-in-out infinite;"></span><span class="hiw-synced-lbl" style="font-size:13px;color:#fff;font-weight:600;letter-spacing:.3px;">Synced</span></span></div></div>
+                <div class="hiw-synced" style="position:absolute;top:-24px;right:-24px;z-index:3;background:#0F172A;color:#fff;border-radius:16px;padding:12px 17px 12px 14px;box-shadow:0 20px 40px -16px rgba(15,23,42,.5);animation:hiwFloatB 5s ease-in-out infinite;"><div style="display:flex;align-items:center;gap:10px;"><span style="display:flex;"><span class="hiw-synced-av" style="width:26px;height:26px;border-radius:7px;overflow:hidden;border:1.5px solid #0F172A;background:#fff;"><img src="${d.logos.oura}" alt="Oura" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></span><span class="hiw-synced-av hiw-synced-av2" style="width:26px;height:26px;border-radius:7px;overflow:hidden;border:1.5px solid #0F172A;background:#fff;margin-left:-9px;padding:4px;"><img src="${d.logos.apple}" alt="Apple Health" loading="lazy" style="width:100%;height:100%;object-fit:contain;"></span></span><span style="display:flex;align-items:center;gap:7px;"><span style="width:8px;height:8px;border-radius:99px;background:#22C55E;animation:hiwPulse 2.2s ease-in-out infinite;"></span><span class="hiw-synced-lbl" style="font-size:13px;color:#fff;font-weight:600;letter-spacing:.3px;">Synced</span></span></div></div>
               </div>
             </div>
           </div>
@@ -471,35 +471,35 @@ class KygoHiw extends HTMLElement {
       </section>
 
       <!-- STEP 1: LOG -->
-      <section style="position:relative;padding:clamp(56px,7vw,92px) 20px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;overflow:hidden;">
+      <section style="position:relative;padding:clamp(56px,7vw,92px) 20px;background:#F1F5F9;border-bottom:1px solid #E2E8F0;overflow:hidden;">
         <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap-reverse;gap:clamp(36px,5vw,80px);align-items:center;">
           <div style="flex:1 1 360px;display:flex;justify-content:center;">
             <div style="width:100%;max-width:400px;background:#fff;border:2px solid #E2E8F0;border-radius:20px;padding:22px;box-shadow:0 28px 60px -30px rgba(15,23,42,.4);animation:hiwUp .7s ease-out .1s both,hiwFloat 6s ease-in-out 1s infinite;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
                 <div>
-                  <div style="font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#94A3B8;">Lunch</div>
+                  <div style="font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#475569;">Lunch</div>
                   <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;">Today, 12:40 PM</div>
                 </div>
                 <div style="position:relative;width:78px;height:78px;flex-shrink:0;">
                   <svg viewBox="0 0 120 120" style="width:78px;height:78px;transform:rotate(-90deg);"><circle cx="60" cy="60" r="52" fill="none" stroke="#F1F5F9" stroke-width="11"/><circle cx="60" cy="60" r="52" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="79" style="animation:hiwRing 6s ease-in-out infinite;"/></svg>
-                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:hiwCount 6s ease-in-out infinite;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;line-height:1;">690</span><span style="font-size:10px;color:#94A3B8;font-weight:600;">kcal</span></div>
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:hiwCount 6s ease-in-out infinite;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;line-height:1;">690</span><span style="font-size:10px;color:#475569;font-weight:600;">kcal</span></div>
                 </div>
               </div>
               <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:16px;">
-                <div style="display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid #F1F5F9;animation:hiwRowUp 6s ease-in-out infinite;"><span style="font-size:18px;">🍚</span><span style="flex:1;font-weight:500;font-size:14.5px;">White rice</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;color:#64748B;font-size:14px;">260</span></div>
-                <div style="display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid #F1F5F9;animation:hiwRowUp 6s ease-in-out .5s infinite;"><span style="font-size:18px;">🥩</span><span style="flex:1;font-weight:500;font-size:14.5px;">Cooked beef strips</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;color:#64748B;font-size:14px;">375</span></div>
-                <div style="display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid #F1F5F9;border-bottom:1px solid #F1F5F9;animation:hiwRowUp 6s ease-in-out 1s infinite;"><span style="font-size:18px;">🍊</span><span style="flex:1;font-weight:500;font-size:14.5px;">Clementine</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;color:#64748B;font-size:14px;">55</span></div>
+                <div style="display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid #F1F5F9;animation:hiwRowUp 6s ease-in-out infinite;"><span style="font-size:18px;">🍚</span><span style="flex:1;font-weight:500;font-size:14.5px;">White rice</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;color:#475569;font-size:14px;">260</span></div>
+                <div style="display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid #F1F5F9;animation:hiwRowUp 6s ease-in-out .5s infinite;"><span style="font-size:18px;">🥩</span><span style="flex:1;font-weight:500;font-size:14.5px;">Cooked beef strips</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;color:#475569;font-size:14px;">375</span></div>
+                <div style="display:flex;align-items:center;gap:11px;padding:8px 0;border-top:1px solid #F1F5F9;border-bottom:1px solid #F1F5F9;animation:hiwRowUp 6s ease-in-out 1s infinite;"><span style="font-size:18px;">🍊</span><span style="flex:1;font-weight:500;font-size:14.5px;">Clementine</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;color:#475569;font-size:14px;">55</span></div>
               </div>
               <div style="display:flex;gap:14px;">
-                <div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:5px;"><span style="color:#94A3B8;text-transform:uppercase;letter-spacing:.4px;">Protein</span><span>44g</span></div><div style="height:7px;background:#F1F5F9;border-radius:99px;overflow:hidden;"><div style="width:72%;height:100%;background:#22C55E;border-radius:99px;transform-origin:left;animation:hiwBar 6s ease-in-out infinite;"></div></div></div>
-                <div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:5px;"><span style="color:#94A3B8;text-transform:uppercase;letter-spacing:.4px;">Carbs</span><span>61g</span></div><div style="height:7px;background:#F1F5F9;border-radius:99px;overflow:hidden;"><div style="width:100%;height:100%;background:#22C55E;border-radius:99px;transform-origin:left;animation:hiwBar 6s ease-in-out .15s infinite;"></div></div></div>
-                <div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:5px;"><span style="color:#94A3B8;text-transform:uppercase;letter-spacing:.4px;">Fats</span><span>19g</span></div><div style="height:7px;background:#F1F5F9;border-radius:99px;overflow:hidden;"><div style="width:31%;height:100%;background:#22C55E;border-radius:99px;transform-origin:left;animation:hiwBar 6s ease-in-out .3s infinite;"></div></div></div>
+                <div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:5px;"><span style="color:#475569;text-transform:uppercase;letter-spacing:.4px;">Protein</span><span>44g</span></div><div style="height:7px;background:#F1F5F9;border-radius:99px;overflow:hidden;"><div style="width:72%;height:100%;background:#22C55E;border-radius:99px;transform-origin:left;animation:hiwBar 6s ease-in-out infinite;"></div></div></div>
+                <div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:5px;"><span style="color:#475569;text-transform:uppercase;letter-spacing:.4px;">Carbs</span><span>61g</span></div><div style="height:7px;background:#F1F5F9;border-radius:99px;overflow:hidden;"><div style="width:100%;height:100%;background:#22C55E;border-radius:99px;transform-origin:left;animation:hiwBar 6s ease-in-out .15s infinite;"></div></div></div>
+                <div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:5px;"><span style="color:#475569;text-transform:uppercase;letter-spacing:.4px;">Fats</span><span>19g</span></div><div style="height:7px;background:#F1F5F9;border-radius:99px;overflow:hidden;"><div style="width:31%;height:100%;background:#22C55E;border-radius:99px;transform-origin:left;animation:hiwBar 6s ease-in-out .3s infinite;"></div></div></div>
               </div>
             </div>
           </div>
           <div style="flex:1 1 380px;">
             <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:76px;line-height:1;color:#E2E8F0;animation:hiwUp .6s ease-out both;">01</div>
-            <div style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#16A34A;margin:8px 0 12px;animation:hiwUp .6s ease-out .04s both;">Step 01 · Log your food</div>
+            <div style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#15803D;margin:8px 0 12px;animation:hiwUp .6s ease-out .04s both;">Step 01 · Log your food</div>
             <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-0.03em;margin-bottom:14px;color:#0F172A;animation:hiwUp .6s ease-out .08s both;">Log a meal in seconds</h2>
             <p style="font-size:clamp(16px,2.2vw,18px);color:#475569;max-width:440px;margin-bottom:22px;animation:hiwUp .6s ease-out .12s both;">Snap a photo. Say it out loud. Scan a barcode. However you log, Kygo does the math.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;max-width:460px;animation:hiwUp .6s ease-out .16s both;">
@@ -510,7 +510,7 @@ class KygoHiw extends HTMLElement {
               <span style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid #E2E8F0;border-radius:999px;padding:9px 15px;font-weight:600;font-size:13.5px;color:#334155;"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" style="width:15px;height:15px;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>Search</span>
               <span style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid #E2E8F0;border-radius:999px;padding:9px 15px;font-weight:600;font-size:13.5px;color:#334155;"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" style="width:15px;height:15px;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved meals</span>
             </div>
-            <p style="font-size:14px;color:#94A3B8;font-weight:500;max-width:440px;animation:hiwUp .6s ease-out .2s both;">Already tracking elsewhere? Kygo imports nutrition automatically from Apple Health and Health Connect.</p>
+            <p style="font-size:14px;color:#475569;font-weight:500;max-width:440px;animation:hiwUp .6s ease-out .2s both;">Already tracking elsewhere? Kygo imports nutrition automatically from Apple Health and Health Connect.</p>
           </div>
         </div>
       </section>
@@ -520,11 +520,11 @@ class KygoHiw extends HTMLElement {
         <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(36px,5vw,80px);align-items:center;">
           <div style="flex:1 1 380px;">
             <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:76px;line-height:1;color:#EEF2F6;animation:hiwUp .6s ease-out both;">02</div>
-            <div style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#16A34A;margin:8px 0 12px;animation:hiwUp .6s ease-out .04s both;">Step 02 · Connect your wearable</div>
+            <div style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#15803D;margin:8px 0 12px;animation:hiwUp .6s ease-out .04s both;">Step 02 · Connect your wearable</div>
             <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-0.03em;margin-bottom:14px;color:#0F172A;animation:hiwUp .6s ease-out .08s both;">Connect your wearable in a tap</h2>
             <p style="font-size:clamp(16px,2.2vw,18px);color:#475569;max-width:440px;margin-bottom:22px;animation:hiwUp .6s ease-out .12s both;">Link what you already wear. Kygo pulls in sleep, HRV, resting heart rate, recovery, and activity on its own.</p>
             <div class="hiw-logos" style="animation:hiwUp .6s ease-out .16s both;">${wearableTiles}</div>
-            <p style="font-size:14px;color:#94A3B8;font-weight:500;max-width:440px;animation:hiwUp .6s ease-out .2s both;">Wear more than one? Kygo picks the most accurate source for each metric automatically.</p>
+            <p style="font-size:14px;color:#475569;font-weight:500;max-width:440px;animation:hiwUp .6s ease-out .2s both;">Wear more than one? Kygo picks the most accurate source for each metric automatically.</p>
           </div>
           <div style="flex:1 1 360px;display:flex;justify-content:center;">
             <div style="width:100%;max-width:430px;background:#0F172A;border-radius:20px;padding:22px;box-shadow:0 30px 64px -30px rgba(15,23,42,.6);animation:hiwUp .7s ease-out .1s both,hiwFloat 6s ease-in-out 1s infinite;">
@@ -554,19 +554,19 @@ class KygoHiw extends HTMLElement {
             <div style="width:100%;max-width:440px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 34px 70px -30px rgba(0,0,0,.7);animation:hiwUp .7s ease-out .1s both,hiwFloat 6s ease-in-out 1s infinite;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
                 <div style="display:flex;align-items:center;gap:9px;"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" style="width:18px;height:18px;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:#0F172A;">HRV</span></div>
-                <span style="font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#94A3B8;">Pattern over 29 days</span>
+                <span style="font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#475569;">Pattern over 29 days</span>
               </div>
-              <div style="font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#16A34A;margin-bottom:8px;">Helping</div>
+              <div style="font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#15803D;margin-bottom:8px;">Helping</div>
               <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
-                <div style="display:flex;align-items:center;gap:11px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:11px;padding:11px 13px;animation:hiwRowUp 7s ease-in-out infinite;"><span style="font-size:16px;">🥗</span><span style="flex:1;color:#1E293B;font-weight:500;font-size:14px;">Dinner before 7pm</span><span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#16A34A;background:#F0FDF4;border:1px solid #BBF7D0;padding:3px 9px;border-radius:999px;">↑ Strong</span></div>
-                <div style="display:flex;align-items:center;gap:11px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:11px;padding:11px 13px;animation:hiwRowUp 7s ease-in-out .4s infinite;"><span style="font-size:16px;">💊</span><span style="flex:1;color:#1E293B;font-weight:500;font-size:14px;">Magnesium before bed</span><span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#16A34A;background:#F0FDF4;border:1px solid #BBF7D0;padding:3px 9px;border-radius:999px;">↑ Likely</span></div>
+                <div style="display:flex;align-items:center;gap:11px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:11px;padding:11px 13px;animation:hiwRowUp 7s ease-in-out infinite;"><span style="font-size:16px;">🥗</span><span style="flex:1;color:#0F172A;font-weight:500;font-size:14px;">Dinner before 7pm</span><span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#15803D;background:#F0FDF4;border:1px solid #BBF7D0;padding:3px 9px;border-radius:999px;">↑ Strong</span></div>
+                <div style="display:flex;align-items:center;gap:11px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:11px;padding:11px 13px;animation:hiwRowUp 7s ease-in-out .4s infinite;"><span style="font-size:16px;">💊</span><span style="flex:1;color:#0F172A;font-weight:500;font-size:14px;">Magnesium before bed</span><span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#15803D;background:#F0FDF4;border:1px solid #BBF7D0;padding:3px 9px;border-radius:999px;">↑ Likely</span></div>
               </div>
-              <div style="font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#EF4444;margin-bottom:8px;">Hurting</div>
+              <div style="font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#B91C1C;margin-bottom:8px;">Hurting</div>
               <div style="display:flex;flex-direction:column;gap:8px;">
-                <div style="display:flex;align-items:center;gap:11px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:11px;padding:11px 13px;animation:hiwRowUp 7s ease-in-out .8s infinite;"><span style="font-size:16px;">☕</span><span style="flex:1;color:#1E293B;font-weight:500;font-size:14px;">Caffeine after 3pm</span><span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#EF4444;background:#FEF2F2;border:1px solid #FECACA;padding:3px 9px;border-radius:999px;">↓ Strong</span></div>
+                <div style="display:flex;align-items:center;gap:11px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:11px;padding:11px 13px;animation:hiwRowUp 7s ease-in-out .8s infinite;"><span style="font-size:16px;">☕</span><span style="flex:1;color:#0F172A;font-weight:500;font-size:14px;">Caffeine after 3pm</span><span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;padding:3px 9px;border-radius:999px;">↓ Strong</span></div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #F1F5F9;">
-                <span style="font-size:11px;color:#94A3B8;">Lags checked:</span>
+                <span style="font-size:11px;color:#475569;">Lags checked:</span>
                 <span style="font-size:11px;font-weight:600;color:#475569;background:#F1F5F9;padding:3px 9px;border-radius:999px;white-space:nowrap;">Same day</span>
                 <span style="font-size:11px;font-weight:600;color:#475569;background:#F1F5F9;padding:3px 9px;border-radius:999px;white-space:nowrap;">Next day</span>
               </div>
@@ -583,7 +583,7 @@ class KygoHiw extends HTMLElement {
               <div class="hiw-btnrow" style="margin-bottom:16px;animation:hiwUp .6s ease-out .18s both;">
                 <kygo-cta theme="dark" slug="how-it-works-step3" surface="home" align="left" note=""></kygo-cta>
               </div>
-              <p style="font-size:14px;color:#64748B;font-weight:500;max-width:440px;animation:hiwUp .6s ease-out .24s both;">Correlations unlock after about seven days of logging. Included with Pro.</p>
+              <p style="font-size:14px;color:#94A3B8;font-weight:500;max-width:440px;animation:hiwUp .6s ease-out .24s both;">Correlations unlock after about seven days of logging. Included with Pro.</p>
             </div>
           </div>
         </div>
@@ -605,18 +605,18 @@ class KygoHiw extends HTMLElement {
               <div class="hiw-btnrow" style="margin-bottom:22px;">
                 <kygo-cta theme="dark" slug="how-it-works-footer" surface="home" note=""></kygo-cta>
               </div>
-              <p style="font-size:14px;color:#64748B;font-weight:500;">Two minute setup&nbsp;&nbsp;•&nbsp;&nbsp;3-day free trial&nbsp;&nbsp;•&nbsp;&nbsp;Cancel anytime</p>
+              <p style="font-size:14px;color:#94A3B8;font-weight:500;">Two minute setup&nbsp;&nbsp;•&nbsp;&nbsp;3-day free trial&nbsp;&nbsp;•&nbsp;&nbsp;Cancel anytime</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- TESTIMONIALS -->
-      <section style="padding:clamp(52px,7vw,80px) 0;background:#F8FAFC;border-top:1px solid #E2E8F0;overflow:hidden;">
+      <section style="padding:clamp(52px,7vw,80px) 0;background:#F1F5F9;border-top:1px solid #E2E8F0;overflow:hidden;">
         <div style="max-width:560px;margin:0 auto 34px;padding:0 20px;text-align:center;">
-          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:#16A34A;margin-bottom:8px;">Testimonials</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:#15803D;margin-bottom:8px;">Testimonials</div>
           <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-0.02em;color:#0F172A;margin-bottom:10px;">What our users say</h2>
-          <p style="font-size:15px;color:#64748B;">Real reviews from people who connected a wearable and started seeing their own patterns.</p>
+          <p style="font-size:15px;color:#475569;">Real reviews from people who connected a wearable and started seeing their own patterns.</p>
         </div>
         <div style="max-width:1040px;margin:0 auto;">
           <div class="hiwmarquee" style="overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);">
@@ -629,7 +629,7 @@ class KygoHiw extends HTMLElement {
       <section style="padding:clamp(56px,7vw,88px) 20px;background:#fff;">
         <div style="max-width:760px;margin:0 auto;">
           <div style="text-align:center;margin-bottom:36px;">
-            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:#16A34A;margin-bottom:8px;">Questions &amp; answers</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:#15803D;margin-bottom:8px;">Questions &amp; answers</div>
             <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-0.03em;color:#0F172A;margin-bottom:12px;">Frequently asked questions</h2>
             <p style="font-size:clamp(16px,2.2vw,18px);color:#475569;">Everything you need to know before you start. <a href="https://www.kygo.app/faq">See the full help center</a>.</p>
           </div>

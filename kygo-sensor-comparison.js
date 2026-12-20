@@ -453,7 +453,7 @@ class KygoSensorComparison extends HTMLElement {
       ctx.fill();
 
       // Value on bar
-      ctx.fillStyle = '#1E293B';
+      ctx.fillStyle = '#0F172A';
       ctx.font = `bold ${isMobile ? 11 : 13}px Space Grotesk, sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillText(d.value.toString(), x + barWidth / 2, y - 5);
@@ -510,7 +510,7 @@ class KygoSensorComparison extends HTMLElement {
     });
 
     // Center text
-    ctx.fillStyle = '#1E293B';
+    ctx.fillStyle = '#0F172A';
     ctx.font = 'bold 22px Space Grotesk, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(total.toString(), cx, cy + 2);
@@ -526,7 +526,7 @@ class KygoSensorComparison extends HTMLElement {
       ctx.beginPath();
       ctx.arc(legendX, legendY + 6, 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#1E293B';
+      ctx.fillStyle = '#0F172A';
       ctx.font = '13px DM Sans, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(`${d.label} (${d.value})`, legendX + 14, legendY + 10);
@@ -597,7 +597,7 @@ class KygoSensorComparison extends HTMLElement {
       }
 
       // Detail text after bar
-      ctx.fillStyle = d.value > 0 ? '#1E293B' : '#94A3B8';
+      ctx.fillStyle = d.value > 0 ? '#0F172A' : '#94A3B8';
       ctx.font = `${isMobile ? 10 : 11}px DM Sans, sans-serif`;
       ctx.textAlign = 'left';
       const textX = d.value > 0 ? chartLeft + barW + 8 : chartLeft + 12;
@@ -731,7 +731,7 @@ class KygoSensorComparison extends HTMLElement {
       ctx.beginPath();
       ctx.arc(legendX, legendY + 5, 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#1E293B';
+      ctx.fillStyle = '#0F172A';
       ctx.font = `${isMobile ? 10 : 11}px DM Sans, sans-serif`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
@@ -843,7 +843,7 @@ class KygoSensorComparison extends HTMLElement {
           <thead>
             <tr>
               <th class="col-label">Sensor</th>
-              ${deviceKeys.map(dk => `<th class="col-device"><span class="th-name" style="color:${devices[dk].color}">${devices[dk].short}</span></th>`).join('')}
+              ${deviceKeys.map(dk => `<th class="col-device"><span class="th-name" style="color:#0F172A;border-bottom:3px solid ${devices[dk].color};padding-bottom:3px">${devices[dk].short}</span></th>`).join('')}
             </tr>
           </thead>
           <tbody>
@@ -883,7 +883,7 @@ class KygoSensorComparison extends HTMLElement {
             <tr>
               <th class="col-label">Metric</th>
               <th class="col-sensor">Sensor</th>
-              ${deviceKeys.map(dk => `<th class="col-device"><span class="th-name" style="color:${devices[dk].color}">${devices[dk].short}</span></th>`).join('')}
+              ${deviceKeys.map(dk => `<th class="col-device"><span class="th-name" style="color:#0F172A;border-bottom:3px solid ${devices[dk].color};padding-bottom:3px">${devices[dk].short}</span></th>`).join('')}
             </tr>
           </thead>
           <tbody>
@@ -1099,28 +1099,28 @@ class KygoSensorComparison extends HTMLElement {
     if (m === 'ring') {
       const v = c.ringValue != null ? c.ringValue : 72;
       const off = (238.8 * (1 - v / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#1E293B">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#94A3B8">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#16A34A;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0F172A">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#64748B">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#15803D;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
     }
     if (m === 'pulse') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#1E293B">${c.bpm}</text>` : ''}</svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#0F172A">${c.bpm}</text>` : ''}</svg>`;
     }
     if (m === 'gauge') {
       const pct = c.gaugePct != null ? c.gaugePct : 70;
       const off = (125.7 * (1 - pct / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#1E293B">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">${c.gaugeUnit || ''}</text></svg></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#0F172A">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">${c.gaugeUnit || ''}</text></svg></div>`;
     }
     if (m === 'decay') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtDecay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,197,94,0.22)"/><stop offset="1" stop-color="rgba(34,197,94,0)"/></linearGradient></defs><path d="M0 10 C40 10 46 58 96 66 L200 74 L200 88 L0 88 Z" fill="url(#mtDecay)"/><path d="M0 10 C40 10 46 58 96 66 L200 74" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="66" r="4" fill="#22C55E"/></svg>`;
     }
     if (m === 'hypno') {
       const rem = c.stage === 'rem', deep = c.stage === 'deep';
-      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#94A3B8"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
+      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#64748B"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
     }
     if (m === 'donut') {
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#1E293B">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#0F172A">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
     }
     if (m === 'range') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#1E293B">${c.rangeLabel || ''}</text></svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#0F172A">${c.rangeLabel || ''}</text></svg>`;
     }
     if (m === 'steps') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtSteps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><g><rect x="2" y="50" width="20" height="34" rx="4" fill="#CBD5E1"/><rect x="30" y="40" width="20" height="44" rx="4" fill="#86EFAC"/><rect x="58" y="58" width="20" height="26" rx="4" fill="#CBD5E1"/><rect x="86" y="20" width="20" height="64" rx="4" fill="url(#mtSteps)"/><rect x="114" y="44" width="20" height="40" rx="4" fill="#86EFAC"/><rect x="142" y="34" width="20" height="50" rx="4" fill="#22C55E" opacity="0.8"/><rect x="170" y="54" width="20" height="30" rx="4" fill="#CBD5E1"/></g></svg>`;
@@ -1158,13 +1158,13 @@ class KygoSensorComparison extends HTMLElement {
       const OE = 27, cy = 44;
       const sw = [10, 12, 8];
       const colors = ['#CBD5E1', '#94A3B8', '#16A34A'];
-      const lbl = ['#94A3B8', '#94A3B8', '#16A34A'];
+      const lbl = ['#64748B', '#64748B', '#15803D'];
       const cxs = [34, 100, 166];
       const body = r.map((rr, i) => {
         const w = sw[i] != null ? sw[i] : 10;
         const rad = OE - w / 2;
         const cx = cxs[i] != null ? cxs[i] : (200 / r.length) * (i + 0.5);
-        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#94A3B8'}">${rr.label}</text>`;
+        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#64748B'}">${rr.label}</text>`;
       }).join('');
       return `<svg viewBox="0 0 200 100" width="100%" style="display:block;">${body}</svg>`;
     }
@@ -1179,7 +1179,7 @@ class KygoSensorComparison extends HTMLElement {
         return `<rect x="${(cx - la).toFixed(1)}" y="${y}" width="${la.toFixed(1)}" height="10" rx="5" fill="#16A34A"/><rect x="${cx}" y="${y}" width="${lb.toFixed(1)}" height="10" rx="5" fill="#86EFAC"/>`;
       }).join('');
       const h = 24 + rows.length * 22;
-      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#16A34A">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#94A3B8">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
+      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#15803D">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#64748B">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
     }
     if (m === 'tiers') {
       const t = Array.isArray(c.tiers) ? c.tiers : [];
@@ -1191,7 +1191,7 @@ class KygoSensorComparison extends HTMLElement {
         const hh = Math.max(0.1, Math.min(1, tt.h)) * (base - 14);
         const y = base - hh;
         const fill = i === n - 1 ? 'url(#mtTier)' : (fills[i] || '#86EFAC');
-        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#94A3B8">${tt.label}</text>`;
+        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#64748B">${tt.label}</text>`;
         x += colW + gap;
         return out;
       }).join('');
@@ -1268,13 +1268,13 @@ class KygoSensorComparison extends HTMLElement {
       @media(min-width:720px){.rp-section{padding:80px 24px}}
       .rp-inner{max-width:1200px;margin:0 auto}
       .rp-head{margin-bottom:28px;max-width:720px}
-      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rp-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A))}
-      .rp-h2 .rp-hl{color:var(--kygo-green,var(--green,#22C55E))}
-      .rp-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rp-h2 .rp-hl{color: #16A34A}
+      .rp-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rp-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rp-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rp-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,var(--green,#22C55E)),var(--kygo-green-dark,var(--green-dark,#16A34A)));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rp-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rp-card:hover::after{opacity:1}
@@ -1284,12 +1284,12 @@ class KygoSensorComparison extends HTMLElement {
       .rp-card:hover .rp-media img{transform:scale(1.03)}
       .rp-media.rp-noimg img{display:none}
       .rp-body{flex:1;padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
-      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color: #15803D}
       .rp-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-      .rp-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rp-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:5px}
-      .rp-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,var(--gray-400,#94A3B8));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rp-open svg{width:15px;height:15px}
       </style>
       <section class="rp-section${bg === 'gray' ? ' rp-gray' : ''}" id="related-reading">
@@ -1325,26 +1325,26 @@ class KygoSensorComparison extends HTMLElement {
       @media(min-width:720px){.rt-section{padding:80px 24px}}
       .rt-inner{max-width:1200px;margin:0 auto}
       .rt-head{margin-bottom:28px;max-width:720px}
-      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rt-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-h2 .rt-hl{color:var(--kygo-green,#22C55E)}
-      .rt-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rt-h2 .rt-hl{color: #16A34A}
+      .rt-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rt-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rt-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rt-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,#22C55E),var(--kygo-green-dark,#16A34A));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rt-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rt-card:hover::after{opacity:1}
       .rt-card:focus-visible{outline:2px solid var(--kygo-green,#22C55E);outline-offset:3px}
       .rt-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-raised,#F1F5F9);display:flex;align-items:center;justify-content:center}
       .rt-panel{display:block;background:var(--bg-canvas,#fff);border:1px solid #EAECEF;border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08);padding:13px 15px;width:78%}
-      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--fg-3,#94A3B8);margin-bottom:8px}
+      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color: #475569;margin-bottom:8px}
       .rt-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
       .rt-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rt-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
-      .rt-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,#94A3B8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,#16A34A)}
+      .rt-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rt-open svg{width:15px;height:15px}
       </style>
       <section class="rt-section${bg === 'gray' ? ' rt-gray' : ''}" id="related-tools">
@@ -1464,7 +1464,7 @@ class KygoSensorComparison extends HTMLElement {
       .kp-wrap{margin:32px 0 0}
       .kp-wrap kygo-picks-card{display:block}
       .kp-hub{margin:14px 0 0;font-size:14px;line-height:1.5;color:#475569}
-      .kp-hub a{color:#16A34A;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+      .kp-hub a{color: #15803D;font-weight:600;text-decoration:underline;text-underline-offset:3px}
       .kp-hub a:hover{color:#0F172A}
       </style>
       <div class="kp-wrap">
@@ -1474,7 +1474,7 @@ class KygoSensorComparison extends HTMLElement {
 
   render() {
     const hs = this._heroStats;
-    const logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    const logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
 
     this.shadowRoot.innerHTML = `
       <style>${this._styles()}</style>
@@ -1594,7 +1594,7 @@ class KygoSensorComparison extends HTMLElement {
 
       ${this._renderRelatedPosts()}
 
-      <footer class="tool-footer" style="background:#F8FAFC">
+      <footer class="tool-footer" style="background:#F1F5F9">
         <div class="container">
           <p class="footer-disclaimer">This content is for informational purposes only and is not medical advice. Always consult a qualified healthcare provider before making health decisions based on wearable data.</p>
           <p class="footer-copyright">Data sourced from official manufacturer specs, support documentation, and independent reviews. Last updated October 25, 2026.</p>
@@ -1608,18 +1608,18 @@ class KygoSensorComparison extends HTMLElement {
 
   _styles() {
     return `
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
       :host {
-        --dark: #1E293B;
-        --dark-card: #0F172A;
-        --light: #F8FAFC;
+        --dark: #0F172A;
+        --dark-card: #1E293B;
+        --light: #F1F5F9;
         --green: #22C55E;
         --green-dark: #16A34A;
         --green-light: rgba(34,197,94,0.1);
         --yellow: #FBBF24;
         --red: #EF4444;
-        --gray-50: #f9fafb;
+        --gray-50: #F1F5F9;
         --gray-100: #F1F5F9;
         --gray-200: #E2E8F0;
         --gray-300: #CBD5E1;
@@ -1631,7 +1631,7 @@ class KygoSensorComparison extends HTMLElement {
         --shadow: 0 4px 12px rgba(0,0,0,0.04);
         --shadow-hover: 0 12px 32px rgba(0,0,0,0.08);
         display: block;
-        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background: var(--light);
         color: var(--dark);
         line-height: 1.6;
@@ -1653,41 +1653,41 @@ class KygoSensorComparison extends HTMLElement {
       .hero-light-inner { max-width: 1200px; margin: 0 auto; padding: 48px 20px 36px; }
       .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; margin-bottom: 32px; }
       @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 48px; } .hero-light-inner { padding: 64px 24px 48px; } }
-      .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.10); color: var(--green-dark); padding: 6px 14px; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; }
+      .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.10); color: #15803D; padding: 6px 14px; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; }
       .hero-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex: none; }
       .hero-light h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--dark); font-size: clamp(30px, 5.5vw, 58px); line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 18px; }
-      .hero-light h1 .hl { color: var(--green); }
+      .hero-light h1 .hl { color: #16A34A; }
       .hero-lede { font-size: clamp(15px, 1.6vw, 18px); line-height: 1.55; color: var(--gray-600); max-width: 60ch; margin: 0; }
       .hero-lede strong { color: var(--dark); font-weight: 600; }
       .hero-vis { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(158deg, #ffffff 0%, #EEF2F7 100%); border: 1px solid var(--gray-200); border-radius: 20px; padding: 18px 20px 20px; box-shadow: 0 16px 40px rgba(15,23,42,0.08); }
       .hero-vis::before { content: ''; position: absolute; top: -90px; right: -70px; width: 240px; height: 240px; background: radial-gradient(closest-side, rgba(34,197,94,0.16), transparent); pointer-events: none; }
       .hero-vis-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-      .hero-vis-title { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gray-400); }
+      .hero-vis-title { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #475569; }
       .hero-vis-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(34,197,94,0.18); flex: none; }
-      .hero-vis-tag { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: var(--green-dark); background: var(--green-light); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+      .hero-vis-tag { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: #15803D; background: var(--green-light); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
       .hv-two { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
       .hv-col { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; padding: 12px 6px; }
       .hv-col + .hv-col { border-left: 1px solid var(--gray-200); }
       .hv-label { font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--gray-600); }
       .hv-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 7vw, 46px); line-height: 1; letter-spacing: -0.02em; color: var(--gray-600); }
-      .hv-val.good { color: var(--green-dark); }
+      .hv-val.good { color: #15803D; }
       .hv-bar { width: 100%; max-width: 150px; height: 8px; border-radius: 999px; background: var(--gray-100); overflow: hidden; }
       .hv-fill { display: block; height: 100%; border-radius: 999px; background: var(--gray-400); }
       .hv-fill.good { background: var(--green); }
-      .hv-cap { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: var(--gray-400); }
-      .hv-cap.good { color: var(--green-dark); }
-      .hv-foot { position: relative; display: block; text-align: center; margin-top: 12px; font-size: 12px; color: var(--gray-400); }
+      .hv-cap { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: #475569; }
+      .hv-cap.good { color: #15803D; }
+      .hv-foot { position: relative; display: block; text-align: center; margin-top: 12px; font-size: 12px; color: #475569; }
       @media (max-width: 880px) { .hero-vis { width: 100%; max-width: 440px; margin: 4px auto 0; } }
       .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; border-top: 1px solid var(--gray-200); padding-top: 24px; }
       @media (min-width: 720px) { .hero-stats { grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 28px; } }
-      .hero-stat .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1; color: var(--green); letter-spacing: -0.02em; }
-      .hero-stat .lbl { margin-top: 10px; color: var(--gray-400); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; line-height: 1.4; }
+      .hero-stat .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1; color: #15803D; letter-spacing: -0.02em; }
+      .hero-stat .lbl { margin-top: 10px; color: #475569; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; line-height: 1.4; }
       .hv-body { position: relative; display: flex; align-items: center; gap: 16px; padding: 6px 2px 2px; }
-      .hv-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(38px, 8vw, 54px); line-height: 1; letter-spacing: -0.02em; color: var(--green-dark); flex: none; }
+      .hv-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(38px, 8vw, 54px); line-height: 1; letter-spacing: -0.02em; color: #15803D; flex: none; }
       .hv-text { font-size: 13.5px; line-height: 1.5; color: var(--gray-600); }
       .hv-text p { margin: 0; }
       .hv-text strong { color: var(--dark); font-weight: 600; }
-      .hv-src { display: block; margin-top: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: var(--gray-400); }
+      .hv-src { display: block; margin-top: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: #475569; }
       .hero-stat .unit { font-size: 0.5em; font-weight: 600; margin-left: 2px; }
 
       /* Stats Bar */
@@ -1697,7 +1697,7 @@ class KygoSensorComparison extends HTMLElement {
       .stat-card { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 10px 16px; min-width: 160px; flex-shrink: 0; }
       .stat-img { width: 36px; height: 36px; object-fit: contain; }
       .stat-name { font-weight: 600; font-size: 13px; display: block; }
-      .stat-count { font-size: 12px; color: var(--gray-400); }
+      .stat-count { font-size: 12px; color: #475569; }
 
       /* Main Tabs */
       .compare-section { padding: 48px 0; }
@@ -1707,13 +1707,13 @@ class KygoSensorComparison extends HTMLElement {
       .main-tabs::-webkit-scrollbar { display: none; }
       .main-tab { display: flex; align-items: center; gap: 6px; padding: 10px 18px; border: 2px solid var(--gray-200); border-radius: 50px; background: #fff; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--gray-600); cursor: pointer; white-space: nowrap; transition: all 0.2s; }
       .main-tab:hover { border-color: var(--gray-300); }
-      .main-tab.active { background: var(--green-light); color: var(--green-dark); border-color: var(--green); }
+      .main-tab.active { background: var(--green-light); color: #166534; border-color: var(--green); }
       .tab-icon { width: 16px; height: 16px; display: flex; }
       .tab-icon svg { width: 100%; height: 100%; }
 
       /* Data Table */
       .table-scroll { overflow-x: auto; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); background: #fff; position: relative; -webkit-overflow-scrolling: touch; }
-      .table-scroll::after { content: 'Swipe to see all devices →'; display: block; text-align: center; font-size: 12px; color: var(--gray-400); padding: 8px; }
+      .table-scroll::after { content: 'Swipe to see all devices →'; display: block; text-align: center; font-size: 12px; color: #475569; padding: 8px; }
       @media (min-width: 1024px) { .table-scroll::after { display: none; } }
       .data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 900px; }
       .data-table th { background: var(--gray-50); padding: 12px 14px; text-align: left; font-weight: 600; font-size: 12px; color: var(--gray-600); border-bottom: 1px solid var(--gray-200); white-space: nowrap; position: sticky; top: 0; z-index: 2; }
@@ -1725,21 +1725,21 @@ class KygoSensorComparison extends HTMLElement {
       .amazon-row td { border-top: 1px solid var(--gray-200); background: #fff !important; padding: 10px 14px; }
       .amazon-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: var(--gray-600); text-decoration: none; white-space: nowrap; transition: color 0.2s; }
       .amazon-link:hover { color: var(--dark); }
-      .amazon-arrow { display: inline-flex; color: var(--green-dark); }
+      .amazon-arrow { display: inline-flex; color: #15803D; }
       .amazon-arrow svg { width: 14px; height: 14px; }
       .col-label { min-width: 170px; }
-      .col-sensor { min-width: 120px; color: var(--gray-400); font-size: 12px; }
+      .col-sensor { min-width: 120px; color: #475569; font-size: 12px; }
       .col-device { min-width: 110px; }
       .th-name { font-weight: 700; font-size: 12px; }
       .cell-label { font-weight: 600; }
-      .cell-sensor { color: var(--gray-400); font-size: 12px; }
+      .cell-sensor { color: #475569; font-size: 12px; }
       .cell-yes { color: var(--dark); }
       .cell-no { color: var(--gray-300); }
       .cell-check-icon, .cell-dash-icon { display: inline-flex; width: 16px; height: 16px; vertical-align: middle; margin-right: 4px; }
-      .cell-check-icon svg { color: var(--green); }
+      .cell-check-icon svg { color: #15803D; }
       .cell-dash-icon svg { color: var(--gray-300); }
       .cell-detail { font-size: 12px; color: var(--gray-600); }
-      .cell-note { font-size: 11px; color: var(--gray-400); font-style: italic; }
+      .cell-note { font-size: 11px; color: #475569; font-style: italic; }
 
       /* SpO2 Note */
       .spo2-note { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); border-radius: var(--radius-sm); padding: 12px 16px; margin-top: 12px; font-size: 13px; color: var(--gray-600); }
@@ -1756,7 +1756,7 @@ class KygoSensorComparison extends HTMLElement {
       .insights-section { padding: 64px 0; background: #fff; }
       .insights-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
       .insight-card { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 20px; }
-      .insight-icon { width: 32px; height: 32px; color: var(--green); margin-bottom: 10px; }
+      .insight-icon { width: 32px; height: 32px; color: #15803D; margin-bottom: 10px; }
       .insight-icon svg { width: 100%; height: 100%; }
       .insight-card h3 { font-size: 16px; margin-bottom: 8px; }
       .insight-card p { font-size: 14px; color: var(--gray-600); }
@@ -1769,7 +1769,7 @@ class KygoSensorComparison extends HTMLElement {
       .fda-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
       .fda-bar-wrap { height: 8px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
       .fda-bar { height: 100%; border-radius: 4px; transition: width 0.6s ease-out; }
-      .fda-features { font-size: 12px; color: var(--gray-400); }
+      .fda-features { font-size: 12px; color: #475569; }
 
       /* FAQ */
       .faq-section { padding: 48px 0; background: var(--bg-canvas, #fff); }
@@ -1779,9 +1779,9 @@ class KygoSensorComparison extends HTMLElement {
       .faq-q { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; cursor: pointer; list-style: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; line-height: 1.35; color: var(--fg-1, var(--dark)); }
       .faq-q::-webkit-details-marker { display: none; }
       .faq-q:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
-      .faq-chev { display: inline-flex; flex-shrink: 0; width: 18px; height: 18px; color: var(--fg-3, var(--gray-400)); transition: transform 0.2s; }
+      .faq-chev { display: inline-flex; flex-shrink: 0; width: 18px; height: 18px; color: #475569; transition: transform 0.2s; }
       .faq-chev svg { width: 100%; height: 100%; }
-      .faq-item[open] .faq-chev { transform: rotate(180deg); color: var(--green-dark); }
+      .faq-item[open] .faq-chev { transform: rotate(180deg); color: #15803D; }
       .faq-a { padding: 0 18px 16px; font-size: 14px; line-height: 1.6; color: var(--fg-2, var(--gray-600)); }
 
       /* Algorithm Cards */
@@ -1791,8 +1791,8 @@ class KygoSensorComparison extends HTMLElement {
       .algo-brand { display: flex; align-items: center; gap: 10px; }
       .algo-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
       .algo-brand h3 { font-size: 15px; }
-      .algo-count { font-size: 12px; color: var(--gray-400); background: var(--gray-100); padding: 2px 8px; border-radius: 50px; }
-      .algo-toggle { width: 20px; height: 20px; color: var(--gray-400); transition: transform 0.3s; }
+      .algo-count { font-size: 12px; color: #475569; background: var(--gray-100); padding: 2px 8px; border-radius: 50px; }
+      .algo-toggle { width: 20px; height: 20px; color: #475569; transition: transform 0.3s; }
       .algo-toggle svg { width: 100%; height: 100%; }
       .algo-card.expanded .algo-toggle { transform: rotate(180deg); }
       .algo-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.4s; padding: 0 18px; }
@@ -1800,9 +1800,9 @@ class KygoSensorComparison extends HTMLElement {
       .algo-item { padding: 12px 0; border-top: 1px solid var(--gray-100); }
       .algo-item:first-child { border-top: none; }
       .algo-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; color: var(--accent, var(--dark)); }
-      .algo-inputs { font-size: 12px; color: var(--gray-400); margin-bottom: 4px; }
+      .algo-inputs { font-size: 12px; color: #475569; margin-bottom: 4px; }
       .algo-what { font-size: 13px; margin-bottom: 4px; }
-      .algo-diff { font-size: 12px; color: var(--green-dark); background: var(--green-light); padding: 4px 8px; border-radius: 4px; display: inline-block; }
+      .algo-diff { font-size: 12px; color: #15803D; background: var(--green-light); padding: 4px 8px; border-radius: 4px; display: inline-block; }
 
       .pulse-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
       @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
@@ -1811,16 +1811,16 @@ class KygoSensorComparison extends HTMLElement {
       .kband-inner { position: relative; overflow: hidden; background: #fff; border: 2px solid #E2E8F0; border-radius: 20px; padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; gap: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
       .kband-glow { position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(34,197,94,0.14), transparent 65%); pointer-events: none; }
       .kband-copy { position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 620px; }
-      .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #16A34A; }
+      .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #15803D; }
       .kband-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: kygoPulse 2s ease-out infinite; }
-      .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3; color: #1E293B; }
+      .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.3; color: #0F172A; }
       .kband-actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
       .kband-note { flex-basis: 100%; width: 100%; margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #475569; text-align: center; }
       .kband-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; padding: 15px 24px; border-radius: 12px; white-space: nowrap; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
       .kband-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-      .kband-btn-ios { background: #22C55E; color: #fff; box-shadow: 0 6px 16px rgba(34,197,94,0.28); }
+      .kband-btn-ios { background: #22C55E; color: #0F172A; box-shadow: 0 6px 16px rgba(34,197,94,0.28); }
       .kband-btn-ios:hover { background: #16A34A; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(34,197,94,0.3); }
-      .kband-btn-android { background: #fff; color: #16A34A; border: 2px solid #E2E8F0; }
+      .kband-btn-android { background: #fff; color: #15803D; border: 2px solid #E2E8F0; }
       .kband-btn-android:hover { border-color: #22C55E; transform: translateY(-2px); }
       @keyframes kygoPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
       @media (max-width: 720px) {
@@ -1829,7 +1829,7 @@ class KygoSensorComparison extends HTMLElement {
         .kband-btn { width: 100%; justify-content: center; }
       }
       @media (prefers-reduced-motion: reduce) { .kband-dot { animation: none; } }
-      .kearly { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 16px; padding: 24px 20px; text-align: center; max-width: 780px; margin: 0 auto; }
+      .kearly { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 20px; padding: 24px 20px; text-align: center; max-width: 780px; margin: 0 auto; }
       .kearly-copy { font-size: 16px; line-height: 1.5; font-weight: 500; margin: 0 0 16px; color: var(--dark); }
       .kearly-btns { display: flex; flex-direction: column; gap: 10px; align-items: center; }
       .kearly-btns > a { width: 100%; max-width: 320px; justify-content: center; min-height: 48px; }
@@ -1847,26 +1847,26 @@ class KygoSensorComparison extends HTMLElement {
       .src { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1.5px solid var(--gray-200); border-radius: 12px; padding: 12px 14px; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
       a.src:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src--nolink { background: var(--gray-50); border-style: dashed; }
-      .src-tag { align-self: flex-start; font-family: 'Space Grotesk', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--green-dark); }
-      .src--nolink .src-tag { color: var(--gray-400); }
+      .src-tag { align-self: flex-start; font-family: 'Space Grotesk', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #15803D; }
+      .src--nolink .src-tag { color: #475569; }
       .src-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13.5px; color: var(--dark); line-height: 1.3; overflow-wrap: anywhere; }
-      a.src:hover .src-title { color: var(--green-dark); }
-      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--gray-400); line-height: 1.35; overflow-wrap: anywhere; }
-      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: var(--green-dark); }
+      a.src:hover .src-title { color: #15803D; }
+      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: #475569; line-height: 1.35; overflow-wrap: anywhere; }
+      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: #15803D; }
       .src-go svg { width: 12px; height: 12px; transition: transform .15s; }
       a.src:hover .src-go svg { transform: translate(1px,-1px); }
       .sources.src-extra { margin-top: 8px; }
       .sources.src-extra[hidden] { display: none; }
       .src-toggle-wrap { text-align: center; margin-top: 16px; }
-      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--gray-200); background: #fff; color: var(--green-dark); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--gray-200); background: #fff; color: #15803D; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
       .src-toggle:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src-toggle svg { width: 14px; height: 14px; transition: transform .2s; }
       .src-toggle.open svg { transform: rotate(90deg); }
 
       /* Footer */
       .tool-footer { padding: 24px 0 16px; text-align: center; background: #fff; border-top: 1px solid var(--gray-200); }
-      .footer-copyright { color: var(--gray-400); font-size: 12px; margin-top: 4px; }
-      .footer-disclaimer { font-size: 11px; color: var(--gray-400); line-height: 1.5; max-width: 560px; margin: 0 auto 12px; }
+      .footer-copyright { color: #475569; font-size: 12px; margin-top: 4px; }
+      .footer-disclaimer { font-size: 11px; color: #475569; line-height: 1.5; max-width: 560px; margin: 0 auto 12px; }
       .footer-affiliate { font-style: italic; }
 
       /* Responsive */

@@ -654,12 +654,12 @@ class KygoRemSleep extends HTMLElement {
 
   _directionConfig(dir) {
     const map = {
-      positive: { icon: 'arrowUp', label: 'Raises REM', color: '#16A34A', bg: 'rgba(34,197,94,0.1)' },
-      protects: { icon: 'shield', label: 'Protects REM', color: '#16A34A', bg: 'rgba(34,197,94,0.1)' },
-      negative: { icon: 'arrowDown', label: 'Lowers REM', color: '#EF4444', bg: 'rgba(239,68,68,0.1)' },
-      mixed: { icon: 'arrowLeftRight', label: 'Mixed', color: '#D97706', bg: 'rgba(251,191,36,0.12)' },
-      variable: { icon: 'arrowLeftRight', label: 'Sets timing', color: '#64748B', bg: 'rgba(148,163,184,0.12)' },
-      neutral: { icon: 'minus', label: 'No clear effect', color: '#64748B', bg: 'rgba(148,163,184,0.12)' }
+      positive: { icon: 'arrowUp', label: 'Raises REM', color: '#166534', bg: 'rgba(34,197,94,0.1)' },
+      protects: { icon: 'shield', label: 'Protects REM', color: '#166534', bg: 'rgba(34,197,94,0.1)' },
+      negative: { icon: 'arrowDown', label: 'Lowers REM', color: '#B91C1C', bg: 'rgba(239,68,68,0.1)' },
+      mixed: { icon: 'arrowLeftRight', label: 'Mixed', color: '#92400E', bg: 'rgba(251,191,36,0.12)' },
+      variable: { icon: 'arrowLeftRight', label: 'Sets timing', color: '#475569', bg: 'rgba(148,163,184,0.12)' },
+      neutral: { icon: 'minus', label: 'No clear effect', color: '#475569', bg: 'rgba(148,163,184,0.12)' }
     };
     return map[dir] || map.mixed;
   }
@@ -993,28 +993,28 @@ class KygoRemSleep extends HTMLElement {
     if (m === 'ring') {
       const v = c.ringValue != null ? c.ringValue : 72;
       const off = (238.8 * (1 - v / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#1E293B">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#94A3B8">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#16A34A;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0F172A">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#64748B">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#15803D;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
     }
     if (m === 'pulse') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#1E293B">${c.bpm}</text>` : ''}</svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#0F172A">${c.bpm}</text>` : ''}</svg>`;
     }
     if (m === 'gauge') {
       const pct = c.gaugePct != null ? c.gaugePct : 70;
       const off = (125.7 * (1 - pct / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#1E293B">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">${c.gaugeUnit || ''}</text></svg></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#0F172A">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">${c.gaugeUnit || ''}</text></svg></div>`;
     }
     if (m === 'decay') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtDecay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,197,94,0.22)"/><stop offset="1" stop-color="rgba(34,197,94,0)"/></linearGradient></defs><path d="M0 10 C40 10 46 58 96 66 L200 74 L200 88 L0 88 Z" fill="url(#mtDecay)"/><path d="M0 10 C40 10 46 58 96 66 L200 74" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="66" r="4" fill="#22C55E"/></svg>`;
     }
     if (m === 'hypno') {
       const rem = c.stage === 'rem', deep = c.stage === 'deep';
-      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#94A3B8"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
+      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#64748B"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
     }
     if (m === 'donut') {
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#1E293B">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#0F172A">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
     }
     if (m === 'range') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#1E293B">${c.rangeLabel || ''}</text></svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#0F172A">${c.rangeLabel || ''}</text></svg>`;
     }
     if (m === 'steps') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtSteps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><g><rect x="2" y="50" width="20" height="34" rx="4" fill="#CBD5E1"/><rect x="30" y="40" width="20" height="44" rx="4" fill="#86EFAC"/><rect x="58" y="58" width="20" height="26" rx="4" fill="#CBD5E1"/><rect x="86" y="20" width="20" height="64" rx="4" fill="url(#mtSteps)"/><rect x="114" y="44" width="20" height="40" rx="4" fill="#86EFAC"/><rect x="142" y="34" width="20" height="50" rx="4" fill="#22C55E" opacity="0.8"/><rect x="170" y="54" width="20" height="30" rx="4" fill="#CBD5E1"/></g></svg>`;
@@ -1052,13 +1052,13 @@ class KygoRemSleep extends HTMLElement {
       const OE = 27, cy = 44;
       const sw = [10, 12, 8];
       const colors = ['#CBD5E1', '#94A3B8', '#16A34A'];
-      const lbl = ['#94A3B8', '#94A3B8', '#16A34A'];
+      const lbl = ['#64748B', '#64748B', '#15803D'];
       const cxs = [34, 100, 166];
       const body = r.map((rr, i) => {
         const w = sw[i] != null ? sw[i] : 10;
         const rad = OE - w / 2;
         const cx = cxs[i] != null ? cxs[i] : (200 / r.length) * (i + 0.5);
-        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#94A3B8'}">${rr.label}</text>`;
+        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#64748B'}">${rr.label}</text>`;
       }).join('');
       return `<svg viewBox="0 0 200 100" width="100%" style="display:block;">${body}</svg>`;
     }
@@ -1073,7 +1073,7 @@ class KygoRemSleep extends HTMLElement {
         return `<rect x="${(cx - la).toFixed(1)}" y="${y}" width="${la.toFixed(1)}" height="10" rx="5" fill="#16A34A"/><rect x="${cx}" y="${y}" width="${lb.toFixed(1)}" height="10" rx="5" fill="#86EFAC"/>`;
       }).join('');
       const h = 24 + rows.length * 22;
-      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#16A34A">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#94A3B8">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
+      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#15803D">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#64748B">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
     }
     if (m === 'tiers') {
       const t = Array.isArray(c.tiers) ? c.tiers : [];
@@ -1085,7 +1085,7 @@ class KygoRemSleep extends HTMLElement {
         const hh = Math.max(0.1, Math.min(1, tt.h)) * (base - 14);
         const y = base - hh;
         const fill = i === n - 1 ? 'url(#mtTier)' : (fills[i] || '#86EFAC');
-        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#94A3B8">${tt.label}</text>`;
+        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#64748B">${tt.label}</text>`;
         x += colW + gap;
         return out;
       }).join('');
@@ -1162,13 +1162,13 @@ class KygoRemSleep extends HTMLElement {
       @media(min-width:720px){.rp-section{padding:80px 24px}}
       .rp-inner{max-width:1200px;margin:0 auto}
       .rp-head{margin-bottom:28px;max-width:720px}
-      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rp-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A))}
-      .rp-h2 .rp-hl{color:var(--kygo-green,var(--green,#22C55E))}
-      .rp-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rp-h2 .rp-hl{color: #16A34A}
+      .rp-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rp-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rp-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rp-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,var(--green,#22C55E)),var(--kygo-green-dark,var(--green-dark,#16A34A)));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rp-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rp-card:hover::after{opacity:1}
@@ -1178,12 +1178,12 @@ class KygoRemSleep extends HTMLElement {
       .rp-card:hover .rp-media img{transform:scale(1.03)}
       .rp-media.rp-noimg img{display:none}
       .rp-body{flex:1;padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
-      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color: #15803D}
       .rp-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-      .rp-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rp-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:5px}
-      .rp-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,var(--gray-400,#94A3B8));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rp-open svg{width:15px;height:15px}
       </style>
       <section class="rp-section${bg === 'gray' ? ' rp-gray' : ''}" id="related-reading">
@@ -1219,26 +1219,26 @@ class KygoRemSleep extends HTMLElement {
       @media(min-width:720px){.rt-section{padding:80px 24px}}
       .rt-inner{max-width:1200px;margin:0 auto}
       .rt-head{margin-bottom:28px;max-width:720px}
-      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rt-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-h2 .rt-hl{color:var(--kygo-green,#22C55E)}
-      .rt-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rt-h2 .rt-hl{color: #16A34A}
+      .rt-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rt-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rt-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rt-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,#22C55E),var(--kygo-green-dark,#16A34A));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rt-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rt-card:hover::after{opacity:1}
       .rt-card:focus-visible{outline:2px solid var(--kygo-green,#22C55E);outline-offset:3px}
       .rt-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-raised,#F1F5F9);display:flex;align-items:center;justify-content:center}
       .rt-panel{display:block;background:var(--bg-canvas,#fff);border:1px solid #EAECEF;border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08);padding:13px 15px;width:78%}
-      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--fg-3,#94A3B8);margin-bottom:8px}
+      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color: #475569;margin-bottom:8px}
       .rt-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
       .rt-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rt-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
-      .rt-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,#94A3B8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,#16A34A)}
+      .rt-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rt-open svg{width:15px;height:15px}
       </style>
       <section class="rt-section${bg === 'gray' ? ' rt-gray' : ''}" id="related-tools">
@@ -1313,7 +1313,7 @@ class KygoRemSleep extends HTMLElement {
   // palette. Pass 'gray' to sit on the tinted band.
 
   render() {
-    const logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    const logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
     const ouraImg = 'https://static.wixstatic.com/media/273a63_56ac2eb53faf43fab1903643b29c0bce~mv2.png';
     const appleImg = 'https://static.wixstatic.com/media/273a63_1a1ba0e735ea4d4d865c04f7c9540e69~mv2.png';
     const fitbitImg = 'https://static.wixstatic.com/media/273a63_c451e954ff8740338204915f904d8798~mv2.png';
@@ -1427,15 +1427,15 @@ class KygoRemSleep extends HTMLElement {
 
   _styles() {
     return `
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
       :host {
         --kygo-green:#22C55E; --kygo-green-dark:#16A34A; --kygo-green-light:#DCFCE7;
-        --kygo-dark:#0F172A; --kygo-light:#F8FAFC;
-        --bg-canvas:#FFFFFF; --bg-surface:#F8FAFC; --bg-raised:#F1F5F9;
-        --fg-1:#0F172A; --fg-2:#475569; --fg-3:#94A3B8; --border-subtle:#E2E8F0; --red:#EF4444;
+        --kygo-dark:#0F172A; --kygo-light:#F1F5F9;
+        --bg-canvas:#FFFFFF; --bg-surface:#F1F5F9; --bg-raised:#F1F5F9;
+        --fg-1:#0F172A; --fg-2:#475569; --fg-3:#475569; --border-subtle:#E2E8F0; --red:#EF4444;
         --shadow-md:0 8px 24px rgba(15,23,42,.06); --shadow-cta:0 8px 24px rgba(34,197,94,.30);
-        --font-display:'Space Grotesk',sans-serif; --font-body:'DM Sans',sans-serif;
+        --font-display:'Space Grotesk',sans-serif; --font-body:'Space Grotesk',sans-serif;
         --ease-out:cubic-bezier(.16,1,.3,1);
         display:block; font-family:var(--font-body); color:var(--fg-1); background:var(--bg-canvas);
         line-height:1.5; -webkit-font-smoothing:antialiased;
@@ -1451,9 +1451,9 @@ class KygoRemSleep extends HTMLElement {
       /* Nav */
 
       /* Buttons */
-      .btn { font-family:var(--font-body); font-weight:600; font-size:14px; padding:10px 18px; border-radius:10px; border:0; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:all .2s var(--ease-out); white-space:nowrap; }
+      .btn { font-family:var(--font-body); font-weight:600; font-size:14px; padding:10px 18px; border-radius: 12px; border:0; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:all .2s var(--ease-out); white-space:nowrap; }
       .btn svg { width:16px; height:16px; }
-      .btn-primary { background:var(--kygo-green); color:#fff; box-shadow:0 4px 12px rgba(34,197,94,.25); }
+      .btn-primary { background:var(--kygo-green); color: #0F172A; box-shadow:0 4px 12px rgba(34,197,94,.25); }
       .btn-primary:hover { background:var(--kygo-green-dark); transform:translateY(-1px); box-shadow:var(--shadow-cta); }
       .btn-lg { padding:14px 22px; font-size:15px; border-radius:12px; }
       .btn-lg svg { width:18px; height:18px; }
@@ -1463,30 +1463,30 @@ class KygoRemSleep extends HTMLElement {
       .hero-light-inner { max-width:1200px; margin:0 auto; padding:48px 20px 36px; }
       .hero-grid { display:grid; grid-template-columns:1fr; gap:24px; align-items:center; margin-bottom:32px; }
       @media (min-width:880px){ .hero-grid { grid-template-columns:1.15fr 1fr; gap:48px; } .hero-light-inner { padding:64px 24px 48px; } }
-      .hero-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(34,197,94,.10); color:var(--kygo-green-dark); padding:6px 14px; border-radius:999px; font-family:var(--font-display); font-size:11px; font-weight:600; letter-spacing:.5px; white-space:nowrap; }
+      .hero-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(34,197,94,.10); color: #15803D; padding:6px 14px; border-radius:999px; font-family:var(--font-display); font-size:11px; font-weight:600; letter-spacing:.5px; white-space:nowrap; }
       .hero-pill .dot { width:6px; height:6px; border-radius:50%; background:var(--kygo-green); flex:none; }
       .hero-light h1 { font-family:var(--font-display); font-weight:700; color:var(--fg-1); font-size:clamp(30px,5.5vw,56px); line-height:1.05; letter-spacing:-.02em; margin:18px 0; }
-      .hero-light h1 .hl { color:var(--kygo-green); }
+      .hero-light h1 .hl { color: #16A34A; }
       .hero-lede { font-size:clamp(15px,1.6vw,18px); line-height:1.55; color:var(--fg-2); max-width:60ch; margin:0; }
       .hero-lede strong { color:var(--fg-1); font-weight:600; }
       .hero-vis { position:relative; overflow:hidden; display:flex; flex-direction:column; gap:14px; background:linear-gradient(158deg,#fff 0%,#EEF2F7 100%); border:1px solid var(--border-subtle); border-radius:20px; padding:18px 20px; box-shadow:0 16px 40px rgba(15,23,42,.08); }
       .hero-vis::before { content:''; position:absolute; top:-90px; right:-70px; width:240px; height:240px; background:radial-gradient(closest-side,rgba(34,197,94,.16),transparent); pointer-events:none; }
       .hero-vis-head { position:relative; display:flex; align-items:center; justify-content:space-between; }
-      .hero-vis-title { display:inline-flex; align-items:center; gap:7px; font-family:var(--font-display); font-size:11px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color:var(--fg-3); }
+      .hero-vis-title { display:inline-flex; align-items:center; gap:7px; font-family:var(--font-display); font-size:11px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color: #475569; }
       .hero-vis-dot { width:7px; height:7px; border-radius:50%; background:var(--kygo-green); box-shadow:0 0 0 3px rgba(34,197,94,.18); }
-      .hero-vis-tag { font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:.3px; color:var(--kygo-green-dark); background:var(--kygo-green-light); padding:4px 10px; border-radius:999px; }
+      .hero-vis-tag { font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:.3px; color: #15803D; background:var(--kygo-green-light); padding:4px 10px; border-radius:999px; }
       .hv-body { position:relative; display:flex; align-items:center; gap:18px; }
-      .hv-big { flex:none; font-family:var(--font-display); font-weight:700; font-size:clamp(42px,9vw,68px); line-height:.92; letter-spacing:-.03em; color:var(--kygo-green-dark); }
+      .hv-big { flex:none; font-family:var(--font-display); font-weight:700; font-size:clamp(42px,9vw,68px); line-height:.92; letter-spacing:-.03em; color: #15803D; }
       .hv-text { flex:1; min-width:0; }
       .hv-text p { margin:0 0 8px; font-size:14px; line-height:1.55; color:var(--fg-2); }
       .hv-text p strong { color:var(--fg-1); font-weight:600; }
-      .hv-src { font-size:11px; color:var(--fg-3); }
+      .hv-src { font-size:11px; color: #475569; }
       @media (max-width:880px){ .hero-vis { width:100%; max-width:460px; margin:4px auto 0; } }
       .hero-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; border-top:1px solid var(--border-subtle); padding-top:24px; }
       @media (min-width:720px){ .hero-stats { grid-template-columns:repeat(4,1fr); gap:24px; padding-top:28px; } }
-      .hero-stat .num { font-family:var(--font-display); font-weight:700; font-size:clamp(28px,4vw,40px); line-height:1; color:var(--kygo-green); letter-spacing:-.02em; display:inline-flex; align-items:baseline; }
+      .hero-stat .num { font-family:var(--font-display); font-weight:700; font-size:clamp(28px,4vw,40px); line-height:1; color: #15803D; letter-spacing:-.02em; display:inline-flex; align-items:baseline; }
       .hero-stat .num .unit { font-size:.55em; margin-left:2px; }
-      .hero-stat .lbl { margin-top:10px; color:var(--fg-3); font-size:11px; text-transform:uppercase; letter-spacing:.5px; font-weight:600; line-height:1.4; }
+      .hero-stat .lbl { margin-top:10px; color: #475569; font-size:11px; text-transform:uppercase; letter-spacing:.5px; font-weight:600; line-height:1.4; }
 
       /* Sections */
       .section { padding:56px 20px; }
@@ -1496,9 +1496,9 @@ class KygoRemSleep extends HTMLElement {
       .section.bg-white { background:#fff; }
       .section.bg-light { background:var(--kygo-light); }
       .section-head { margin-bottom:28px; max-width:720px; }
-      .kicker { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.8px; color:var(--kygo-green-dark); background:var(--kygo-green-light); padding:6px 12px; border-radius:999px; }
+      .kicker { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.8px; color: #166534; background:var(--kygo-green-light); padding:6px 12px; border-radius:999px; }
       .section h2 { font-family:var(--font-display); font-weight:600; font-size:clamp(26px,4vw,42px); line-height:1.1; margin:16px 0 10px; letter-spacing:-.01em; }
-      .section h2 .hl { color:var(--kygo-green); }
+      .section h2 .hl { color: #16A34A; }
       .lede { color:var(--fg-2); font-size:16px; line-height:1.55; max-width:60ch; margin:0; }
       .lede strong { color:var(--fg-1); font-weight:600; }
 
@@ -1506,27 +1506,27 @@ class KygoRemSleep extends HTMLElement {
       .picks-grid { display:grid; grid-template-columns:1fr; gap:12px; }
       @media (min-width:620px){ .picks-grid { grid-template-columns:1fr 1fr; } }
       @media (min-width:980px){ .picks-grid { grid-template-columns:repeat(3,1fr); } }
-      .pick-card { background:#fff; border:1.5px solid var(--border-subtle); border-radius:16px; overflow:hidden; transition:border-color .2s, box-shadow .2s; }
+      .pick-card { background:#fff; border:1.5px solid var(--border-subtle); border-radius: 20px; overflow:hidden; transition:border-color .2s, box-shadow .2s; }
       .pick-card.expanded { border-color:var(--kygo-green); box-shadow:var(--shadow-md); }
       .pick-header { display:flex; align-items:center; gap:12px; padding:16px; cursor:pointer; }
-      .pick-icon { width:38px; height:38px; border-radius:10px; background:var(--kygo-green-light); color:var(--kygo-green-dark); display:inline-flex; align-items:center; justify-content:center; flex:none; }
+      .pick-icon { width:38px; height:38px; border-radius:10px; background:var(--kygo-green-light); color: #15803D; display:inline-flex; align-items:center; justify-content:center; flex:none; }
       .pick-icon svg { width:19px; height:19px; }
       .pick-warning .pick-icon { background:var(--bg-raised); color:var(--fg-2); }
       .pick-info { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
-      .pick-label { font-family:var(--font-display); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; color:var(--fg-3); }
+      .pick-label { font-family:var(--font-display); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; color: #475569; }
       .pick-answer { font-family:var(--font-display); font-weight:600; font-size:16px; color:var(--fg-1); line-height:1.2; }
-      .pick-toggle { color:var(--fg-3); flex:none; }
+      .pick-toggle { color: #475569; flex:none; }
       .pick-toggle svg { width:18px; height:18px; transition:transform .2s; }
-      .pick-card.expanded .pick-toggle svg { transform:rotate(180deg); color:var(--kygo-green-dark); }
+      .pick-card.expanded .pick-toggle svg { transform:rotate(180deg); color: #15803D; }
       .pick-body { display:none; padding:0 16px 16px 66px; }
       .pick-card.expanded .pick-body { display:block; }
       .pick-stat-detail { font-size:12px; color:var(--fg-2); background:var(--bg-surface); border-radius:8px; padding:8px 10px; margin-bottom:8px; }
-      .pick-stat-label { font-family:var(--font-display); font-weight:600; font-size:10px; text-transform:uppercase; letter-spacing:.3px; color:var(--kygo-green-dark); }
+      .pick-stat-label { font-family:var(--font-display); font-weight:600; font-size:10px; text-transform:uppercase; letter-spacing:.3px; color: #15803D; }
       .pick-note { margin:0 0 8px; font-size:13px; line-height:1.55; color:var(--fg-2); }
-      .pick-cat { font-size:11px; color:var(--fg-3); }
+      .pick-cat { font-size:11px; color: #475569; }
 
       /* Kygo CTA */
-      .kygo-cta-card { background:var(--kygo-dark); border-radius:24px; padding:40px 24px; position:relative; overflow:hidden; color:#fff; text-align:center; display:flex; flex-direction:column; align-items:center; }
+      .kygo-cta-card { background:var(--kygo-dark); border-radius: 20px; padding:40px 24px; position:relative; overflow:hidden; color:#fff; text-align:center; display:flex; flex-direction:column; align-items:center; }
       @media (min-width:720px){ .kygo-cta-card { padding:56px 40px; } }
       .kygo-cta-card::before { content:''; position:absolute; top:-160px; right:-160px; width:520px; height:520px; background:radial-gradient(closest-side,rgba(34,197,94,.30),transparent); pointer-events:none; }
       .kygo-cta-card::after { content:''; position:absolute; bottom:-180px; left:-180px; width:480px; height:480px; background:radial-gradient(closest-side,rgba(34,197,94,.12),transparent); pointer-events:none; }
@@ -1539,7 +1539,7 @@ class KygoRemSleep extends HTMLElement {
       @media (max-width:560px){ .kygo-cta-card .cta-btn-row .btn-lg { width:100%; justify-content:center; } }
       .kygo-cta-card .cta-works { position:relative; margin-top:26px; display:flex; flex-direction:column; align-items:center; gap:12px; color:rgba(255,255,255,.6); font-size:13px; }
       .kygo-cta-card .cta-badges { display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; }
-      .kygo-cta-card .cta-badges img { width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); padding:4px; object-fit:contain; }
+      .kygo-cta-card .cta-badges img { width:32px; height:32px; border-radius: 12px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); padding:4px; object-fit:contain; }
 
       .section-head.center { margin-left:auto; margin-right:auto; text-align:center; }
       .section-head.center .lede { margin-left:auto; margin-right:auto; }
@@ -1568,14 +1568,14 @@ class KygoRemSleep extends HTMLElement {
       .ab-row:focus-visible, .ab-toggle:focus-visible, .factor-header:focus-visible, .cat-tab:focus-visible { outline:2px solid var(--kygo-green); outline-offset:2px; }
       .ab-ico { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--bg-surface); border:1px solid var(--border-subtle); grid-row:span 2; }
       .ab-ico svg { width:19px; height:19px; }
-      .ab-col-more .ab-ico { color:var(--kygo-green-dark); }
-      .ab-col-less .ab-ico { color:var(--red); }
+      .ab-col-more .ab-ico { color: #15803D; }
+      .ab-col-less .ab-ico { color: #B91C1C; }
       .ab-main { display:flex; flex-direction:column; min-width:0; }
       .ab-name { font-family:var(--font-display); font-weight:600; font-size:15px; color:var(--fg-1); line-height:1.3; }
       .ab-dose { font-size:13px; color:var(--fg-2); line-height:1.45; }
       .ab-side { grid-column:2; display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin-top:6px; }
       .ab-result { font-size:12.5px; font-weight:600; color:var(--fg-1); line-height:1.35; }
-      .ab-ev { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:500; color:var(--fg-3); white-space:nowrap; }
+      .ab-ev { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:500; color: #475569; white-space:nowrap; }
       .ab-bars { display:inline-flex; align-items:flex-end; gap:2px; height:11px; }
       .ab-bars i { width:3px; border-radius:1px; background:var(--border-subtle); }
       .ab-bars i:nth-child(1) { height:5px; }
@@ -1587,19 +1587,19 @@ class KygoRemSleep extends HTMLElement {
       .ab-toggle:hover { color:var(--fg-1); background:var(--bg-surface); }
       .ab-toggle svg { width:16px; height:16px; transition:transform .2s; }
       .ab-col.open .ab-toggle svg { transform:rotate(180deg); }
-      .ab-foot { margin:14px auto 0; font-size:12.5px; color:var(--fg-3); text-align:center; max-width:640px; }
+      .ab-foot { margin:14px auto 0; font-size:12.5px; color: #475569; text-align:center; max-width:640px; }
 
       /* Category tabs + sort */
       .cat-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:16px; }
       .cat-tab { display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:50px; border:2px solid var(--border-subtle); background:#fff; font-family:inherit; font-size:13px; font-weight:500; color:var(--fg-2); cursor:pointer; white-space:nowrap; transition:all .2s; }
-      .cat-tab.active { background:rgba(34,197,94,.1); color:var(--kygo-green-dark); border-color:var(--kygo-green); }
+      .cat-tab.active { background:rgba(34,197,94,.1); color: #166534; border-color:var(--kygo-green); }
       .cat-tab:hover { border-color:var(--kygo-green); }
       .cat-tab-icon { width:16px; height:16px; display:flex; }
       .cat-tab-icon svg { width:16px; height:16px; }
-      .cat-tab-count { background:var(--bg-raised); color:var(--fg-3); font-size:11px; padding:1px 7px; border-radius:50px; }
-      .cat-tab.active .cat-tab-count { background:rgba(34,197,94,.2); color:var(--kygo-green-dark); }
+      .cat-tab-count { background:var(--bg-raised); color: #475569; font-size:11px; padding:1px 7px; border-radius:50px; }
+      .cat-tab.active .cat-tab-count { background:rgba(34,197,94,.2); color: #166534; }
       .sort-bar { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:20px; }
-      .sort-label { font-size:12px; font-weight:600; color:var(--fg-3); text-transform:uppercase; letter-spacing:.3px; }
+      .sort-label { font-size:12px; font-weight:600; color: #475569; text-transform:uppercase; letter-spacing:.3px; }
       .sort-select { padding:6px 28px 6px 12px; border-radius:50px; border:1px solid var(--border-subtle); background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; -webkit-appearance:none; appearance:none; font-family:inherit; font-size:13px; font-weight:500; color:var(--fg-2); cursor:pointer; }
       .sort-select:hover, .sort-select:focus { border-color:var(--kygo-green); outline:none; }
 
@@ -1607,7 +1607,7 @@ class KygoRemSleep extends HTMLElement {
       .factor-cards { display:grid; grid-template-columns:1fr; gap:12px; }
       @media (min-width:768px){ .factor-cards { grid-template-columns:1fr 1fr; align-items:start; } }
       .cat-note { grid-column:1 / -1; display:flex; gap:10px; align-items:flex-start; margin:0 0 4px; padding:14px 16px; border-radius:14px; background:rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.3); font-size:14px; line-height:1.55; color:var(--fg-2); }
-      .cat-note svg { width:18px; height:18px; flex:none; margin-top:2px; color:var(--kygo-green-dark); }
+      .cat-note svg { width:18px; height:18px; flex:none; margin-top:2px; color: #15803D; }
       .factor-card { background:#fff; border:1px solid var(--border-subtle); border-radius:20px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,.04); transition:box-shadow .3s, border-color .3s; scroll-margin-top:84px; }
       .factor-card:hover { box-shadow:0 12px 32px rgba(0,0,0,.08); border-color:#CBD5E1; }
       .factor-card.flash { border-color:var(--kygo-green); box-shadow:0 0 0 3px rgba(34,197,94,.25), 0 12px 32px rgba(0,0,0,.08); }
@@ -1616,26 +1616,26 @@ class KygoRemSleep extends HTMLElement {
       .badge-direction { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:50px; font-size:12px; font-weight:600; }
       .badge-icon { width:14px; height:14px; display:flex; }
       .badge-icon svg { width:14px; height:14px; }
-      .factor-toggle { width:24px; height:24px; color:var(--fg-3); transition:transform .3s; flex-shrink:0; }
+      .factor-toggle { width:24px; height:24px; color: #475569; transition:transform .3s; flex-shrink:0; }
       .factor-toggle svg { width:24px; height:24px; }
       .factor-card.expanded .factor-toggle { transform:rotate(180deg); }
       .factor-name { font-family:var(--font-display); font-weight:600; font-size:18px; line-height:1.25; margin:0 0 4px; color:var(--fg-1); }
       .factor-effect { font-size:14px; font-weight:600; color:var(--fg-2); margin:0 0 2px; line-height:1.45; }
       .factor-evidence-text { font-size:13px; color:var(--fg-1); margin:0; }
-      .evidence-label { color:var(--fg-3); font-weight:500; }
+      .evidence-label { color: #475569; font-weight:500; }
       .factor-body { max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.4,0,.2,1), padding .4s; padding:0 20px; }
       .factor-card.expanded .factor-body { max-height:1400px; padding:0 20px 20px; }
       .factor-detail { border-top:1px solid var(--bg-raised); padding-top:16px; display:flex; flex-direction:column; gap:12px; }
       .detail-row { display:flex; flex-direction:column; gap:2px; }
-      .detail-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; color:var(--fg-3); }
+      .detail-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; color: #475569; }
       .detail-value { font-size:14px; line-height:1.5; color:var(--fg-2); }
-      .factor-src { display:inline-flex; align-items:center; gap:4px; align-self:flex-start; font-size:13px; font-weight:500; color:var(--kygo-green); }
-      .factor-src:hover { color:var(--kygo-green-dark); }
+      .factor-src { display:inline-flex; align-items:center; gap:4px; align-self:flex-start; font-size:13px; font-weight:500; color: #15803D; }
+      .factor-src:hover { color: #15803D; }
       .factor-src svg { width:12px; height:12px; }
-      .factor-affiliate { display:inline-flex; align-items:center; gap:6px; align-self:flex-start; padding:10px 14px; border-radius:10px; border:1.5px solid var(--kygo-green-light); background:rgba(34,197,94,.06); color:var(--kygo-green-dark); font-size:13px; font-weight:600; }
+      .factor-affiliate { display:inline-flex; align-items:center; gap:6px; align-self:flex-start; padding:10px 14px; border-radius:10px; border:1.5px solid var(--kygo-green-light); background:rgba(34,197,94,.06); color: #15803D; font-size:13px; font-weight:600; }
       .factor-affiliate:hover { border-color:var(--kygo-green); background:rgba(34,197,94,.12); }
       .factor-affiliate svg { width:13px; height:13px; }
-      .factor-affiliate-note { font-size:11px; color:var(--fg-3); line-height:1.4; margin-top:-6px; }
+      .factor-affiliate-note { font-size:11px; color: #475569; line-height:1.4; margin-top:-6px; }
       @media (prefers-reduced-motion:reduce){ .factor-body { transition:none; } }
 
       /* Blog CTA */
@@ -1647,18 +1647,18 @@ class KygoRemSleep extends HTMLElement {
       .src { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
       a.src:hover { border-color: var(--kygo-green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src--nolink { background: var(--bg-surface); border-style: dashed; }
-      .src-tag { align-self: flex-start; font-family: var(--font-display); font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--kygo-green-dark); }
-      .src--nolink .src-tag { color: var(--fg-3); }
+      .src-tag { align-self: flex-start; font-family: var(--font-display); font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #15803D; }
+      .src--nolink .src-tag { color: #475569; }
       .src-title { font-family: var(--font-display); font-weight: 600; font-size: 13.5px; color: var(--fg-1); line-height: 1.3; overflow-wrap: anywhere; }
-      a.src:hover .src-title { color: var(--kygo-green-dark); }
-      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--fg-3); line-height: 1.35; overflow-wrap: anywhere; }
-      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: var(--kygo-green-dark); }
+      a.src:hover .src-title { color: #15803D; }
+      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: #475569; line-height: 1.35; overflow-wrap: anywhere; }
+      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: #15803D; }
       .src-go svg { width: 12px; height: 12px; transition: transform .15s; }
       a.src:hover .src-go svg { transform: translate(1px,-1px); }
       .sources.src-extra { margin-top: 8px; }
       .sources.src-extra[hidden] { display: none; }
       .src-toggle-wrap { text-align: center; margin-top: 16px; }
-      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: #fff; color: var(--kygo-green-dark); font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: #fff; color: #15803D; font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
       .src-toggle:hover { border-color: var(--kygo-green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src-toggle svg { width: 14px; height: 14px; transition: transform .2s; }
       .src-toggle.open svg { transform: rotate(90deg); }
@@ -1666,8 +1666,8 @@ class KygoRemSleep extends HTMLElement {
       /* Footer */
       .tool-footer { padding:56px 20px 40px; background:var(--kygo-light); color:var(--fg-2); border-top:1px solid var(--border-subtle); }
       .tool-footer .container { max-width:720px; margin:0 auto; text-align:center; }
-      .footer-disclaimer { font-size:12px; color:var(--fg-3); line-height:1.6; max-width:620px; margin:0 auto 14px; }
-      .footer-copyright { font-size:12px; color:var(--fg-3); margin:4px 0; }
+      .footer-disclaimer { font-size:12px; color: #475569; line-height:1.6; max-width:620px; margin:0 auto 14px; }
+      .footer-copyright { font-size:12px; color: #475569; margin:4px 0; }
       .footer-affiliate { font-style:italic; max-width:620px; margin-left:auto; margin-right:auto; }
 
       @media (prefers-reduced-motion:reduce){ .animate-on-scroll { opacity:1; transform:none; transition:none; } }

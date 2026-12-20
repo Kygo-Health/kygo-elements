@@ -270,28 +270,28 @@ class KygoToolsPage extends HTMLElement {
     if (m === 'ring') {
       const v = c.ringValue != null ? c.ringValue : 72;
       const off = (238.8 * (1 - v / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#1E293B">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#94A3B8">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#16A34A;">↑ ${c.ringNote || 'Validated'}</div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0F172A">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#64748B">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#15803D;">↑ ${c.ringNote || 'Validated'}</div></div>`;
     }
     if (m === 'pulse') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#1E293B">${c.bpm}</text>` : ''}</svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#0F172A">${c.bpm}</text>` : ''}</svg>`;
     }
     if (m === 'gauge') {
       const pct = c.gaugePct != null ? c.gaugePct : 70;
       const off = (125.7 * (1 - pct / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#1E293B">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">${c.gaugeUnit || ''}</text></svg></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#0F172A">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">${c.gaugeUnit || ''}</text></svg></div>`;
     }
     if (m === 'decay') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtDecay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,197,94,0.22)"/><stop offset="1" stop-color="rgba(34,197,94,0)"/></linearGradient></defs><path d="M0 10 C40 10 46 58 96 66 L200 74 L200 88 L0 88 Z" fill="url(#mtDecay)"/><path d="M0 10 C40 10 46 58 96 66 L200 74" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="66" r="4" fill="#22C55E"/></svg>`;
     }
     if (m === 'hypno') {
       const rem = c.stage === 'rem', deep = c.stage === 'deep';
-      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#94A3B8"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
+      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#64748B"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
     }
     if (m === 'donut') {
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#1E293B">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#0F172A">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
     }
     if (m === 'range') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#1E293B">${c.rangeLabel || ''}</text></svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#0F172A">${c.rangeLabel || ''}</text></svg>`;
     }
     if (m === 'steps') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtSteps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><g><rect x="2" y="50" width="20" height="34" rx="4" fill="#CBD5E1"/><rect x="30" y="40" width="20" height="44" rx="4" fill="#86EFAC"/><rect x="58" y="58" width="20" height="26" rx="4" fill="#CBD5E1"/><rect x="86" y="20" width="20" height="64" rx="4" fill="url(#mtSteps)"/><rect x="114" y="44" width="20" height="40" rx="4" fill="#86EFAC"/><rect x="142" y="34" width="20" height="50" rx="4" fill="#22C55E" opacity="0.8"/><rect x="170" y="54" width="20" height="30" rx="4" fill="#CBD5E1"/></g></svg>`;
@@ -331,13 +331,13 @@ class KygoToolsPage extends HTMLElement {
       const OE = 27, cy = 44;
       const sw = [10, 12, 8];
       const colors = ['#CBD5E1', '#94A3B8', '#16A34A'];
-      const lbl = ['#94A3B8', '#94A3B8', '#16A34A'];
+      const lbl = ['#64748B', '#64748B', '#15803D'];
       const cxs = [34, 100, 166];
       const body = r.map((rr, i) => {
         const w = sw[i] != null ? sw[i] : 10;
         const rad = OE - w / 2;
         const cx = cxs[i] != null ? cxs[i] : (200 / r.length) * (i + 0.5);
-        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#94A3B8'}">${rr.label}</text>`;
+        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#64748B'}">${rr.label}</text>`;
       }).join('');
       return `<svg viewBox="0 0 200 100" width="100%" style="display:block;">${body}</svg>`;
     }
@@ -352,7 +352,7 @@ class KygoToolsPage extends HTMLElement {
         return `<rect x="${(cx - la).toFixed(1)}" y="${y}" width="${la.toFixed(1)}" height="10" rx="5" fill="#16A34A"/><rect x="${cx}" y="${y}" width="${lb.toFixed(1)}" height="10" rx="5" fill="#86EFAC"/>`;
       }).join('');
       const h = 24 + rows.length * 22;
-      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#16A34A">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#94A3B8">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
+      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#15803D">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#64748B">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
     }
     if (m === 'tiers') {
       const t = Array.isArray(c.tiers) ? c.tiers : [];
@@ -364,7 +364,7 @@ class KygoToolsPage extends HTMLElement {
         const hh = Math.max(0.1, Math.min(1, tt.h)) * (base - 14);
         const y = base - hh;
         const fill = i === n - 1 ? 'url(#mtTier)' : (fills[i] || '#86EFAC');
-        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#94A3B8">${tt.label}</text>`;
+        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#64748B">${tt.label}</text>`;
         x += colW + gap;
         return out;
       }).join('');
@@ -479,21 +479,21 @@ class KygoToolsPage extends HTMLElement {
   _styles() {
     return `
       :host {
-        --dark: #1E293B;
-        --dark-card: #0F172A;
-        --light: #F8FAFC;
+        --dark: #0F172A;
+        --dark-card: #1E293B;
+        --light: #F1F5F9;
         --green: #22C55E;
         --green-dark: #16A34A;
         --green-light: rgba(34, 197, 94, 0.10);
         --green-glow: rgba(34, 197, 94, 0.30);
-        --gray-50: #F9FAFB;
+        --gray-50: #F1F5F9;
         --gray-100: #F1F5F9;
         --gray-200: #E2E8F0;
         --gray-400: #94A3B8;
         --gray-600: #475569;
         --gray-700: #334155;
         display: block;
-        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background: var(--light);
         color: var(--dark);
         line-height: 1.6;
@@ -541,7 +541,7 @@ class KygoToolsPage extends HTMLElement {
       }
       .brand-sub {
         font-size: 12px; font-weight: 600;
-        color: var(--gray-400); margin-left: 2px;
+        color: #475569; margin-left: 2px;
       }
       .icon-btn {
         border: none; background: transparent; color: var(--dark);
@@ -553,7 +553,7 @@ class KygoToolsPage extends HTMLElement {
       .hero { padding: 32px 0 40px; text-align: center; }
       .kicker-pill {
         display: inline-flex; align-items: center; gap: 6px;
-        background: var(--green-light); color: var(--green-dark);
+        background: var(--green-light); color: #166534;
         padding: 6px 14px; border-radius: 9999px;
         font-size: 12px; font-weight: 600;
         margin-bottom: 18px;
@@ -563,7 +563,7 @@ class KygoToolsPage extends HTMLElement {
         font-size: clamp(28px, 6vw, 40px); color: var(--dark);
         margin: 0 0 14px; letter-spacing: -0.02em;
       }
-      .hero h1 .hl { color: var(--green); }
+      .hero h1 .hl { color: #16A34A; }
       .hero p {
         font-size: clamp(15px, 2vw, 17px); color: var(--gray-600);
         line-height: 1.6; margin: 0 auto 20px;
@@ -574,9 +574,9 @@ class KygoToolsPage extends HTMLElement {
         font-size: 13px; color: var(--gray-600);
         justify-content: center;
       }
-      .mini-stats .dot { color: var(--gray-400); }
+      .mini-stats .dot { color: #475569; }
       .mini-stats .item { display: inline-flex; align-items: center; gap: 5px; }
-      .mini-stats .item svg { width: 13px; height: 13px; color: var(--green); }
+      .mini-stats .item svg { width: 13px; height: 13px; color: #15803D; }
       @media (min-width: 768px) {
         .hero { padding: 56px 0 56px; }
       }
@@ -591,7 +591,7 @@ class KygoToolsPage extends HTMLElement {
       .cat-head-icon {
         width: 42px; height: 42px; border-radius: 12px;
         background: var(--green-light, rgba(34,197,94,0.1));
-        color: var(--green-dark, #16A34A);
+        color: #15803D;
         display: inline-flex; align-items: center; justify-content: center;
         flex-shrink: 0;
       }
@@ -606,7 +606,7 @@ class KygoToolsPage extends HTMLElement {
       .cat-head-count {
         font-family: 'Space Grotesk', sans-serif; font-weight: 600;
         font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase;
-        color: var(--gray-400);
+        color: #475569;
         background: var(--gray-100); padding: 4px 10px; border-radius: 9999px;
       }
       .cat-head-lede { margin: 4px 0 0; font-size: 13.5px; color: var(--gray-600); line-height: 1.5; max-width: 56ch; }
@@ -626,7 +626,7 @@ class KygoToolsPage extends HTMLElement {
       .feat-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
       .feat-star {
         flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px;
-        background: linear-gradient(135deg, #22C55E, #16A34A); color: #fff;
+        background: #22C55E; color: #0F172A;
         display: inline-flex; align-items: center; justify-content: center;
         box-shadow: 0 6px 14px rgba(34,197,94,0.3);
       }
@@ -635,13 +635,13 @@ class KygoToolsPage extends HTMLElement {
         font-family: 'Space Grotesk', sans-serif; font-weight: 600;
         font-size: 20px; letter-spacing: -0.01em; color: var(--dark); margin: 0;
       }
-      .feat-head-sub { font-size: 13px; color: #64748B; margin: 2px 0 0; }
+      .feat-head-sub { font-size: 13px; color: #475569; margin: 2px 0 0; }
       .feat-rule { flex: 1; height: 1px; background: var(--gray-200); margin-left: 4px; }
 
       .feat-card {
         display: flex; flex-direction: column; width: 100%; text-align: left;
         background: #fff; border: 1px solid var(--gray-200);
-        border-radius: 22px; overflow: hidden;
+        border-radius: 20px; overflow: hidden;
         box-shadow: 0 4px 16px rgba(15,23,42,0.06);
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
       }
@@ -655,7 +655,7 @@ class KygoToolsPage extends HTMLElement {
       }
       .feat-panel {
         position: relative; background: #fff; border: 1px solid #EAECEF;
-        border-radius: 18px; box-shadow: 0 12px 32px rgba(15,23,42,0.10);
+        border-radius: 20px; box-shadow: 0 12px 32px rgba(15,23,42,0.10);
         padding: 20px 22px; width: 74%; max-width: 330px;
       }
       @media (max-width: 560px) {
@@ -663,11 +663,11 @@ class KygoToolsPage extends HTMLElement {
       }
       .feat-panel-cap {
         font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 10px;
-        letter-spacing: 0.6px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 14px;
+        letter-spacing: 0.6px; text-transform: uppercase; color: #475569; margin-bottom: 14px;
       }
       .feat-matrix { display: flex; flex-direction: column; gap: 9px; }
       .fm-row { display: grid; grid-template-columns: 62px repeat(4, 1fr); align-items: center; column-gap: 2px; }
-      .fm-dev { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 8px; color: var(--gray-400); text-align: center; }
+      .fm-dev { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 8px; color: #475569; text-align: center; }
       .fm-metric { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 9.5px; color: var(--gray-600); }
       .fm-cell { display: flex; justify-content: center; }
       .fm-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gray-200); }
@@ -677,7 +677,7 @@ class KygoToolsPage extends HTMLElement {
       .feat-pop {
         display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
         padding: 5px 12px; border-radius: 9999px;
-        background: linear-gradient(135deg, #22C55E, #16A34A); color: #fff;
+        background: #22C55E; color: #0F172A;
         font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
         box-shadow: 0 4px 10px rgba(34,197,94,0.25);
       }
@@ -687,11 +687,11 @@ class KygoToolsPage extends HTMLElement {
       }
       .feat-blurb { font-size: 15px; color: var(--gray-600); line-height: 1.55; margin: 0; }
       .feat-stats { display: flex; gap: 24px; padding: 14px 0 4px; border-top: 1px solid var(--gray-100); margin-top: 4px; }
-      .feat-stats .n { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--green); line-height: 1; }
-      .feat-stats .l { font-size: 11px; color: var(--gray-400); margin-top: 4px; }
+      .feat-stats .n { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #15803D; line-height: 1; }
+      .feat-stats .l { font-size: 11px; color: #475569; margin-top: 4px; }
       .feat-open {
         display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-        background: var(--green); color: #fff; padding: 12px 20px; border-radius: 12px;
+        background: var(--green); color: #0F172A; padding: 12px 20px; border-radius: 12px;
         font-weight: 600; font-size: 14px; margin-top: 6px;
       }
       .feat-open svg { width: 16px; height: 16px; }
@@ -716,7 +716,7 @@ class KygoToolsPage extends HTMLElement {
         position: relative;
         display: flex; flex-direction: column;
         background: #fff; border: 1px solid var(--gray-200);
-        border-radius: 18px; overflow: hidden;
+        border-radius: 20px; overflow: hidden;
         box-shadow: 0 2px 12px rgba(15,23,42,0.05);
         opacity: 0; transform: translateY(12px);
         transition: opacity 400ms ease, transform 400ms ease,
@@ -749,7 +749,7 @@ class KygoToolsPage extends HTMLElement {
       }
       .panel-cap {
         font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 9px;
-        letter-spacing: 0.6px; text-transform: uppercase; color: var(--gray-400);
+        letter-spacing: 0.6px; text-transform: uppercase; color: #475569;
         margin-bottom: 8px;
       }
       .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 7px; }
@@ -758,7 +758,7 @@ class KygoToolsPage extends HTMLElement {
         line-height: 1.25; letter-spacing: -0.01em; color: var(--dark); margin: 0;
       }
       .card-blurb {
-        font-family: 'DM Sans', sans-serif; font-size: 13.5px; line-height: 1.55;
+        font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; line-height: 1.55;
         color: var(--gray-600); margin: 0;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
@@ -767,13 +767,13 @@ class KygoToolsPage extends HTMLElement {
         gap: 10px; margin-top: 5px;
       }
       .card-meta {
-        font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
-        color: var(--gray-400); min-width: 0;
+        font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500;
+        color: #475569; min-width: 0;
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
       .card-open {
         display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-        font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: var(--green-dark);
+        font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #15803D;
       }
       .card-open svg { width: 15px; height: 15px; }
 
@@ -782,8 +782,8 @@ class KygoToolsPage extends HTMLElement {
         padding: 48px 0; text-align: center;
       }
       .empty-icon {
-        width: 60px; height: 60px; border-radius: 16px;
-        background: var(--gray-100); color: var(--gray-400);
+        width: 60px; height: 60px; border-radius: 20px;
+        background: var(--gray-100); color: #475569;
         display: inline-flex; align-items: center; justify-content: center;
         margin-bottom: 12px;
       }
@@ -797,8 +797,8 @@ class KygoToolsPage extends HTMLElement {
       /* ===== APP PROMO ===== */
       .promo-wrap { padding: 48px 0; }
       .promo {
-        background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
-        border-radius: 24px; padding: 40px 24px;
+        background: linear-gradient(180deg, #0F172A 0%, #0F172A 100%);
+        border-radius: 20px; padding: 40px 24px;
         color: #fff; position: relative; overflow: hidden;
         box-shadow: 0 12px 32px rgba(15,23,42,0.25);
       }
@@ -850,9 +850,9 @@ class KygoToolsPage extends HTMLElement {
       .kband-inner { position: relative; overflow: hidden; background: #fff; border: 2px solid #E2E8F0; border-radius: 20px; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
       .kband-glow { position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(34,197,94,0.14), transparent 65%); pointer-events: none; }
       .kband-copy { position: relative; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px; min-width: 0; max-width: 620px; }
-      .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #16A34A; }
+      .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #15803D; }
       .kband-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: kygoPulse 2s ease-out infinite; flex-shrink: 0; }
-      .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; color: #1E293B; }
+      .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; color: #0F172A; }
       .kband-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; flex: 0 1 auto; min-width: min(440px, 100%); }
       @keyframes kygoPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
       /* The band stacks on its own width, not the viewport's: on Wix this
@@ -1013,7 +1013,7 @@ class KygoToolsPage extends HTMLElement {
       .kp-wrap{margin:32px 0 0}
       .kp-wrap kygo-picks-card{display:block}
       .kp-hub{margin:14px 0 0;font-size:14px;line-height:1.5;color:#475569}
-      .kp-hub a{color:#16A34A;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+      .kp-hub a{color: #15803D;font-weight:600;text-decoration:underline;text-underline-offset:3px}
       .kp-hub a:hover{color:#0F172A}
       </style>
       <div class="kp-wrap">
@@ -1022,7 +1022,7 @@ class KygoToolsPage extends HTMLElement {
   }
 
   render() {
-    const logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    const logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
 
     const featured = this._featured();
     const grouped = this._groupedByCategory();

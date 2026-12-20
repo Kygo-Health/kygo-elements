@@ -77,7 +77,7 @@ computers only): a QR code plus "Continue on the web". The QR holds `https://www
 a **Wix redirect to `get.html`** in this repo, which forwards the phone to its store through the same
 Tenjin links (`creative_name=qr-<slug>`, or the paid campaign's own tags). Any link with
 `data-destination="popup"` opens the popup; its href is the web app, the fallback until the file has
-loaded. It fires Mixpanel `cta_clicked` `{slug, surface, destination}` (`popup` when the popup opens,
+loaded. A button inside a blog iframe asks the page to open it (`popup?` / `popup-ready` / `popup-open` messages in `kygo-cta.js`). It fires Mixpanel `cta_clicked` `{slug, surface, destination}` (`popup` when the popup opens,
 then `web` if they carry on there), mirrors it as a `kygo-cta-click` CustomEvent, and
 each anchor carries `data-destination` so `kygo-tracking.js` files the click in GA4 as
 `ios_download` / `android_download` / `web_signup` / `get_app_popup`. A default or `compact` element in the page
@@ -87,10 +87,10 @@ Variants, for placements the default cluster does not fit:
 
 | Attribute | Where | What it renders |
 |---|---|---|
-| `compact` | thin `kband` bands (`/faq`, `/tools`, `/blog`, the calorie scanner), the homepage inline band | the same three buttons, smaller |
+| `compact` | thin `kband` bands (`/faq`, `/tools`, `/blog`, the calorie scanner), the homepage inline band | the same button, smaller |
 | `mini` | the calorie scanner's sub-nav (`calories-custom-element.js`, `slug="calories-subnav"`), the one sub-nav left after the tool-page sub-navs were removed 2026-10-28 | one nowrap row of header pills, no hook or note, labels dropping away as the header narrows |
 | `single` | a card whose whole point is one action (the `/how-it-works` pricing plans) | the visitor's own destination alone; takes `label`, `block` and `variant="outline"` |
-| `apps` | no file at present (built for the blog HTML-embed CTA cards; `<kygo-app-card>` renders its own store buttons) | app stores only, no web button: phones get their own store alone, desktop gets iPhone filled plus Android; primary reads "Start your free trial" unless `label` is set |
+| `apps` | no file at present (built for the blog HTML-embed CTA cards; `<kygo-app-card>` renders its own button) | app stores only, no web button: phones get their own store alone, desktop gets iPhone filled plus Android; primary reads "Start your free trial" unless `label` is set |
 
 `single` drops the "Or use it on the web" link phones get — never use it for a page's
 main CTA. `theme="green"` is the palette for a Kygo-green card, where the filled button goes

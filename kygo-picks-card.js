@@ -36,6 +36,15 @@ class KygoPicksCard extends HTMLElement {
   static get observedAttributes() { return ['wixsettings', 'focus', 'href', 'slug']; }
 
   connectedCallback() {
+    // A web font named only inside a shadow root never loads, and a blog iframe
+    // has no page around it that loads it, so the card asks for it itself.
+    if (!document.querySelector('link[data-kygo-font]')) {
+      const font = document.createElement('link');
+      font.rel = 'stylesheet';
+      font.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap';
+      font.setAttribute('data-kygo-font', '');
+      document.head.appendChild(font);
+    }
     this._parseWixAttributes();
     this.render();
     if (this._embedded) { this.setAttribute('embed', ''); this._wireEmbed(); }
@@ -201,13 +210,13 @@ class KygoPicksCard extends HTMLElement {
 
   _styles() {
     return `
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
       :host([embed]) { padding: 24px 0; }
       :host {
-        --fg-1: #0F172A; --fg-2: #475569; --fg-3: #94A3B8;
-        --bg-surface: #F8FAFC; --bg-raised: #F1F5F9; --border-subtle: #E2E8F0;
+        --fg-1: #0F172A; --fg-2: #475569; --fg-3: #475569;
+        --bg-surface: #F1F5F9; --bg-raised: #F1F5F9; --border-subtle: #E2E8F0;
         --kygo-green: #22C55E; --kygo-green-dark: #16A34A;
-        display: block; font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--fg-1); line-height: 1.5;
+        display: block; font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--fg-1); line-height: 1.5;
       }
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
       a { color: inherit; text-decoration: none; }
@@ -220,7 +229,7 @@ class KygoPicksCard extends HTMLElement {
       .kicker { font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #6EE7A0; }
       .title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 3vw, 28px); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: #fff; }
       .sub { font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.75); max-width: 40ch; }
-      .btn { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--kygo-green); color: #0F172A; font-weight: 700; font-size: 15px; transition: background 0.2s; }
+      .btn { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--kygo-green); color: #0F172A; font-weight: 700; font-size: 15px; transition: background 0.2s; }
       .btn:hover { background: #4ade80; }
       .btn svg { width: 16px; height: 16px; }
 
@@ -232,9 +241,9 @@ class KygoPicksCard extends HTMLElement {
       .tile-img img { width: 100%; height: 100%; object-fit: cover; }
       .mono { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: var(--fg-1); }
       .tile-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-      .tile-label { font-size: 12px; font-weight: 600; color: var(--kygo-green-dark); }
+      .tile-label { font-size: 12px; font-weight: 600; color: #15803D; }
       .tile-name { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.2; }
-      .tile-go { flex: none; width: 16px; height: 16px; color: var(--fg-3); }
+      .tile-go { flex: none; width: 16px; height: 16px; color: #475569; }
     `;
   }
 }

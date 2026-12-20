@@ -763,28 +763,28 @@ class KygoSupplementsByMetric extends HTMLElement {
     if (m === 'ring') {
       const v = c.ringValue != null ? c.ringValue : 72;
       const off = (238.8 * (1 - v / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#1E293B">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#94A3B8">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#16A34A;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0F172A">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#64748B">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#15803D;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
     }
     if (m === 'pulse') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#1E293B">${c.bpm}</text>` : ''}</svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#0F172A">${c.bpm}</text>` : ''}</svg>`;
     }
     if (m === 'gauge') {
       const pct = c.gaugePct != null ? c.gaugePct : 70;
       const off = (125.7 * (1 - pct / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#1E293B">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">${c.gaugeUnit || ''}</text></svg></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#0F172A">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">${c.gaugeUnit || ''}</text></svg></div>`;
     }
     if (m === 'decay') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtDecay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,197,94,0.22)"/><stop offset="1" stop-color="rgba(34,197,94,0)"/></linearGradient></defs><path d="M0 10 C40 10 46 58 96 66 L200 74 L200 88 L0 88 Z" fill="url(#mtDecay)"/><path d="M0 10 C40 10 46 58 96 66 L200 74" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="66" r="4" fill="#22C55E"/></svg>`;
     }
     if (m === 'hypno') {
       const rem = c.stage === 'rem', deep = c.stage === 'deep';
-      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#94A3B8"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
+      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#64748B"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
     }
     if (m === 'donut') {
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#1E293B">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#0F172A">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
     }
     if (m === 'range') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#1E293B">${c.rangeLabel || ''}</text></svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#0F172A">${c.rangeLabel || ''}</text></svg>`;
     }
     if (m === 'steps') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtSteps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><g><rect x="2" y="50" width="20" height="34" rx="4" fill="#CBD5E1"/><rect x="30" y="40" width="20" height="44" rx="4" fill="#86EFAC"/><rect x="58" y="58" width="20" height="26" rx="4" fill="#CBD5E1"/><rect x="86" y="20" width="20" height="64" rx="4" fill="url(#mtSteps)"/><rect x="114" y="44" width="20" height="40" rx="4" fill="#86EFAC"/><rect x="142" y="34" width="20" height="50" rx="4" fill="#22C55E" opacity="0.8"/><rect x="170" y="54" width="20" height="30" rx="4" fill="#CBD5E1"/></g></svg>`;
@@ -822,13 +822,13 @@ class KygoSupplementsByMetric extends HTMLElement {
       const OE = 27, cy = 44;
       const sw = [10, 12, 8];
       const colors = ['#CBD5E1', '#94A3B8', '#16A34A'];
-      const lbl = ['#94A3B8', '#94A3B8', '#16A34A'];
+      const lbl = ['#64748B', '#64748B', '#15803D'];
       const cxs = [34, 100, 166];
       const body = r.map((rr, i) => {
         const w = sw[i] != null ? sw[i] : 10;
         const rad = OE - w / 2;
         const cx = cxs[i] != null ? cxs[i] : (200 / r.length) * (i + 0.5);
-        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#94A3B8'}">${rr.label}</text>`;
+        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#64748B'}">${rr.label}</text>`;
       }).join('');
       return `<svg viewBox="0 0 200 100" width="100%" style="display:block;">${body}</svg>`;
     }
@@ -843,7 +843,7 @@ class KygoSupplementsByMetric extends HTMLElement {
         return `<rect x="${(cx - la).toFixed(1)}" y="${y}" width="${la.toFixed(1)}" height="10" rx="5" fill="#16A34A"/><rect x="${cx}" y="${y}" width="${lb.toFixed(1)}" height="10" rx="5" fill="#86EFAC"/>`;
       }).join('');
       const h = 24 + rows.length * 22;
-      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#16A34A">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#94A3B8">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
+      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#15803D">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#64748B">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
     }
     if (m === 'tiers') {
       const t = Array.isArray(c.tiers) ? c.tiers : [];
@@ -855,7 +855,7 @@ class KygoSupplementsByMetric extends HTMLElement {
         const hh = Math.max(0.1, Math.min(1, tt.h)) * (base - 14);
         const y = base - hh;
         const fill = i === n - 1 ? 'url(#mtTier)' : (fills[i] || '#86EFAC');
-        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#94A3B8">${tt.label}</text>`;
+        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#64748B">${tt.label}</text>`;
         x += colW + gap;
         return out;
       }).join('');
@@ -932,13 +932,13 @@ class KygoSupplementsByMetric extends HTMLElement {
       @media(min-width:720px){.rp-section{padding:80px 24px}}
       .rp-inner{max-width:1200px;margin:0 auto}
       .rp-head{margin-bottom:28px;max-width:720px}
-      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rp-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A))}
-      .rp-h2 .rp-hl{color:var(--kygo-green,var(--green,#22C55E))}
-      .rp-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rp-h2 .rp-hl{color: #16A34A}
+      .rp-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rp-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rp-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rp-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,var(--green,#22C55E)),var(--kygo-green-dark,var(--green-dark,#16A34A)));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rp-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rp-card:hover::after{opacity:1}
@@ -948,12 +948,12 @@ class KygoSupplementsByMetric extends HTMLElement {
       .rp-card:hover .rp-media img{transform:scale(1.03)}
       .rp-media.rp-noimg img{display:none}
       .rp-body{flex:1;padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
-      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color: #15803D}
       .rp-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-      .rp-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rp-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:5px}
-      .rp-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,var(--gray-400,#94A3B8));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rp-open svg{width:15px;height:15px}
       </style>
       <section class="rp-section${bg === 'gray' ? ' rp-gray' : ''}" id="related-reading">
@@ -989,26 +989,26 @@ class KygoSupplementsByMetric extends HTMLElement {
       @media(min-width:720px){.rt-section{padding:80px 24px}}
       .rt-inner{max-width:1200px;margin:0 auto}
       .rt-head{margin-bottom:28px;max-width:720px}
-      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rt-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-h2 .rt-hl{color:var(--kygo-green,#22C55E)}
-      .rt-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rt-h2 .rt-hl{color: #16A34A}
+      .rt-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rt-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rt-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rt-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,#22C55E),var(--kygo-green-dark,#16A34A));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rt-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rt-card:hover::after{opacity:1}
       .rt-card:focus-visible{outline:2px solid var(--kygo-green,#22C55E);outline-offset:3px}
       .rt-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-raised,#F1F5F9);display:flex;align-items:center;justify-content:center}
       .rt-panel{display:block;background:var(--bg-canvas,#fff);border:1px solid #EAECEF;border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08);padding:13px 15px;width:78%}
-      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--fg-3,#94A3B8);margin-bottom:8px}
+      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color: #475569;margin-bottom:8px}
       .rt-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
       .rt-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rt-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
-      .rt-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,#94A3B8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,#16A34A)}
+      .rt-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rt-open svg{width:15px;height:15px}
       </style>
       <section class="rt-section${bg === 'gray' ? ' rt-gray' : ''}" id="related-tools">
@@ -1080,7 +1080,7 @@ class KygoSupplementsByMetric extends HTMLElement {
   // palette. Pass 'gray' to sit on the tinted band.
 
   render() {
-    const logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    const logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
     const supCount = this._supplements.length;
     const metricCount = this._metrics.length;
     const backedCount = this._supplements.filter(s => Object.values(s.m).some(c => c.g === 'S' || c.g === 'M')).length;
@@ -1144,7 +1144,7 @@ class KygoSupplementsByMetric extends HTMLElement {
 
       ${this._renderRelatedPosts()}
 
-      <footer class="tool-footer" style="background:#F8FAFC">
+      <footer class="tool-footer" style="background:#F1F5F9">
         <div class="container">
           <p class="footer-disclaimer">This content is for informational purposes only and is not medical advice. Effect sizes are study findings under specific conditions, often small relative to wearable night-to-night noise; doses cited are study doses, not recommendations. Always consult a qualified healthcare provider before starting or changing any supplement.</p>
           <p class="footer-copyright">Data from peer-reviewed trials and meta-analyses, with industry-funded, non-peer-reviewed and preclinical evidence flagged as such. Last updated August 2026.</p>
@@ -1223,16 +1223,16 @@ class KygoSupplementsByMetric extends HTMLElement {
 
   _styles() {
     return `
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
       :host {
-        --dark: #1E293B;
-        --dark-card: #0F172A;
-        --light: #F8FAFC;
+        --dark: #0F172A;
+        --dark-card: #1E293B;
+        --light: #F1F5F9;
         --green: #22C55E;
         --green-dark: #16A34A;
         --green-light: rgba(34,197,94,0.10);
-        --gray-50: #f9fafb;
+        --gray-50: #F1F5F9;
         --gray-100: #F1F5F9;
         --gray-200: #E2E8F0;
         --gray-300: #CBD5E1;
@@ -1242,7 +1242,7 @@ class KygoSupplementsByMetric extends HTMLElement {
         --radius: 20px;
         --radius-sm: 10px;
         display: block;
-        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background: var(--light);
         color: var(--dark);
         line-height: 1.6;
@@ -1250,7 +1250,7 @@ class KygoSupplementsByMetric extends HTMLElement {
       }
       *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
       h1, h2, h3, h4 { font-family: 'Space Grotesk', -apple-system, sans-serif; font-weight: 600; line-height: 1.2; }
-      a { color: var(--green); text-decoration: none; }
+      a { color: #15803D; text-decoration: none; }
       .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; min-width: 0; }
 
       .animate-on-scroll { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; transition-delay: var(--delay, 0ms); }
@@ -1264,12 +1264,12 @@ class KygoSupplementsByMetric extends HTMLElement {
       /* HERO */
       .hero { padding: 40px 0 28px; background: #fff; }
       .hero-inner { position: relative; }
-      .hero-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 9.5px; font-weight: 700; color: var(--green-dark); background: var(--green-light); padding: 6px 11px; border-radius: 9999px; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 20px; max-width: 100%; line-height: 1.4; text-align: left; }
+      .hero-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 9.5px; font-weight: 700; color: #166534; background: var(--green-light); padding: 6px 11px; border-radius: 9999px; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 20px; max-width: 100%; line-height: 1.4; text-align: left; }
       .hero-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(34,197,94,0.6); animation: pulse 2.2s infinite; flex-shrink: 0; }
       @media (min-width: 480px) { .hero-kicker { font-size: 10.5px; white-space: nowrap; } }
       @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,0.6);} 70%{box-shadow:0 0 0 8px rgba(34,197,94,0);} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0);} }
       .hero-title { font-size: clamp(30px, 5.5vw, 54px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; margin: 0; color: var(--dark); max-width: 18ch; }
-      .hero-title em { font-style: normal; color: var(--green); font-family: inherit; }
+      .hero-title em { font-style: normal; color: #16A34A; font-family: inherit; }
       .hero-sub { margin: 20px 0 0; max-width: 58ch; font-size: clamp(15px, 2.2vw, 19px); line-height: 1.5; color: var(--gray-600); }
       .hero-sub strong { color: var(--dark); font-weight: 600; }
       .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; margin-bottom: 32px; }
@@ -1277,35 +1277,35 @@ class KygoSupplementsByMetric extends HTMLElement {
       .hero-vis { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(158deg, #ffffff 0%, #EEF2F7 100%); border: 1px solid var(--gray-200); border-radius: 20px; padding: 18px 20px 20px; box-shadow: 0 16px 40px rgba(15,23,42,0.08); }
       .hero-vis::before { content: ''; position: absolute; top: -90px; right: -70px; width: 240px; height: 240px; background: radial-gradient(closest-side, rgba(34,197,94,0.16), transparent); pointer-events: none; }
       .hero-vis-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-      .hero-vis-title { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gray-400); }
+      .hero-vis-title { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #475569; }
       .hero-vis-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(34,197,94,0.18); flex: none; }
-      .hero-vis-tag { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: var(--green-dark); background: var(--green-light); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+      .hero-vis-tag { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: #15803D; background: var(--green-light); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
       .hv-two { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
       .hv-col { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; padding: 12px 6px; }
       .hv-col + .hv-col { border-left: 1px solid var(--gray-200); }
       .hv-label { font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--gray-600); }
       .hv-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 7vw, 46px); line-height: 1; letter-spacing: -0.02em; color: var(--gray-600); }
-      .hv-val.good { color: var(--green-dark); }
+      .hv-val.good { color: #15803D; }
       .hv-bar { width: 100%; max-width: 150px; height: 8px; border-radius: 999px; background: var(--gray-100); overflow: hidden; }
       .hv-fill { display: block; height: 100%; border-radius: 999px; background: var(--gray-400); }
       .hv-fill.good { background: var(--green); }
-      .hv-cap { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: var(--gray-400); }
-      .hv-cap.good { color: var(--green-dark); }
-      .hv-foot { position: relative; display: block; text-align: center; margin-top: 12px; font-size: 12px; color: var(--gray-400); }
+      .hv-cap { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: #475569; }
+      .hv-cap.good { color: #15803D; }
+      .hv-foot { position: relative; display: block; text-align: center; margin-top: 12px; font-size: 12px; color: #475569; }
       @media (max-width: 880px) { .hero-vis { width: 100%; max-width: 440px; margin: 4px auto 0; } }
       .hv-body { position: relative; display: flex; align-items: center; gap: 16px; padding: 6px 2px 2px; }
-      .hv-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(38px, 8vw, 54px); line-height: 1; letter-spacing: -0.02em; color: var(--green-dark); flex: none; }
+      .hv-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(38px, 8vw, 54px); line-height: 1; letter-spacing: -0.02em; color: #15803D; flex: none; }
       .hv-text { font-size: 13.5px; line-height: 1.5; color: var(--gray-600); }
       .hv-text p { margin: 0; }
       .hv-text strong { color: var(--dark); font-weight: 600; }
-      .hv-src { display: block; margin-top: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: var(--gray-400); }
+      .hv-src { display: block; margin-top: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: #475569; }
       .hero-meta { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--gray-200); padding-top: 20px; max-width: 760px; }
       .hero-meta .hero-cell { padding: 8px 14px 8px 0; border-right: 1px solid var(--gray-200); min-width: 0; }
       .hero-meta .hero-cell:nth-child(2n) { border-right: 0; padding-right: 0; padding-left: 16px; }
       .hero-meta .hero-cell:nth-child(-n+2) { border-bottom: 1px solid var(--gray-200); padding-bottom: 16px; }
       .hero-meta .hero-cell:nth-child(n+3) { padding-top: 16px; }
       .hero-num { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(26px, 6.5vw, 40px); color: var(--dark); letter-spacing: -0.02em; font-feature-settings: "tnum" 1; display: block; line-height: 1; }
-      .hero-lbl { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--gray-400); font-weight: 600; margin-top: 6px; display: block; }
+      .hero-lbl { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #475569; font-weight: 600; margin-top: 6px; display: block; }
       @media (min-width: 640px) {
         .hero-meta { grid-template-columns: repeat(4, 1fr); }
         .hero-meta .hero-cell { padding: 0 16px; border-right: 1px solid var(--gray-200); border-bottom: 0 !important; }
@@ -1320,11 +1320,11 @@ class KygoSupplementsByMetric extends HTMLElement {
       .section-bg-gray { background: var(--gray-100); }
 
       .section-header { margin-bottom: 28px; max-width: 760px; }
-      .section-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--green-dark); margin-bottom: 12px; }
-      .section-eyebrow-icon { width: 22px; height: 22px; border-radius: 7px; background: var(--green-light); color: var(--green-dark); display: inline-flex; align-items: center; justify-content: center; }
+      .section-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #15803D; margin-bottom: 12px; }
+      .section-eyebrow-icon { width: 22px; height: 22px; border-radius: 7px; background: var(--green-light); color: #15803D; display: inline-flex; align-items: center; justify-content: center; }
       .section-eyebrow-icon svg { width: 13px; height: 13px; }
       .section-h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(26px, 5.5vw, 40px); letter-spacing: -0.02em; line-height: 1.08; margin: 0 0 12px; color: var(--dark); }
-      .section-h2 em { font-style: normal; color: var(--green); font-family: inherit; }
+      .section-h2 em { font-style: normal; color: #16A34A; font-family: inherit; }
       .section-lede { font-size: 15px; color: var(--gray-600); line-height: 1.55; margin: 0; max-width: 64ch; }
       .section-title { font-size: clamp(24px, 6vw, 36px); text-align: center; margin-bottom: 8px; }
       .section-sub { text-align: center; color: var(--gray-600); font-size: 15px; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
@@ -1336,20 +1336,20 @@ class KygoSupplementsByMetric extends HTMLElement {
       /* ARTICLE CTA */
 
       /* MATRIX CHART */
-      .device-chart { background: #fff; border: 1px solid var(--gray-200); border-radius: 18px; padding: 18px 16px 16px; box-shadow: 0 1px 0 rgba(15,23,42,0.03); }
-      @media (min-width: 768px) { .device-chart { padding: 26px 28px 22px; border-radius: 22px; } }
+      .device-chart { background: #fff; border: 1px solid var(--gray-200); border-radius: 20px; padding: 18px 16px 16px; box-shadow: 0 1px 0 rgba(15,23,42,0.03); }
+      @media (min-width: 768px) { .device-chart { padding: 26px 28px 22px; border-radius: 20px; } }
       .dc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px dashed var(--gray-200); }
-      .dc-eyebrow { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--green-dark); margin-bottom: 4px; }
+      .dc-eyebrow { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #15803D; margin-bottom: 4px; }
       .dc-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px; color: var(--dark); margin: 0 0 6px; letter-spacing: -0.01em; line-height: 1.2; }
       .dc-sub { font-size: 13px; color: var(--gray-600); margin: 0; line-height: 1.5; max-width: 60ch; }
-      .dc-meta { font-size: 11.5px; color: var(--gray-400); font-weight: 600; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.6px; }
+      .dc-meta { font-size: 11.5px; color: #475569; font-weight: 600; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.6px; }
 
       .device-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 0 16px 4px; }
       @media (min-width: 768px) { .device-table-wrap { margin: 0; padding: 0; } }
       .device-table { width: 100%; border-collapse: separate; border-spacing: 0; font-feature-settings: "tnum" 1; }
       .mxtable { min-width: 600px; }
       .device-table th, .device-table td { padding: 0; vertical-align: middle; }
-      .device-table thead th { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gray-400); text-align: center; padding: 12px 4px; vertical-align: middle; border-bottom: 1px solid var(--gray-200); white-space: nowrap; background: #fff; }
+      .device-table thead th { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; color: #475569; text-align: center; padding: 12px 4px; vertical-align: middle; border-bottom: 1px solid var(--gray-200); white-space: nowrap; background: #fff; }
       .device-table thead .dt-th-device { text-align: left; padding-left: 4px; }
       .dt-th-full { display: none; }
       .dt-th-short { display: inline; }
@@ -1365,7 +1365,7 @@ class KygoSupplementsByMetric extends HTMLElement {
 
       .dt-td-device { padding: 10px 10px 10px 4px; width: 150px; min-width: 150px; text-align: left; background: #fff; position: sticky; left: 0; z-index: 1; transition: background .15s; box-shadow: 1px 0 0 var(--gray-200); }
       .mx-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12.5px; color: var(--dark); line-height: 1.2; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-      .mx-flag { display: inline-flex; align-items: center; color: var(--gray-400); }
+      .mx-flag { display: inline-flex; align-items: center; color: #475569; }
       .mx-flag svg { width: 12px; height: 12px; }
       @media (min-width: 768px) {
         .dt-td-device { width: 230px; min-width: 230px; position: static; box-shadow: none; padding: 14px 14px 14px 4px; }
@@ -1377,37 +1377,37 @@ class KygoSupplementsByMetric extends HTMLElement {
 
       .mx-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--gray-100); }
       .mx-legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; color: var(--gray-600); }
-      .mx-flag-sw { display: inline-flex; color: var(--gray-400); }
+      .mx-flag-sw { display: inline-flex; color: #475569; }
       .mx-flag-sw svg { width: 14px; height: 14px; }
 
       /* GRADE PILLS */
-      .gpill { display: inline-flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; min-width: 60px; padding: 5px 11px; border-radius: 9px; white-space: nowrap; letter-spacing: -0.005em; background: var(--gray-100); color: var(--gray-400); }
+      .gpill { display: inline-flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; min-width: 60px; padding: 5px 11px; border-radius: 9px; white-space: nowrap; letter-spacing: -0.005em; background: var(--gray-100); color: #475569; }
       @media (min-width: 480px) { .gpill { font-size: 14px; min-width: 78px; padding: 6px 14px; border-radius: 10px; } }
       .gpill--mx { min-width: 30px; width: 30px; height: 30px; padding: 0; border-radius: 8px; font-size: 13px; }
       @media (min-width: 480px) { .gpill--mx { min-width: 32px; width: 32px; height: 32px; font-size: 13px; padding: 0; } }
-      .gpill.g-s { background: var(--green); color: #fff; }
-      .gpill.g-m { background: var(--green-light); color: var(--green-dark); }
+      .gpill.g-s { background: var(--green); color: #0F172A; }
+      .gpill.g-m { background: var(--green-light); color: #15803D; }
       .gpill.g-w { background: var(--gray-100); color: var(--gray-600); }
-      .gpill.g-mix { background: var(--gray-100); color: var(--gray-400); }
+      .gpill.g-mix { background: var(--gray-100); color: #475569; }
       .gpill.g-x { background: var(--dark); color: #fff; }
 
       /* GRADE BADGE — small word chip in the card top-right (replaces the big letter pill) */
-      .grade-badge { display: inline-flex; align-items: center; flex-shrink: 0; margin-top: 1px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 9.5px; letter-spacing: 0.4px; text-transform: uppercase; padding: 4px 9px; border-radius: 9999px; white-space: nowrap; background: var(--gray-100); color: var(--gray-400); }
+      .grade-badge { display: inline-flex; align-items: center; flex-shrink: 0; margin-top: 1px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 9.5px; letter-spacing: 0.4px; text-transform: uppercase; padding: 4px 9px; border-radius: 9999px; white-space: nowrap; background: var(--gray-100); color: #475569; }
       @media (min-width: 480px) { .grade-badge { font-size: 10px; padding: 4px 10px; } }
-      .grade-badge.g-s { background: var(--green); color: #fff; }
-      .grade-badge.g-m { background: var(--green-light); color: var(--green-dark); }
+      .grade-badge.g-s { background: var(--green); color: #0F172A; }
+      .grade-badge.g-m { background: var(--green-light); color: #15803D; }
       .grade-badge.g-w { background: var(--gray-100); color: var(--gray-600); }
-      .grade-badge.g-mix { background: var(--gray-100); color: var(--gray-400); }
+      .grade-badge.g-mix { background: var(--gray-100); color: #475569; }
       .grade-badge.g-x { background: var(--dark); color: #fff; }
 
       /* METRIC PICKER TILES */
-      .metric-tiles-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--gray-400); margin: 6px 0 8px; }
+      .metric-tiles-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: #475569; margin: 6px 0 8px; }
       .picker-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
       .picker-tile { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 11px 12px; min-height: 56px; min-width: 0; background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; font-family: inherit; cursor: pointer; transition: border-color .15s, transform .15s, background .15s, box-shadow .15s; text-align: left; color: var(--dark); }
       .picker-tile:hover { border-color: var(--gray-300); transform: translateY(-1px); }
       .picker-tile.active { background: var(--dark); color: #fff; border-color: var(--dark); box-shadow: 0 6px 18px rgba(15,23,42,0.12); }
       .picker-tile-main { display: inline-flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
-      .picker-tile-ic { width: 24px; height: 24px; border-radius: 7px; background: var(--green-light); color: var(--green-dark); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .15s, color .15s; }
+      .picker-tile-ic { width: 24px; height: 24px; border-radius: 7px; background: var(--green-light); color: #15803D; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .15s, color .15s; }
       .picker-tile-ic svg { width: 14px; height: 14px; }
       .picker-tile.active .picker-tile-ic { background: rgba(255,255,255,0.16); color: #fff; }
       .picker-tile-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12.5px; letter-spacing: -0.01em; line-height: 1.12; min-width: 0; flex: 1; white-space: normal; overflow-wrap: break-word; word-break: normal; hyphens: none; }
@@ -1420,28 +1420,28 @@ class KygoSupplementsByMetric extends HTMLElement {
       @media (min-width: 1060px) { .picker-tiles { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 
       /* PICKER PANEL */
-      .picker-panel { background: #fff; border: 1px solid var(--gray-200); border-radius: 18px; padding: 14px; box-shadow: 0 1px 0 rgba(15,23,42,0.03); min-width: 0; overflow: hidden; }
+      .picker-panel { background: #fff; border: 1px solid var(--gray-200); border-radius: 20px; padding: 14px; box-shadow: 0 1px 0 rgba(15,23,42,0.03); min-width: 0; overflow: hidden; }
       .picker-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
       .picker-panel-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; color: var(--dark); margin: 0; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-      .picker-panel-meta { font-size: 11.5px; font-weight: 600; color: var(--gray-400); letter-spacing: 0.5px; text-transform: uppercase; }
+      .picker-panel-meta { font-size: 11.5px; font-weight: 600; color: #475569; letter-spacing: 0.5px; text-transform: uppercase; }
       .picker-benefit { font-size: 13px; color: var(--gray-600); line-height: 1.5; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--gray-100); }
       .picker-note { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.5; color: var(--gray-600); background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 12px; padding: 11px 13px; margin: 0 0 14px; }
-      .picker-note-ic { flex-shrink: 0; width: 15px; height: 15px; color: var(--gray-400); margin-top: 2px; }
+      .picker-note-ic { flex-shrink: 0; width: 15px; height: 15px; color: #475569; margin-top: 2px; }
       .picker-note-ic svg { width: 15px; height: 15px; display: block; }
       .picker-aside { margin-top: 14px; border-radius: 12px; padding: 13px 15px; border: 1px solid var(--gray-200); background: var(--gray-50); }
       .picker-aside p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--gray-600); }
-      .picker-aside-lbl { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
+      .picker-aside-lbl { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: #475569; margin-bottom: 6px; }
       .picker-aside-ic { width: 14px; height: 14px; display: inline-flex; }
       .picker-aside-ic svg { width: 14px; height: 14px; display: block; }
       .picker-aside--callout { background: var(--green-light); border-color: rgba(34,197,94,0.25); }
-      .picker-aside--callout .picker-aside-lbl { color: var(--green-dark); }
+      .picker-aside--callout .picker-aside-lbl { color: #15803D; }
       .picker-aside--callout p { color: var(--gray-700); }
       .picker-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--gray-100); }
-      @media (min-width: 768px) { .picker-panel { padding: 24px 26px; border-radius: 22px; } }
+      @media (min-width: 768px) { .picker-panel { padding: 24px 26px; border-radius: 20px; } }
 
       /* SECTION DEEP-LINK — read-more to a sibling tool/post */
-      .section-readmore { display: inline-flex; align-items: center; gap: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: var(--green-dark); letter-spacing: -0.005em; transition: gap .15s, color .15s; }
-      .section-readmore:hover { color: var(--green); gap: 9px; }
+      .section-readmore { display: inline-flex; align-items: center; gap: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: #15803D; letter-spacing: -0.005em; transition: gap .15s, color .15s; }
+      .section-readmore:hover { color: #15803D; gap: 9px; }
       .section-readmore span { display: inline-flex; }
       .section-readmore svg { width: 15px; height: 15px; }
       .callout-body a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
@@ -1453,8 +1453,8 @@ class KygoSupplementsByMetric extends HTMLElement {
       .fact-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; padding: 0 2px 4px; border-bottom: 1px dashed var(--gray-200); }
       .fact-group-label { display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: -0.005em; }
       .fact-group-icon { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; line-height: 1; flex-shrink: 0; color: #fff; }
-      .fact-group-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; color: var(--gray-400); white-space: normal; }
-      .fact-group--backed .fact-group-label { color: var(--green-dark); }
+      .fact-group-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; color: #475569; white-space: normal; }
+      .fact-group--backed .fact-group-label { color: #15803D; }
       .fact-group--backed .fact-group-icon { background: var(--green); }
       .fact-group--backed .fact-group-icon::after { content: '✓'; }
       .fact-group--weak .fact-group-label { color: var(--gray-600); }
@@ -1476,12 +1476,12 @@ class KygoSupplementsByMetric extends HTMLElement {
       .fact-flag svg { width: 11px; height: 11px; flex-shrink: 0; }
       .fact-name { flex: 1; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; color: var(--dark); line-height: 1.25; letter-spacing: -0.005em; overflow-wrap: break-word; }
       .fact-effect { font-size: 12.5px; color: var(--gray-600); line-height: 1.45; }
-      .fact-chev { width: 18px; height: 18px; margin-top: 1px; color: var(--gray-400); display: inline-flex; align-items: center; justify-content: center; transition: transform .2s; flex-shrink: 0; }
+      .fact-chev { width: 18px; height: 18px; margin-top: 1px; color: #475569; display: inline-flex; align-items: center; justify-content: center; transition: transform .2s; flex-shrink: 0; }
       .fact-chev svg { width: 16px; height: 16px; }
-      .fact-card.expanded .fact-chev { transform: rotate(180deg); color: var(--green-dark); }
+      .fact-card.expanded .fact-chev { transform: rotate(180deg); color: #15803D; }
       @media (min-width: 768px) {
         .fact-list { gap: 10px; }
-        .fact-card { border-radius: 16px; }
+        .fact-card { border-radius: 20px; }
         .fact-head { padding: 16px 18px; }
         .fact-name { font-size: 16px; }
         .fact-effect { font-size: 13px; }
@@ -1490,26 +1490,26 @@ class KygoSupplementsByMetric extends HTMLElement {
       .fact-body { padding: 6px 18px 18px; border-top: 1px dashed var(--gray-200); background: var(--gray-50); }
       .fact-fields { display: grid; gap: 12px; margin: 14px 0 4px; min-width: 0; }
       .fact-fields > div { display: grid; grid-template-columns: 1fr; gap: 3px; min-width: 0; }
-      .fact-fields dt { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gray-400); margin: 0; }
+      .fact-fields dt { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #475569; margin: 0; }
       .fact-fields dd { margin: 0; font-size: 13.5px; color: var(--gray-700); line-height: 1.55; overflow-wrap: anywhere; }
       @media (min-width: 768px) { .fact-fields { grid-template-columns: 1fr 1fr; gap: 14px 24px; } .fact-fields--full { grid-column: 1 / -1; } }
 
       .fact-source-row { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--gray-200); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-      .fact-source-lbl { font-size: 10px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gray-400); font-weight: 700; }
-      .source-link { display: inline-flex; align-items: center; gap: 4px; color: var(--green-dark); font-weight: 500; font-size: 13px; overflow-wrap: anywhere; min-width: 0; }
+      .fact-source-lbl { font-size: 10px; letter-spacing: 0.6px; text-transform: uppercase; color: #475569; font-weight: 700; }
+      .source-link { display: inline-flex; align-items: center; gap: 4px; color: #15803D; font-weight: 500; font-size: 13px; overflow-wrap: anywhere; min-width: 0; }
       .source-link svg { width: 12px; height: 12px; }
-      .source-link:hover { color: var(--green); }
+      .source-link:hover { color: #15803D; }
 
       /* AMAZON BUY LINK */
       .fact-buy-row { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--gray-200); }
-      .dd-buy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: flex-start; padding: 11px 18px; border-radius: 10px; background: var(--green); color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: -0.005em; transition: background .2s; }
-      .dd-buy:hover { background: var(--green-dark); color: #fff; }
+      .dd-buy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: flex-start; padding: 11px 18px; border-radius: 10px; background: var(--green); color: #0F172A; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: -0.005em; transition: background .2s; }
+      .dd-buy:hover { background: var(--green-dark); color: #0F172A; }
       .dd-buy--sm { padding: 9px 14px; font-size: 12.5px; }
       .dd-buy-cart { width: 15px; height: 15px; display: inline-flex; }
       .dd-buy-cart svg { width: 15px; height: 15px; }
       .dd-buy-go { width: 13px; height: 13px; opacity: 0.85; display: inline-flex; }
       .dd-buy-go svg { width: 13px; height: 13px; }
-      .dd-buy-aff { font-size: 10.5px; color: var(--gray-400); letter-spacing: 0.2px; line-height: 1.4; }
+      .dd-buy-aff { font-size: 10.5px; color: #475569; letter-spacing: 0.2px; line-height: 1.4; }
 
       /* MID-PAGE APP BAND */
       .kband-section { padding: 40px 0; }
@@ -1518,15 +1518,15 @@ class KygoSupplementsByMetric extends HTMLElement {
       .kband-inner { position: relative; overflow: hidden; background: #fff; border: 1.5px solid var(--gray-200); border-radius: 20px; padding: 26px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
       .kband-glow { position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(34,197,94,0.14), transparent 65%); pointer-events: none; }
       .kband-copy { position: relative; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-width: 0; max-width: 640px; }
-      .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase; color: var(--green-dark); }
+      .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase; color: #15803D; }
       .kband-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: kygoPulse 2s ease-out infinite; flex-shrink: 0; }
       .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(18px, 2.4vw, 23px); line-height: 1.3; color: var(--dark); }
       .kband-actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
       .kband-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; padding: 14px 22px; border-radius: 12px; white-space: nowrap; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
       .kband-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-      .kband-btn-ios { background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(34,197,94,0.28); }
-      .kband-btn-ios:hover { background: var(--green-dark); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(34,197,94,0.3); }
-      .kband-btn-android { background: #fff; color: var(--green-dark); border: 1.5px solid var(--gray-200); }
+      .kband-btn-ios { background: var(--green); color: #0F172A; box-shadow: 0 6px 16px rgba(34,197,94,0.28); }
+      .kband-btn-ios:hover { background: var(--green-dark); color: #0F172A; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(34,197,94,0.3); }
+      .kband-btn-android { background: #fff; color: #15803D; border: 1.5px solid var(--gray-200); }
       .kband-btn-android:hover { border-color: var(--green); transform: translateY(-2px); }
       .kband-note { flex-basis: 100%; width: 100%; margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--gray-600); text-align: center; }
       @media (min-width: 560px) { .kband-btn { width: auto; flex: 1 1 190px; } }
@@ -1546,27 +1546,27 @@ class KygoSupplementsByMetric extends HTMLElement {
       @keyframes pulseDot { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
 
       /* MYTHS — dark picks card */
-      .picks-card { position: relative; background: var(--dark-card); color: #fff; border-radius: 24px; padding: 36px 22px; overflow: hidden; }
+      .picks-card { position: relative; background: var(--dark-card); color: #fff; border-radius: 20px; padding: 36px 22px; overflow: hidden; }
       .picks-glow { position: absolute; top: 0; right: 0; width: 90%; max-width: 520px; aspect-ratio: 1 / 1; background: radial-gradient(ellipse at top right, rgba(34,197,94,0.22) 0%, rgba(34,197,94,0.08) 35%, transparent 70%); pointer-events: none; }
       .picks-head { position: relative; z-index: 1; margin-bottom: 24px; }
-      .picks-eyebrow { display: block; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 8px; }
+      .picks-eyebrow { display: block; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 600; margin-bottom: 8px; }
       .picks-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: #fff; margin: 0; font-size: clamp(26px, 5.5vw, 40px); letter-spacing: -0.02em; line-height: 1.08; }
       .picks-title em { font-style: normal; color: var(--green); font-family: inherit; }
       .picks-grid { display: grid; grid-template-columns: 1fr; gap: 12px; position: relative; z-index: 1; }
-      .pick-card { position: relative; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 22px 20px 20px; transition: transform .25s ease-out, background .25s ease-out, border-color .25s ease-out; }
+      .pick-card { position: relative; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 22px 20px 20px; transition: transform .25s ease-out, background .25s ease-out, border-color .25s ease-out; }
       .pick-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(34,197,94,0.5); transform: translateY(-3px); }
-      .pick-icon { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 9px; background: rgba(34,197,94,0.15); color: var(--green); display: inline-flex; align-items: center; justify-content: center; }
+      .pick-icon { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 9px; background: rgba(34,197,94,0.15); color: #15803D; display: inline-flex; align-items: center; justify-content: center; }
       .pick-icon svg { width: 18px; height: 18px; }
-      .pick-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: rgba(255,255,255,0.42); font-weight: 600; max-width: calc(100% - 44px); }
-      .pick-stat { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: var(--green); margin: 8px 0 6px; letter-spacing: -0.02em; line-height: 1; }
+      .pick-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: rgba(255,255,255,0.7); font-weight: 600; max-width: calc(100% - 44px); }
+      .pick-stat { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; color: #22C55E; margin: 8px 0 6px; letter-spacing: -0.02em; line-height: 1; }
       .pick-answer { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; color: #fff; line-height: 1.2; margin: 0; }
       .pick-note { margin: 10px 0 0; font-size: 13px; color: rgba(255,255,255,0.62); line-height: 1.5; }
       @media (min-width: 768px) { .picks-card { padding: 48px 36px; border-radius: 28px; } .picks-grid { grid-template-columns: 1fr 1fr; } }
       @media (min-width: 1024px) { .picks-grid { grid-template-columns: 1fr 1fr 1fr; } }
 
       /* CALLOUT */
-      .callout-card { display: flex; gap: 16px; align-items: flex-start; background: var(--dark-card); color: #fff; padding: 26px 24px; border-radius: 18px; max-width: 880px; margin: 0 auto; }
-      .callout-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(34,197,94,0.18); color: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .callout-card { display: flex; gap: 16px; align-items: flex-start; background: var(--dark-card); color: #fff; padding: 26px 24px; border-radius: 20px; max-width: 880px; margin: 0 auto; }
+      .callout-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(34,197,94,0.18); color: #15803D; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
       .callout-icon svg { width: 20px; height: 20px; }
       .callout-body h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px; margin-bottom: 8px; letter-spacing: -0.01em; }
       .callout-body p { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.6; margin: 0; }
@@ -1581,18 +1581,18 @@ class KygoSupplementsByMetric extends HTMLElement {
       .src { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1.5px solid var(--gray-200); border-radius: 12px; padding: 12px 14px; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
       a.src:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src--nolink { background: var(--gray-50); border-style: dashed; }
-      .src-tag { align-self: flex-start; font-family: 'Space Grotesk', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--green-dark); }
-      .src--nolink .src-tag { color: var(--gray-400); }
+      .src-tag { align-self: flex-start; font-family: 'Space Grotesk', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #15803D; }
+      .src--nolink .src-tag { color: #475569; }
       .src-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13.5px; color: var(--dark); line-height: 1.3; overflow-wrap: anywhere; }
-      a.src:hover .src-title { color: var(--green-dark); }
-      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--gray-400); line-height: 1.35; overflow-wrap: anywhere; }
-      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: var(--green-dark); }
+      a.src:hover .src-title { color: #15803D; }
+      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: #475569; line-height: 1.35; overflow-wrap: anywhere; }
+      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: #15803D; }
       .src-go svg { width: 12px; height: 12px; transition: transform .15s; }
       a.src:hover .src-go svg { transform: translate(1px,-1px); }
       .sources.src-extra { margin-top: 8px; }
       .sources.src-extra[hidden] { display: none; }
       .src-toggle-wrap { text-align: center; margin-top: 16px; }
-      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--gray-200); background: #fff; color: var(--green-dark); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--gray-200); background: #fff; color: #15803D; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
       .src-toggle:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src-toggle svg { width: 14px; height: 14px; transition: transform .2s; }
       .src-toggle.open svg { transform: rotate(90deg); }
@@ -1606,19 +1606,19 @@ class KygoSupplementsByMetric extends HTMLElement {
       .faq-item:hover { border-color: var(--gray-300); }
       .faq-q { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; cursor: pointer; list-style: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; color: var(--dark); line-height: 1.3; letter-spacing: -0.005em; }
       .faq-q::-webkit-details-marker { display: none; }
-      .faq-chev { width: 20px; height: 20px; color: var(--gray-400); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; transition: transform .25s, color .15s; }
+      .faq-chev { width: 20px; height: 20px; color: #475569; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; transition: transform .25s, color .15s; }
       .faq-chev svg { width: 18px; height: 18px; }
-      .faq-item[open] .faq-chev { transform: rotate(180deg); color: var(--green-dark); }
+      .faq-item[open] .faq-chev { transform: rotate(180deg); color: #15803D; }
       .faq-a { padding: 0 18px 18px; border-top: 1px dashed var(--gray-200); }
       .faq-a p { margin: 14px 0 0; font-size: 14px; color: var(--gray-700); line-height: 1.6; }
 
       /* FOOTER */
       .tool-footer { padding: 48px 0 32px; text-align: center; border-top: 1px solid var(--gray-200); background: #fff; }
-      .footer-disclaimer { font-size: 11px; color: var(--gray-400); line-height: 1.5; max-width: 600px; margin: 0 auto 12px; }
+      .footer-disclaimer { font-size: 11px; color: #475569; line-height: 1.5; max-width: 600px; margin: 0 auto 12px; }
       .footer-affiliate { max-width: 560px; margin: 0 auto 10px; line-height: 1.5; font-size: 11px; }
-      .footer-copyright { font-size: 12px; color: var(--gray-400); margin-bottom: 4px; }
+      .footer-copyright { font-size: 12px; color: #475569; margin-bottom: 4px; }
 
-      .dash-empty { padding: 24px 18px; text-align: center; color: var(--gray-400); font-size: 14px; background: #fff; border: 1px dashed var(--gray-200); border-radius: 16px; }
+      .dash-empty { padding: 24px 18px; text-align: center; color: #475569; font-size: 14px; background: #fff; border: 1px dashed var(--gray-200); border-radius: 20px; }
 
       @media (prefers-reduced-motion: reduce) {
         .animate-on-scroll { opacity: 1; transform: none; transition: none; }

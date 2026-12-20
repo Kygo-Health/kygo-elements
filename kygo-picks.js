@@ -1112,16 +1112,16 @@ class KygoPicks extends HTMLElement {
 
   _styles() {
     return `
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
       :host {
-        --fg-1: #0f172a; --fg-2: #475569; --fg-3: #94a3b8;
-        --bg-canvas: #ffffff; --bg-surface: #f8fafc; --bg-raised: #f1f5f9;
+        --fg-1: #0f172a; --fg-2: #475569; --fg-3: #475569;
+        --bg-canvas: #ffffff; --bg-surface: #F1F5F9; --bg-raised: #f1f5f9;
         --border-subtle: #e2e8f0; --border-hover: #cbd5e1;
         --kygo-green: #22c55e; --kygo-green-dark: #16a34a; --kygo-green-text: #15803d; --kygo-green-light: #dcfce7;
         --kygo-dark: #0f172a; --on-dark-accent: #6ee7a0;
         --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
         --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-        display: block; font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        display: block; font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         color: var(--fg-1); background: var(--bg-canvas); line-height: 1.6; -webkit-font-smoothing: antialiased;
       }
       *, *::before, *::after { box-sizing: border-box; }
@@ -1172,11 +1172,11 @@ class KygoPicks extends HTMLElement {
       .sec-copy h3 { font-size: clamp(22px, 3vw, 28px); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; padding-top: 6px; }
       .sec-lede { margin: 0; color: var(--fg-2); font-size: 15px; line-height: 1.5; }
       .tool-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; text-decoration: none; min-height: 40px; }
-      .tool-link:hover { color: var(--kygo-green-dark); }
+      .tool-link:hover { color: #15803D; }
 
       .cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
       .cards::-webkit-scrollbar { display: none; }
-      .card { flex: 0 0 272px; scroll-snap-align: start; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; box-shadow: var(--shadow-md); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+      .card { flex: 0 0 272px; scroll-snap-align: start; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-md); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
       .card-top { display: flex; align-items: center; gap: 12px; }
       .card-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; background: var(--bg-raised); }
       .card-name { display: flex; flex-direction: column; min-width: 0; }
@@ -1210,7 +1210,7 @@ class KygoPicks extends HTMLElement {
       .gear-grade.strong { background: var(--kygo-green-light); color: var(--kygo-green-text); }
       .imp { display: flex; flex-direction: column; gap: 22px; }
       .imp-block { display: flex; flex-direction: column; gap: 12px; }
-      .imp-h { display: flex; align-items: center; gap: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; color: var(--fg-1); }
+      .imp-h { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--fg-1); }
       .imp-tag { padding: 3px 10px; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
       .tag-free { background: var(--kygo-dark); color: #fff; }
       .tag-buy { background: var(--kygo-green-light); color: var(--kygo-green-text); }
@@ -1234,7 +1234,7 @@ class KygoPicks extends HTMLElement {
       .skip-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: #fff; border: 1.5px dashed var(--border-hover); font-size: 13px; color: var(--fg-2); }
       .skip-chip svg { width: 14px; height: 14px; color: var(--fg-2); }
       .skip-chip strong { color: var(--fg-1); font-weight: 600; }
-      .gear-box { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; box-shadow: var(--shadow-md); padding: 4px 20px 16px; }
+      .gear-box { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-md); padding: 4px 20px 16px; }
       .gear-list { list-style: none; margin: 0; padding: 0; }
       .gear-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 14px; padding: 14px 0; border-bottom: 1px solid var(--border-subtle); }
       .gear-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--bg-raised); color: var(--fg-2); display: flex; align-items: center; justify-content: center; grid-row: span 2; }
@@ -1250,14 +1250,14 @@ class KygoPicks extends HTMLElement {
       .gear-skip { margin: 14px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--fg-2); }
       .gear-skip strong { color: var(--fg-1); }
 
-      .sponsor { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; padding: 18px 20px; border-radius: 18px; border: 1.5px solid var(--border-subtle); background: #fff; }
+      .sponsor { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; padding: 18px 20px; border-radius: 20px; border: 1.5px solid var(--border-subtle); background: #fff; }
       .sp-pill { padding: 4px 10px; border-radius: 999px; background: var(--bg-raised); color: var(--fg-2); font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; }
       .sp-body { flex: 1 1 300px; }
       .sp-body h4 { font-size: 17px; font-weight: 600; }
       .sp-body p { margin: 4px 0 0; font-size: 14px; color: var(--fg-2); }
-      .sp-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; border: 1.5px solid var(--fg-1); color: var(--fg-1); text-decoration: none; font-weight: 600; font-size: 14px; }
+      .sp-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--fg-1); color: var(--fg-1); text-decoration: none; font-weight: 600; font-size: 14px; }
 
-      .kc-card { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; padding: 32px 24px; border-radius: 24px; background: var(--kygo-dark); color: #fff; }
+      .kc-card { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; padding: 32px 24px; border-radius: 20px; background: var(--kygo-dark); color: #fff; }
       .kc-left { flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px; }
       .kc-right { flex: 0 1 320px; }
       .kc-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(110,231,160,0.12); color: var(--on-dark-accent); font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; }
@@ -1268,7 +1268,7 @@ class KygoPicks extends HTMLElement {
 
       .tool-footer { padding: 40px 0; background: #fff; border-top: 1px solid var(--border-subtle); text-align: center; }
       .footer-disclaimer { margin: 0 auto; max-width: 720px; font-size: 12px; line-height: 1.55; color: var(--fg-2); }
-      .footer-copyright { margin: 8px auto 0; max-width: 720px; font-size: 12px; line-height: 1.55; color: var(--fg-3); }
+      .footer-copyright { margin: 8px auto 0; max-width: 720px; font-size: 12px; line-height: 1.55; color: #475569; }
       .footer-affiliate { font-style: italic; }
 
       .animate-on-scroll { opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
@@ -1282,11 +1282,11 @@ class KygoPicks extends HTMLElement {
         .chips { display: none; }
         .body { padding: 48px 0 80px; }
         .layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 40px; align-items: start; }
-        .side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; padding: 18px; border-radius: 18px; border: 1.5px solid var(--border-subtle); background: #fff; box-shadow: var(--shadow-md); }
+        .side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; padding: 18px; border-radius: 20px; border: 1.5px solid var(--border-subtle); background: #fff; box-shadow: var(--shadow-md); }
         .side-label { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--fg-2); }
         .side-group { display: flex; flex-direction: column; gap: 2px; }
         .side-g { display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px; color: var(--fg-1); text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; }
-        .side-g span { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 12px; color: var(--fg-2); }
+        .side-g span { font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 12px; color: var(--fg-2); }
         .side-s { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px 0 18px; border-radius: 8px; color: var(--fg-2); text-decoration: none; font-size: 14px; font-weight: 500; transition: background 0.2s var(--ease-out); }
         .side-s .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--border-hover); }
         .side-s:hover { background: var(--bg-raised); color: var(--fg-1); }
@@ -1329,10 +1329,10 @@ class KygoPicks extends HTMLElement {
       .imp { gap: 20px; }
       .imp-block { gap: 10px; }
       .imp-h { display: inline; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--fg-2); }
-      .levers { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 4px 18px; overflow: visible; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; }
+      .levers { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 4px 18px; overflow: visible; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; }
       .lever { flex: none; display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--border-subtle); background: none; border-radius: 0; color: var(--fg-1); }
       .lever:first-child { border-top: 0; }
-      .lever-num { font-size: 20px; color: var(--kygo-green-dark); }
+      .lever-num { font-size: 20px; color: #15803D; }
       .lever-label { font-size: 14px; color: var(--fg-2); }
       .skip-line { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--fg-2); }
       .skip-line strong { color: var(--fg-1); font-weight: 600; }
@@ -1369,7 +1369,7 @@ class KygoPicks extends HTMLElement {
       .g-wide .g-brand { color: var(--fg-2); }
 
       /* Sections as clear blocks */
-      .pick-section { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 24px; padding: 22px 18px; border-top: 1.5px solid var(--border-subtle); box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+      .pick-section { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 22px 18px; border-top: 1.5px solid var(--border-subtle); box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
       .group-head + .pick-section { border-top: 1.5px solid var(--border-subtle); padding-top: 22px; }
       .group { gap: 20px; }
       .sec-head { margin-bottom: 2px; }
@@ -1400,7 +1400,7 @@ class KygoPicks extends HTMLElement {
       }
 
       /* Winner card + next closest */
-      .feature { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px; border-radius: 18px; background: var(--kygo-dark); color: #fff; }
+      .feature { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px; border-radius: 20px; background: var(--kygo-dark); color: #fff; }
       .f-top { display: flex; align-items: center; gap: 12px; }
       .f-top .card-logo { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; background: #fff; }
       .f-top .buy-ico { background: rgba(110,231,160,0.15); color: var(--on-dark-accent); }
@@ -1441,7 +1441,7 @@ class KygoPicks extends HTMLElement {
       .bridge { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--kygo-green-light); color: var(--kygo-green-text); font-size: 14px; font-weight: 600; text-decoration: none; }
       .bridge svg { width: 14px; height: 14px; }
       .bridge:hover { background: #bbf7d0; }
-      .cross { position: relative; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding: 24px 64px 24px 24px; border-radius: 24px; background: var(--kygo-dark); color: #fff; text-decoration: none; }
+      .cross { position: relative; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding: 24px 64px 24px 24px; border-radius: 20px; background: var(--kygo-dark); color: #fff; text-decoration: none; }
       .cross-kicker { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--on-dark-accent); }
       .cross-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.15; }
       .cross-text { font-size: 15px; color: rgba(255,255,255,0.72); }
@@ -1458,9 +1458,9 @@ class KygoPicks extends HTMLElement {
       .sec-kicker { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--kygo-green-text); margin-bottom: 2px; }
       .sec-copy h3 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; padding-top: 0; }
       .sec-lede { margin-top: 6px; font-size: 15.5px; }
-      .sec-copy .conf { display: block; margin-top: 4px; font-size: 12px; color: var(--fg-3); }
+      .sec-copy .conf { display: block; margin-top: 4px; font-size: 12px; color: #475569; }
       .feature .f-main { display: flex; align-items: center; gap: 18px; }
-      .feature .f-main > .card-logo { width: 72px; height: 72px; flex: 0 0 72px; border-radius: 18px; background: #fff; }
+      .feature .f-main > .card-logo { width: 72px; height: 72px; flex: 0 0 72px; border-radius: 20px; background: #fff; }
       .feature .f-main > .buy-ico { background: rgba(110,231,160,0.15); color: var(--on-dark-accent); }
       .feature .f-main > .buy-ico svg { width: 32px; height: 32px; }
       .feature .f-main > .card-logo-txt { display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; color: var(--fg-1); }
@@ -1478,7 +1478,7 @@ class KygoPicks extends HTMLElement {
       .cards-next .card-title { font-size: 18px; font-weight: 700; }
 
       .f-tested { margin: 4px 0 0; font-size: 12.5px; color: rgba(255,255,255,0.55); }
-      .tested { margin: -4px 0 0; font-size: 12px; color: var(--fg-3); }
+      .tested { margin: -4px 0 0; font-size: 12px; color: #475569; }
 
       /* Amazon product images from the Creators API feed */
       .card-logo.prod-img { display: block; background: #fff; padding: 3px; border: 1px solid var(--border-subtle); }
@@ -1499,7 +1499,7 @@ class KygoPicks extends HTMLElement {
       /* ── Card system v2 (2026-10-24): one padding, one radius, one button shape ── */
       .pick-section { padding: 28px; }
       @media (max-width: 719px) { .pick-section { padding: 20px 16px; } }
-      .feature { padding: 24px; border-radius: 16px; gap: 20px; }
+      .feature { padding: 24px; border-radius: 20px; gap: 20px; }
       @media (max-width: 719px) { .feature { padding: 20px; } }
       .f-id { min-width: 0; }
       .f-side { gap: 10px; }
@@ -1509,24 +1509,24 @@ class KygoPicks extends HTMLElement {
       .feature .f-stat { margin-top: 6px; }
 
       /* Buttons: rounded rectangles, never pills */
-      .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-weight: 700; text-decoration: none; transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+      .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; text-decoration: none; transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
       .btn svg { width: 15px; height: 15px; flex: none; }
       .btn-primary { min-height: 48px; margin-top: 6px; font-size: 15px; background: var(--kygo-green); color: #0F172A; }
       .btn-primary:hover { background: #4ade80; }
       .btn-secondary { min-height: 42px; margin-top: auto; font-size: 14px; background: #0F172A; color: #fff; }
-      .btn-secondary:hover { background: #1E293B; }
+      .btn-secondary:hover { background: #0F172A; }
 
       /* Secondary cards: identical size, padding and order */
       .cards-next { display: grid; grid-template-columns: 1fr; gap: 14px; overflow: visible; margin: 0; padding: 0; }
       @media (min-width: 720px) { .cards-next { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-      .cards-next .card { display: flex; flex-direction: column; gap: 10px; height: 100%; width: auto; flex: none; padding: 18px; border-radius: 16px; border: 1px solid var(--border-subtle); background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+      .cards-next .card { display: flex; flex-direction: column; gap: 10px; height: 100%; width: auto; flex: none; padding: 18px; border-radius: 20px; border: 1px solid var(--border-subtle); background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
       .cards-next .card-top { display: flex; align-items: center; gap: 12px; min-height: 0; }
       .cards-next .card-title { flex: 1; min-width: 0; margin: 0; padding: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--fg-1); }
       .cards-next .card-logo { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 10px; }
       .c-stat { margin: 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.35; }
       .c-stat strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.1; color: var(--fg-1); }
       .c-reason { margin: 0; font-size: 14px; line-height: 1.45; color: var(--fg-1); }
-      .cards-next .tested { margin: -4px 0 0; font-size: 12px; color: var(--fg-3); }
+      .cards-next .tested { margin: -4px 0 0; font-size: 12px; color: #475569; }
       @media (min-width: 720px) { .cards-next .card-top { min-height: 44px; } .c-reason { min-height: 4.35em; } .c-stat { min-height: 3.3em; } }
 
       /* Rank badges: solid, readable, square-cornered */
@@ -1535,17 +1535,17 @@ class KygoPicks extends HTMLElement {
       .place.grade-strong { background: var(--kygo-green); color: #0F172A; }
       .place.grade-moderate { background: #0F172A; color: #fff; }
 
-      .price-note { margin: 0; font-size: 12px; color: var(--fg-3); }
+      .price-note { margin: 0; font-size: 12px; color: #475569; }
 
       /* Sources */
-      .sources-list { margin-top: 8px; padding: 28px; border-radius: 24px; background: #fff; border: 1px solid var(--border-subtle); }
+      .sources-list { margin-top: 8px; padding: 28px; border-radius: 20px; background: #fff; border: 1px solid var(--border-subtle); }
       @media (max-width: 719px) { .sources-list { padding: 20px 16px; } }
       .sources-list h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--fg-1); margin: 0 0 6px; }
       .sources-note { margin: 0 0 14px; font-size: 13.5px; color: var(--fg-2); }
       .sources-list ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
       .sources-list li { font-size: 13px; line-height: 1.45; color: var(--fg-2); }
       .sources-list a { color: var(--fg-2); text-decoration: none; }
-      .sources-list a:hover { color: var(--kygo-green-dark); text-decoration: underline; }
+      .sources-list a:hover { color: #15803D; text-decoration: underline; }
     `;
   }
 }

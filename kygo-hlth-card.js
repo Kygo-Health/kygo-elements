@@ -45,6 +45,15 @@
     static get observedAttributes() { return ['slug', 'code', 'headline', 'text']; }
 
     connectedCallback() {
+      // A web font named only inside a shadow root never loads, and a blog iframe
+      // has no page around it that loads it, so the card asks for it itself.
+      if (!document.querySelector('link[data-kygo-font]')) {
+        const font = document.createElement('link');
+        font.rel = 'stylesheet';
+        font.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap';
+        font.setAttribute('data-kygo-font', '');
+        document.head.appendChild(font);
+      }
       this.render();
       this._wire();
     }
@@ -89,10 +98,10 @@
       const text = this.getAttribute('text') || TEXT;
       this.shadowRoot.innerHTML = `
         <style>
-          @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-          :host { display: block; padding: 24px 0; font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: #0F172A; }
+          @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+          :host { display: block; padding: 24px 0; font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; color: #0F172A; }
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-          .hc { max-width: 680px; margin: 0 auto; background: #fff; border: 2px solid #E2E8F0; border-radius: 18px; padding: 16px; box-shadow: 0 4px 12px rgba(15,23,42,.04);
+          .hc { max-width: 680px; margin: 0 auto; background: #fff; border: 2px solid #E2E8F0; border-radius: 20px; padding: 16px; box-shadow: 0 4px 12px rgba(15,23,42,.04);
             display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; row-gap: 12px;
             grid-template-areas: "shot head" "copy copy" "stats stats" "cta cta" "disc disc"; transition: border-color .2s, box-shadow .2s; }
           .hc:hover { border-color: #22C55E; box-shadow: 0 12px 32px rgba(0,0,0,.08); }
@@ -106,14 +115,14 @@
           .stats { grid-area: stats; display: flex; flex-wrap: wrap; gap: 5px 10px; font-size: 12px; color: #475569; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; padding: 9px 0; }
           .stats strong { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: #0F172A; }
           .cta { grid-area: cta; display: flex; flex-direction: column; gap: 9px; }
-          .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; background: #22C55E; color: #fff; text-decoration: none;
+          .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; background: #22C55E; color: #0F172A; text-decoration: none;
             font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; border-radius: 12px; box-shadow: 0 6px 14px rgba(34,197,94,.28); transition: background .2s, transform .2s; }
           .btn:hover { background: #16A34A; transform: translateY(-2px); }
           .coupon { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #fff; border: 1px dashed #22C55E; border-radius: 9px; padding: 7px 10px; cursor: pointer; font: inherit; }
           .coupon:hover { background: #F0FDF4; }
           .c-txt { font-size: 11.5px; font-weight: 600; color: #15803D; }
           .c-code { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .08em; }
-          .disc { grid-area: disc; font-size: 10.5px; line-height: 1.5; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 10px; }
+          .disc { grid-area: disc; font-size: 10.5px; line-height: 1.5; color: #475569; border-top: 1px solid #E2E8F0; padding-top: 10px; }
           @media (min-width: 620px) {
             .hc { grid-template-columns: 190px 1fr; column-gap: 22px; row-gap: 11px; padding: 20px; align-items: start;
               grid-template-areas: "shot head" "shot copy" "shot stats" "shot cta" "shot disc"; }

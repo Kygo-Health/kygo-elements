@@ -732,7 +732,7 @@
   // click listener above never sees it. The card snippet
   // (docs/wix-snippets/blog-cta-card.html) posts {kygo:'embed', type, ...}
   // up instead. Only plain strings from a fixed set are read out of it.
-  var EMBED_DEST = { ios: 'ios_download', android: 'android_download', web: 'web_signup' };
+  var EMBED_DEST = { ios: 'ios_download', android: 'android_download', web: 'web_signup', popup: 'get_app_popup' };
 
   function embedStr(v, max) {
     return typeof v === 'string' ? v.replace(/[^\w\-:\/.?=&%+~#@]/g, '').slice(0, max) : '';
@@ -803,7 +803,8 @@
       base.cta_category = EMBED_DEST[d.destination];
       base.cta_url = embedStr(d.url, 300);
       track('cta_click', base);
-      rdtConversion('Lead', e);
+      // Opening the popup is not a lead yet; its own web button is.
+      if (d.destination !== 'popup') rdtConversion('Lead', e);
     } else if (d.type === 'view') {
       track('cta_view', base);
     } else if (d.type === 'subscribe') {

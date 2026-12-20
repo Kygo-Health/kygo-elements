@@ -518,8 +518,8 @@ class KygoBlog extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         :host {
-          --dark: #1E293B;
-          --light: #F8FAFC;
+          --dark: #0F172A;
+          --light: #F1F5F9;
           --green: #22C55E;
           --green-dark: #16A34A;
           --green-light: rgba(34, 197, 94, 0.12);
@@ -531,7 +531,7 @@ class KygoBlog extends HTMLElement {
           --gray-600: #475569;
 
           display: block;
-          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
           background: var(--light);
           color: var(--dark);
           line-height: 1.6;
@@ -567,13 +567,13 @@ class KygoBlog extends HTMLElement {
           color: var(--dark);
           letter-spacing: -0.02em;
         }
-        .blog-header h1 .hl { color: var(--green); }
+        .blog-header h1 .hl { color: #16A34A; }
         .kicker-pill {
           display: inline-flex;
           align-items: center;
           gap: 6px;
           background: var(--green-light);
-          color: var(--green-dark);
+          color: #166534;
           padding: 6px 14px;
           border-radius: 9999px;
           font-size: 12px;
@@ -583,7 +583,7 @@ class KygoBlog extends HTMLElement {
         .kicker-pill svg { width: 14px; height: 14px; }
         .blog-header .subtitle {
           margin-top: 10px;
-          color: var(--gray-500);
+          color: #475569;
           font-size: 15px;
           max-width: 560px;
           margin-left: auto;
@@ -620,7 +620,7 @@ class KygoBlog extends HTMLElement {
           transform: translateY(-50%);
           width: 16px;
           height: 16px;
-          color: var(--gray-400);
+          color: #475569;
           pointer-events: none;
         }
         .search-input {
@@ -635,7 +635,7 @@ class KygoBlog extends HTMLElement {
           -webkit-appearance: none;
           appearance: none;
         }
-        .search-input::placeholder { color: var(--gray-400); }
+        .search-input::placeholder { color: #475569; }
         .search-input:focus {
           outline: none;
           border-color: var(--green);
@@ -644,7 +644,7 @@ class KygoBlog extends HTMLElement {
         .search-input::-webkit-search-cancel-button { cursor: pointer; }
         .search-summary {
           font-size: 14px;
-          color: var(--gray-500);
+          color: #475569;
           margin-bottom: 16px;
         }
         /* Nine-plus chips at 375px: bleed to the screen edge and fade out, so
@@ -672,7 +672,7 @@ class KygoBlog extends HTMLElement {
           font-weight: 600;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: var(--gray-500);
+          color: #475569;
           margin-bottom: 0;
           /* Hidden below 600px: the sticky bar is 128px there otherwise, and the
              search placeholder plus the chips already say what this row is. */
@@ -708,7 +708,7 @@ class KygoBlog extends HTMLElement {
         }
         .category-tab.active {
           background: var(--green);
-          color: white;
+          color: #0F172A;
           border-color: var(--green);
         }
         .category-tab:focus-visible {
@@ -720,10 +720,10 @@ class KygoBlog extends HTMLElement {
           margin-left: 6px;
           font-size: 12px;
           font-weight: 600;
-          color: var(--gray-400);
+          color: #475569;
           font-variant-numeric: tabular-nums;
         }
-        .category-tab.active .tab-count { color: rgba(255, 255, 255, 0.85); }
+        .category-tab.active .tab-count { color: rgba(15, 23, 42, 0.8); }
 
         /* HERO BAND (grey — featured card pops here, like the list) */
         .hero-band {
@@ -743,8 +743,8 @@ class KygoBlog extends HTMLElement {
           width: 30px;
           height: 30px;
           border-radius: 9px;
-          background: linear-gradient(135deg, var(--green), var(--green-dark));
-          color: white;
+          background: #22C55E;
+          color: #0F172A;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -758,7 +758,7 @@ class KygoBlog extends HTMLElement {
         }
         .featured-section-descriptor {
           font-size: 12px;
-          color: var(--gray-500);
+          color: #475569;
           margin-top: 2px;
         }
         .featured-rule {
@@ -828,8 +828,8 @@ class KygoBlog extends HTMLElement {
           align-self: flex-start;
           padding: 5px 12px;
           border-radius: 999px;
-          background: linear-gradient(135deg, var(--green), var(--green-dark));
-          color: white;
+          background: #22C55E;
+          color: #0F172A;
           font-size: 11px;
           font-weight: 700;
           text-transform: uppercase;
@@ -842,7 +842,7 @@ class KygoBlog extends HTMLElement {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: white;
+          background: #0F172A;
           box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
         }
         .featured-post-title {
@@ -863,7 +863,7 @@ class KygoBlog extends HTMLElement {
           display: flex;
           align-items: center;
           gap: 8px;
-          color: var(--gray-500);
+          color: #475569;
           font-size: 13px;
         }
         .post-meta .dot { opacity: 0.6; }
@@ -887,7 +887,7 @@ class KygoBlog extends HTMLElement {
           height: 36px;
           border-radius: 10px;
           background: var(--green-light);
-          color: var(--green-dark);
+          color: #15803D;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -900,7 +900,7 @@ class KygoBlog extends HTMLElement {
         }
         .category-descriptor {
           font-size: 13px;
-          color: var(--gray-500);
+          color: #475569;
           margin-top: 2px;
         }
         .category-rule {
@@ -922,7 +922,7 @@ class KygoBlog extends HTMLElement {
           gap: 14px;
           background: white;
           border: 1px solid var(--gray-200);
-          border-radius: 16px;
+          border-radius: 20px;
           padding: 12px;
           cursor: pointer;
           transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -1010,7 +1010,7 @@ class KygoBlog extends HTMLElement {
         .empty-state, .loading {
           text-align: center;
           padding: 64px 16px;
-          color: var(--gray-500);
+          color: #475569;
         }
         .empty-state h3 {
           margin-bottom: 6px;
@@ -1151,7 +1151,7 @@ class KygoBlog extends HTMLElement {
         }
         .kygo-cta-card {
           background: #0F172A;
-          border-radius: 24px;
+          border-radius: 20px;
           padding: 40px 24px;
           position: relative;
           overflow: hidden;
@@ -1235,9 +1235,9 @@ class KygoBlog extends HTMLElement {
         .kband-inner { position: relative; overflow: hidden; background: #fff; border: 2px solid #E2E8F0; border-radius: 20px; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
         .kband-glow { position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(34,197,94,0.14), transparent 65%); pointer-events: none; }
         .kband-copy { position: relative; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px; min-width: 0; max-width: 620px; }
-        .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #16A34A; }
+        .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #15803D; }
         .kband-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: kygoPulse 2s ease-out infinite; flex-shrink: 0; }
-        .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; color: #1E293B; }
+        .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; color: #0F172A; }
         .kband-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; flex: 0 1 auto; min-width: min(440px, 100%); }
         @keyframes kygoPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
         /* The band stacks on its own width, not the viewport's: on Wix this
@@ -1269,8 +1269,8 @@ class KygoBlog extends HTMLElement {
         /* Logo tile + brand label, matching the homepage step-2 chips. Always one line. */
         .cta-badges { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 6px; row-gap: 12px; }
         .cta-chip { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
-        .cta-chip-tile { width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        .cta-chip-tile img { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block; }
+        .cta-chip-tile { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .cta-chip-tile img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
         .cta-chip-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.6); white-space: nowrap; }
         @media (max-width: 449px) { .cta-badges { gap: 4px; } .cta-chip-tile { width: 36px; height: 36px; } .cta-chip-label { font-size: 9.5px; } }
         @media (max-width: 403px) { .cta-badges { gap: 3px; } .cta-chip-tile { width: 30px; height: 30px; } .cta-chip-label { font-size: 8px; } }

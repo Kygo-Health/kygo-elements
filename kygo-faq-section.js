@@ -317,18 +317,18 @@ class KygoFaqSection extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         :host {
-          --dark: #1E293B;
-          --light: #F8FAFC;
+          --dark: #0F172A;
+          --light: #F1F5F9;
           --green: #22C55E;
           --green-dark: #16A34A;
           --green-light: rgba(34, 197, 94, 0.1);
-          --gray-50: #f9fafb;
+          --gray-50: #F1F5F9;
           --gray-100: #F1F5F9;
           --gray-200: #E2E8F0;
           --gray-400: #94A3B8;
           --gray-600: #475569;
           display: block;
-          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
           background: var(--light);
           color: var(--dark);
           line-height: 1.6;
@@ -345,38 +345,38 @@ class KygoFaqSection extends HTMLElement {
         .search-bar { display: flex; align-items: center; background: white; border: 2px solid var(--gray-200); border-radius: 14px; padding: 4px; transition: all 0.2s; }
         .search-bar:focus-within { border-color: var(--green); box-shadow: 0 0 0 4px var(--green-light); }
         .search-bar input { flex: 1; border: none; outline: none; padding: 14px 16px; font-size: 16px; font-family: inherit; background: transparent; }
-        .search-bar input::placeholder { color: var(--gray-400); }
-        .search-bar .search-clear { flex-shrink: 0; background: transparent; border: none; border-radius: 50%; width: 32px; height: 32px; margin-right: 4px; color: var(--gray-400); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .search-bar input::placeholder { color: #475569; }
+        .search-bar .search-clear { flex-shrink: 0; background: transparent; border: none; border-radius: 50%; width: 32px; height: 32px; margin-right: 4px; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
         .search-bar .search-clear:hover { background: var(--gray-100); color: var(--gray-600); }
         .search-bar .search-clear[hidden] { display: none; }
         .search-bar .search-clear svg { width: 16px; height: 16px; }
-        .search-bar .search-icon { background: var(--green); border: none; border-radius: 10px; padding: 12px 20px; color: white; display: flex; align-items: center; justify-content: center; }
+        .search-bar .search-icon { background: var(--green); border: none; border-radius: 10px; padding: 12px 20px; color: #0F172A; display: flex; align-items: center; justify-content: center; }
         .search-bar .search-icon svg { width: 18px; height: 18px; }
 
         .category-nav { background: white; border-bottom: 1px solid var(--gray-200); padding: 16px 0; position: sticky; top: 0; z-index: 90; }
         .category-nav .container { display: flex; justify-content: center; }
         .category-nav-inner { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; justify-content: center; flex-wrap: wrap; }
         .category-nav-inner::-webkit-scrollbar { display: none; }
-        .category-btn { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: var(--gray-600); cursor: pointer; white-space: nowrap; transition: all 0.2s; font-family: inherit; }
+        .category-btn { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 12px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: var(--gray-600); cursor: pointer; white-space: nowrap; transition: all 0.2s; font-family: inherit; }
         .category-btn:hover { background: var(--gray-200); color: var(--dark); }
-        .category-btn.active { background: var(--green); border-color: var(--green); color: white; }
+        .category-btn.active { background: var(--green); border-color: var(--green); color: #0F172A; }
 
         .faq-sections { padding: 60px 0; }
         .faq-section { max-width: 800px; margin: 0 auto 60px; contain: content; }
         .faq-section:last-child { margin-bottom: 0; }
         .faq-section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--gray-200); }
         .faq-section-icon { width: 48px; height: 48px; background: var(--green-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .faq-section-icon svg { width: 24px; height: 24px; color: var(--green); }
+        .faq-section-icon svg { width: 24px; height: 24px; color: #15803D; }
         .faq-section-header h2 { font-size: 24px; color: var(--dark); }
         .faq-list { display: flex; flex-direction: column; gap: 12px; }
-        .faq-item { background: white; border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; transition: all 0.2s; contain: layout style; }
+        .faq-item { background: white; border: 1px solid var(--gray-200); border-radius: 20px; overflow: hidden; transition: all 0.2s; contain: layout style; }
         .faq-item:hover { border-color: var(--gray-400); }
         .faq-item.open { border-color: var(--green); box-shadow: 0 4px 20px rgba(34, 197, 94, 0.1); }
         .faq-question { padding: 20px 24px; font-weight: 600; font-size: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s; gap: 16px; user-select: none; }
-        .faq-question:hover { color: var(--green); }
-        .faq-item.open .faq-question { color: var(--green); }
-        .faq-question svg { flex-shrink: 0; transition: transform 0.2s; color: var(--gray-400); width: 20px; height: 20px; pointer-events: none; }
-        .faq-item.open .faq-question svg { transform: rotate(180deg); color: var(--green); }
+        .faq-question:hover { color: #15803D; }
+        .faq-item.open .faq-question { color: #15803D; }
+        .faq-question svg { flex-shrink: 0; transition: transform 0.2s; color: #475569; width: 20px; height: 20px; pointer-events: none; }
+        .faq-item.open .faq-question svg { transform: rotate(180deg); color: #15803D; }
         .faq-answer { padding: 0 24px 20px; color: var(--gray-600); font-size: 15px; line-height: 1.7; display: none; }
         .faq-item.open .faq-answer { display: block; }
         .faq-answer p { margin-bottom: 12px; }
@@ -384,7 +384,7 @@ class KygoFaqSection extends HTMLElement {
         .faq-answer strong { color: var(--dark); }
         .faq-answer ul { margin: 12px 0; padding-left: 20px; }
         .faq-answer li { margin-bottom: 8px; }
-        .faq-answer a { color: var(--green); text-decoration: none; font-weight: 500; }
+        .faq-answer a { color: #15803D; text-decoration: none; font-weight: 500; }
         .faq-answer a:hover { text-decoration: underline; }
         .answer-highlight { background: var(--green-light); border-left: 3px solid var(--green); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 16px 0; font-size: 14px; }
         .answer-highlight strong { color: var(--green-dark); }
@@ -587,12 +587,12 @@ class KygoFaqSection extends HTMLElement {
         .contact-option { background: white; border: 1px solid var(--gray-200); border-radius: 14px; padding: 20px 28px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--dark); transition: all 0.2s; }
         .contact-option:hover { border-color: var(--green); box-shadow: 0 4px 16px rgba(0,0,0,0.06); transform: translateY(-2px); }
         .contact-option-icon { width: 44px; height: 44px; background: var(--green-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
-        .contact-option-icon svg { width: 22px; height: 22px; color: var(--green); }
+        .contact-option-icon svg { width: 22px; height: 22px; color: #15803D; }
         .contact-option-text strong { display: block; font-size: 15px; margin-bottom: 2px; }
         .contact-option-text span { font-size: 13px; color: var(--gray-600); }
 
         .final-cta { padding: 72px 0; background: white; }
-        .final-cta-inner { background: #0F172A; border-radius: 24px; padding: 40px 24px; text-align: center; position: relative; overflow: hidden; color: #fff; }
+        .final-cta-inner { background: #0F172A; border-radius: 20px; padding: 40px 24px; text-align: center; position: relative; overflow: hidden; color: #fff; }
         .final-cta-inner::before { content: ''; position: absolute; top: -160px; right: -160px; width: 520px; height: 520px; background: radial-gradient(closest-side, rgba(34,197,94,0.30), transparent); pointer-events: none; }
         .final-cta-inner::after { content: ''; position: absolute; bottom: -180px; left: -180px; width: 480px; height: 480px; background: radial-gradient(closest-side, rgba(34,197,94,0.12), transparent); pointer-events: none; }
         .final-cta-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
@@ -602,15 +602,15 @@ class KygoFaqSection extends HTMLElement {
         .final-cta h2 span { color: var(--green); }
         .final-cta-content > p { color: rgba(255,255,255,0.72); margin-bottom: 24px; font-size: clamp(15px, 1.6vw, 17px); max-width: 56ch; line-height: 1.6; }
         .cta-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-        .cta-primary, .cta-android { background: var(--green); color: #fff; padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; border: none; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+        .cta-primary, .cta-android { background: var(--green); color: #0F172A; padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; border: none; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
         .cta-primary:hover, .cta-android:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(34,197,94,0.30); }
         .cta-primary svg, .cta-android svg { width: 18px; height: 18px; }
         .cta-works { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: rgba(255,255,255,0.6); font-size: 13px; }
         /* Logo tile + brand label, matching the homepage step-2 chips. Always one line. */
         .cta-badges{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px;row-gap:12px}
         .cta-chip{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
-        .cta-chip-tile{width:40px;height:40px;flex-shrink:0;border-radius:11px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
-        .cta-chip-tile img{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block}
+        .cta-chip-tile{width:40px;height:40px;flex-shrink:0;border-radius: 12px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+        .cta-chip-tile img{width:100%;height:100%;object-fit:cover;border-radius: 12px;display:block}
         .cta-chip-label{font-size:10px;font-weight:600;color:rgba(255,255,255,.6);white-space:nowrap}
         @media(max-width:449px){.cta-badges{gap:4px}.cta-chip-tile{width:36px;height:36px}.cta-chip-label{font-size:9.5px}}
         @media(max-width:403px){.cta-badges{gap:3px}.cta-chip-tile{width:30px;height:30px}.cta-chip-label{font-size:8px}}
@@ -624,9 +624,9 @@ class KygoFaqSection extends HTMLElement {
         .kband-inner { position: relative; overflow: hidden; background: #fff; border: 2px solid #E2E8F0; border-radius: 20px; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
         .kband-glow { position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(34,197,94,0.14), transparent 65%); pointer-events: none; }
         .kband-copy { position: relative; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px; min-width: 0; max-width: 620px; }
-        .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #16A34A; }
+        .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #15803D; }
         .kband-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: kygoPulse 2s ease-out infinite; flex-shrink: 0; }
-        .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3; color: #1E293B; }
+        .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3; color: #0F172A; }
         .kband-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; flex: 0 1 auto; min-width: min(440px, 100%); }
         @keyframes kygoPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
         /* The band stacks on its own width, not the viewport's: on Wix this
@@ -645,7 +645,7 @@ class KygoFaqSection extends HTMLElement {
           .kband-actions { flex: none; width: 100%; min-width: 0; flex-direction: column; justify-content: flex-start; }
         }
         @media (prefers-reduced-motion: reduce) { .kband-dot { animation: none; } }
-        .kearly { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 16px; padding: 24px 20px; text-align: center; }
+        .kearly { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 20px; padding: 24px 20px; text-align: center; }
         .kearly-copy { font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--dark); margin: 0 0 16px; }
         .kearly-btns { display: flex; flex-direction: column; gap: 10px; align-items: center; }
         .kearly-btns > a { width: 100%; max-width: 320px; justify-content: center; min-height: 48px; }

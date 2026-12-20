@@ -412,21 +412,57 @@ function __kygoPlatform() {
   if (window.__kygoPopup || __kygoPlatform() !== 'desktop') return;
   let framed = true;
   try { framed = window.top !== window; } catch (e) { /* cross-origin frame */ }
-  if (framed) return;
   window.__kygoPopup = true;
+  const popupLink = (e) => e.composedPath().filter((n) => n && n.tagName === 'A' && n.getAttribute('data-destination') === 'popup')[0];
+  const plain = (e) => !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+
+  // In a blog iframe (the app card) the popup has to open on the page around
+  // it. The frame asks first whether the page can (popup? -> popup-ready); with
+  // no answer the link opens the web app as usual.
+  if (framed) {
+    let ready = false;
+    const post = (msg) => { try { window.top.postMessage(Object.assign({ kygo: 'embed' }, msg), '*'); } catch (e) { /* no page */ } };
+    window.addEventListener('message', (e) => {
+      const d = e.data;
+      if (e.source === window.top && d && d.kygo === 'embed' && d.type === 'popup-ready') ready = true;
+    });
+    ['pointerover', 'focusin'].forEach((t) => document.addEventListener(t, (e) => { if (!ready && popupLink(e)) post({ type: 'popup?' }); }));
+    document.addEventListener('click', (e) => {
+      const link = ready && plain(e) ? popupLink(e) : null;
+      if (!link) return;
+      const root = link.getRootNode();
+      const cta = root && root.host && root.host.tagName === 'KYGO-CTA' ? root.host : null;
+      e.preventDefault();
+      post({ type: 'popup-open',
+        slug: cta ? cta._slug : link.getAttribute('data-track-label'),
+        content: cta ? cta._content : link.getAttribute('data-track-content') });
+    });
+    return;
+  }
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!window.KygoGet || !e.source || e.source === window || !d || typeof d !== 'object' || d.kygo !== 'embed') return;
+    if (d.type === 'popup?') {
+      try { e.source.postMessage({ kygo: 'embed', type: 'popup-ready' }, '*'); } catch (err) { /* frame went away */ }
+    } else if (d.type === 'popup-open') {
+      const word = (v) => (typeof v === 'string' ? v.replace(/[^\w-]/g, '').slice(0, 40) : '');
+      window.KygoGet.open({ slug: word(d.slug) || 'blog-embed', surface: 'blog', content: word(d.content) });
+    }
+  });
   const s = document.createElement('script');
   s.src = 'https://kygo-health.github.io/kygo-elements/kygo-get.js';
   s.async = true;
   document.head.appendChild(s);
   document.addEventListener('click', (e) => {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.KygoGet) return;
-    const link = e.composedPath().filter((n) => n && n.tagName === 'A' && n.getAttribute('data-destination') === 'popup')[0];
+    if (!plain(e) || !window.KygoGet) return;
+    const link = popupLink(e);
     if (!link) return;
     const root = link.getRootNode();
     const cta = root && root.host && root.host.tagName === 'KYGO-CTA' ? root.host : null;
+    const card = root && root.host && root.host.tagName === 'KYGO-APP-CARD';
     const opened = window.KygoGet.open(cta
       ? { slug: cta._slug, surface: cta._surface, content: cta._content, webUrl: link.href }
-      : { slug: link.getAttribute('data-track-label') || 'site', surface: link.getAttribute('data-track-position') || 'home', webUrl: link.href, mpSlug: 'nav' });
+      : { slug: link.getAttribute('data-track-label') || 'site', surface: link.getAttribute('data-track-position') || 'home', content: link.getAttribute('data-track-content') || '', webUrl: link.href, mpSlug: card ? '' : 'nav' });
     if (opened) e.preventDefault();
   });
 })();

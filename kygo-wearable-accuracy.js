@@ -1596,28 +1596,28 @@ class KygoWearableAccuracy extends HTMLElement {
     if (m === 'ring') {
       const v = c.ringValue != null ? c.ringValue : 72;
       const off = (238.8 * (1 - v / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#1E293B">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#94A3B8">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#16A34A;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0F172A">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#64748B">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#15803D;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
     }
     if (m === 'pulse') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#1E293B">${c.bpm}</text>` : ''}</svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#0F172A">${c.bpm}</text>` : ''}</svg>`;
     }
     if (m === 'gauge') {
       const pct = c.gaugePct != null ? c.gaugePct : 70;
       const off = (125.7 * (1 - pct / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#1E293B">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">${c.gaugeUnit || ''}</text></svg></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#0F172A">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">${c.gaugeUnit || ''}</text></svg></div>`;
     }
     if (m === 'decay') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtDecay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,197,94,0.22)"/><stop offset="1" stop-color="rgba(34,197,94,0)"/></linearGradient></defs><path d="M0 10 C40 10 46 58 96 66 L200 74 L200 88 L0 88 Z" fill="url(#mtDecay)"/><path d="M0 10 C40 10 46 58 96 66 L200 74" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="66" r="4" fill="#22C55E"/></svg>`;
     }
     if (m === 'hypno') {
       const rem = c.stage === 'rem', deep = c.stage === 'deep';
-      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#94A3B8"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
+      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#64748B"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
     }
     if (m === 'donut') {
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#1E293B">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#0F172A">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
     }
     if (m === 'range') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#1E293B">${c.rangeLabel || ''}</text></svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#0F172A">${c.rangeLabel || ''}</text></svg>`;
     }
     if (m === 'steps') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtSteps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><g><rect x="2" y="50" width="20" height="34" rx="4" fill="#CBD5E1"/><rect x="30" y="40" width="20" height="44" rx="4" fill="#86EFAC"/><rect x="58" y="58" width="20" height="26" rx="4" fill="#CBD5E1"/><rect x="86" y="20" width="20" height="64" rx="4" fill="url(#mtSteps)"/><rect x="114" y="44" width="20" height="40" rx="4" fill="#86EFAC"/><rect x="142" y="34" width="20" height="50" rx="4" fill="#22C55E" opacity="0.8"/><rect x="170" y="54" width="20" height="30" rx="4" fill="#CBD5E1"/></g></svg>`;
@@ -1655,13 +1655,13 @@ class KygoWearableAccuracy extends HTMLElement {
       const OE = 27, cy = 44;
       const sw = [10, 12, 8];
       const colors = ['#CBD5E1', '#94A3B8', '#16A34A'];
-      const lbl = ['#94A3B8', '#94A3B8', '#16A34A'];
+      const lbl = ['#64748B', '#64748B', '#15803D'];
       const cxs = [34, 100, 166];
       const body = r.map((rr, i) => {
         const w = sw[i] != null ? sw[i] : 10;
         const rad = OE - w / 2;
         const cx = cxs[i] != null ? cxs[i] : (200 / r.length) * (i + 0.5);
-        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#94A3B8'}">${rr.label}</text>`;
+        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#64748B'}">${rr.label}</text>`;
       }).join('');
       return `<svg viewBox="0 0 200 100" width="100%" style="display:block;">${body}</svg>`;
     }
@@ -1676,7 +1676,7 @@ class KygoWearableAccuracy extends HTMLElement {
         return `<rect x="${(cx - la).toFixed(1)}" y="${y}" width="${la.toFixed(1)}" height="10" rx="5" fill="#16A34A"/><rect x="${cx}" y="${y}" width="${lb.toFixed(1)}" height="10" rx="5" fill="#86EFAC"/>`;
       }).join('');
       const h = 24 + rows.length * 22;
-      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#16A34A">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#94A3B8">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
+      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#15803D">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#64748B">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
     }
     if (m === 'tiers') {
       const t = Array.isArray(c.tiers) ? c.tiers : [];
@@ -1688,7 +1688,7 @@ class KygoWearableAccuracy extends HTMLElement {
         const hh = Math.max(0.1, Math.min(1, tt.h)) * (base - 14);
         const y = base - hh;
         const fill = i === n - 1 ? 'url(#mtTier)' : (fills[i] || '#86EFAC');
-        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#94A3B8">${tt.label}</text>`;
+        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#64748B">${tt.label}</text>`;
         x += colW + gap;
         return out;
       }).join('');
@@ -1765,13 +1765,13 @@ class KygoWearableAccuracy extends HTMLElement {
       @media(min-width:720px){.rp-section{padding:80px 24px}}
       .rp-inner{max-width:1200px;margin:0 auto}
       .rp-head{margin-bottom:28px;max-width:720px}
-      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rp-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A))}
-      .rp-h2 .rp-hl{color:var(--kygo-green,var(--green,#22C55E))}
-      .rp-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rp-h2 .rp-hl{color: #16A34A}
+      .rp-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rp-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rp-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rp-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,var(--green,#22C55E)),var(--kygo-green-dark,var(--green-dark,#16A34A)));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rp-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rp-card:hover::after{opacity:1}
@@ -1781,12 +1781,12 @@ class KygoWearableAccuracy extends HTMLElement {
       .rp-card:hover .rp-media img{transform:scale(1.03)}
       .rp-media.rp-noimg img{display:none}
       .rp-body{flex:1;padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
-      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color: #15803D}
       .rp-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-      .rp-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rp-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:5px}
-      .rp-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,var(--gray-400,#94A3B8));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rp-open svg{width:15px;height:15px}
       </style>
       <section class="rp-section${bg === 'gray' ? ' rp-gray' : ''}" id="related-reading">
@@ -1822,26 +1822,26 @@ class KygoWearableAccuracy extends HTMLElement {
       @media(min-width:720px){.rt-section{padding:80px 24px}}
       .rt-inner{max-width:1200px;margin:0 auto}
       .rt-head{margin-bottom:28px;max-width:720px}
-      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rt-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-h2 .rt-hl{color:var(--kygo-green,#22C55E)}
-      .rt-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rt-h2 .rt-hl{color: #16A34A}
+      .rt-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rt-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rt-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rt-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,#22C55E),var(--kygo-green-dark,#16A34A));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rt-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rt-card:hover::after{opacity:1}
       .rt-card:focus-visible{outline:2px solid var(--kygo-green,#22C55E);outline-offset:3px}
       .rt-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-raised,#F1F5F9);display:flex;align-items:center;justify-content:center}
       .rt-panel{display:block;background:var(--bg-canvas,#fff);border:1px solid #EAECEF;border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08);padding:13px 15px;width:78%}
-      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--fg-3,#94A3B8);margin-bottom:8px}
+      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color: #475569;margin-bottom:8px}
       .rt-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
       .rt-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rt-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
-      .rt-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,#94A3B8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,#16A34A)}
+      .rt-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rt-open svg{width:15px;height:15px}
       </style>
       <section class="rt-section${bg === 'gray' ? ' rt-gray' : ''}" id="related-tools">
@@ -2385,7 +2385,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .kp-wrap{margin:32px 0 0}
       .kp-wrap kygo-picks-card{display:block}
       .kp-hub{margin:14px 0 0;font-size:14px;line-height:1.5;color:#475569}
-      .kp-hub a{color:#16A34A;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+      .kp-hub a{color: #15803D;font-weight:600;text-decoration:underline;text-underline-offset:3px}
       .kp-hub a:hover{color:#0F172A}
       </style>
       <div class="kp-wrap">
@@ -2395,7 +2395,7 @@ class KygoWearableAccuracy extends HTMLElement {
 
   render() {
     const hs = this._heroStats;
-    const logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    const logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
 
     this.shadowRoot.innerHTML = `
       <style>${this._styles()}</style>
@@ -2498,7 +2498,7 @@ class KygoWearableAccuracy extends HTMLElement {
 
       ${this._renderRelatedPosts()}
 
-      <footer class="tool-footer" style="background:#F8FAFC">
+      <footer class="tool-footer" style="background:#F1F5F9">
         <div class="container">
           <p class="footer-disclaimer">This content is for informational purposes only and is not medical advice. Wearable readings are estimates, not clinical measurements. Consult a qualified healthcare provider before making health decisions based on wearable data.</p>
           <p class="footer-copyright">Data from peer-reviewed validation studies, preprints, FDA records and manufacturer documentation. Last updated ${this._updated.page}.</p>
@@ -2513,25 +2513,25 @@ class KygoWearableAccuracy extends HTMLElement {
 
   _styles() {
     return `
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
       :host {
         --kygo-green: #22C55E;
         --kygo-green-dark: #16A34A;
         --kygo-green-light: #DCFCE7;
         --kygo-dark: #0F172A;
-        --kygo-light: #F8FAFC;
+        --kygo-light: #F1F5F9;
         --bg-canvas: #FFFFFF;
-        --bg-surface: #F8FAFC;
+        --bg-surface: #F1F5F9;
         --bg-raised: #F1F5F9;
         --fg-1: #0F172A;
         --fg-2: #475569;
-        --fg-3: #94A3B8;
+        --fg-3: #475569;
         --border-subtle: #E2E8F0;
         --shadow-md: 0 8px 24px rgba(15,23,42,0.06);
         --shadow-cta: 0 8px 24px rgba(34,197,94,0.30);
         --font-display: 'Space Grotesk', sans-serif;
-        --font-body: 'DM Sans', sans-serif;
+        --font-body: 'Space Grotesk', sans-serif;
         --ease-out: cubic-bezier(.16,1,.3,1);
         display: block;
         font-family: var(--font-body);
@@ -2551,9 +2551,9 @@ class KygoWearableAccuracy extends HTMLElement {
       /* Nav */
 
       /* Buttons */
-      .btn { font-family: var(--font-body); font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all .2s var(--ease-out); white-space: nowrap; }
+      .btn { font-family: var(--font-body); font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 12px; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all .2s var(--ease-out); white-space: nowrap; }
       .btn .ico { width: 16px; height: 16px; }
-      .btn-primary { background: var(--kygo-green); color: #fff; box-shadow: 0 4px 12px rgba(34,197,94,0.25); }
+      .btn-primary { background: var(--kygo-green); color: #0F172A; box-shadow: 0 4px 12px rgba(34,197,94,0.25); }
       .btn-primary:hover { background: var(--kygo-green-dark); transform: translateY(-1px); box-shadow: var(--shadow-cta); }
       .btn-lg { padding: 14px 22px; font-size: 15px; border-radius: 12px; }
       .btn-lg .ico { width: 18px; height: 18px; }
@@ -2563,35 +2563,35 @@ class KygoWearableAccuracy extends HTMLElement {
       .hero-light-inner { max-width: 1200px; margin: 0 auto; padding: 48px 20px 36px; }
       .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; margin-bottom: 32px; }
       @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 48px; } .hero-light-inner { padding: 64px 24px 48px; } }
-      .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.10); color: var(--kygo-green-dark); padding: 6px 14px; border-radius: 999px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; }
+      .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.10); color: #15803D; padding: 6px 14px; border-radius: 999px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; }
       .hero-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--kygo-green); flex: none; }
       .hero-light h1 { font-family: var(--font-display); font-weight: 700; color: var(--fg-1); font-size: clamp(30px, 5.5vw, 58px); line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 18px; }
-      .hero-light h1 .hl { color: var(--kygo-green); }
+      .hero-light h1 .hl { color: #16A34A; }
       .hero-lede { font-size: clamp(15px, 1.6vw, 18px); line-height: 1.55; color: var(--fg-2); max-width: 60ch; margin: 0; }
       .hero-lede strong { color: var(--fg-1); font-weight: 600; }
       .hero-vis { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(158deg, #ffffff 0%, #EEF2F7 100%); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 18px 20px 20px; box-shadow: 0 16px 40px rgba(15,23,42,0.08); }
       .hero-vis::before { content: ''; position: absolute; top: -90px; right: -70px; width: 240px; height: 240px; background: radial-gradient(closest-side, rgba(34,197,94,0.16), transparent); pointer-events: none; }
       .hero-vis-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-      .hero-vis-title { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--fg-3); }
+      .hero-vis-title { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #475569; }
       .hero-vis-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--kygo-green); box-shadow: 0 0 0 3px rgba(34,197,94,0.18); flex: none; }
-      .hero-vis-tag { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: var(--kygo-green-dark); background: var(--kygo-green-light); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+      .hero-vis-tag { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: #15803D; background: var(--kygo-green-light); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
       .hv-two { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
       .hv-col { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; padding: 12px 6px; }
       .hv-col + .hv-col { border-left: 1px solid var(--border-subtle); }
       .hv-label { font-family: var(--font-display); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--fg-2); }
       .hv-val { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 7vw, 46px); line-height: 1; letter-spacing: -0.02em; color: var(--fg-2); }
-      .hv-val.good { color: var(--kygo-green-dark); }
+      .hv-val.good { color: #15803D; }
       .hv-bar { width: 100%; max-width: 150px; height: 8px; border-radius: 999px; background: var(--bg-raised); overflow: hidden; }
       .hv-fill { display: block; height: 100%; border-radius: 999px; background: var(--fg-3); }
       .hv-fill.good { background: var(--kygo-green); }
-      .hv-cap { font-family: var(--font-display); font-size: 11px; font-weight: 600; color: var(--fg-3); }
-      .hv-cap.good { color: var(--kygo-green-dark); }
-      .hv-foot { position: relative; display: block; text-align: center; margin-top: 12px; font-size: 12px; color: var(--fg-3); }
+      .hv-cap { font-family: var(--font-display); font-size: 11px; font-weight: 600; color: #475569; }
+      .hv-cap.good { color: #15803D; }
+      .hv-foot { position: relative; display: block; text-align: center; margin-top: 12px; font-size: 12px; color: #475569; }
       @media (max-width: 880px) { .hero-vis { width: 100%; max-width: 440px; margin: 4px auto 0; } }
       .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; border-top: 1px solid var(--border-subtle); padding-top: 24px; }
       @media (min-width: 720px) { .hero-stats { grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 28px; } }
-      .hero-stat .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1; color: var(--kygo-green); letter-spacing: -0.02em; }
-      .hero-stat .lbl { margin-top: 10px; color: var(--fg-3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; line-height: 1.4; }
+      .hero-stat .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1; color: #15803D; letter-spacing: -0.02em; }
+      .hero-stat .lbl { margin-top: 10px; color: #475569; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; line-height: 1.4; }
 
       /* Sections */
       .section { padding: 56px 20px; }
@@ -2601,33 +2601,33 @@ class KygoWearableAccuracy extends HTMLElement {
       .section.bg-white { background: #fff; }
       .section.bg-light { background: var(--kygo-light); }
       .section-head { margin-bottom: 28px; max-width: 720px; }
-      .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--kygo-green-dark); background: var(--kygo-green-light); padding: 6px 12px; border-radius: 999px; }
+      .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #166534; background: var(--kygo-green-light); padding: 6px 12px; border-radius: 999px; }
       .section h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 4vw, 42px); line-height: 1.1; margin: 16px 0 10px; letter-spacing: -0.01em; }
-      .section h2 .hl { color: var(--kygo-green); }
+      .section h2 .hl { color: #16A34A; }
       .lede { color: var(--fg-2); font-size: 16px; line-height: 1.55; max-width: 62ch; margin: 0; }
       .lede strong { color: var(--fg-1); font-weight: 600; }
 
       /* Population module (stacks on mobile, 2-up on wider screens) */
       .bias { display: grid; grid-template-columns: 1fr; gap: 12px; }
       @media (min-width: 620px) { .bias { grid-template-columns: 1fr 1fr; } }
-      .bias-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 4px; }
+      .bias-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 4px; }
       .bias-card.good { border-color: var(--kygo-green); box-shadow: 0 8px 24px rgba(34,197,94,0.10); }
       .bias-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-weight: 600; font-size: 12px; color: var(--fg-2); }
-      .bias-tag .ico { width: 14px; height: 14px; color: var(--fg-3); }
-      .bias-card.good .bias-tag .ico { color: var(--kygo-green-dark); }
+      .bias-tag .ico { width: 14px; height: 14px; color: #475569; }
+      .bias-card.good .bias-tag .ico { color: #15803D; }
       .bias-stat { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 6vw, 36px); line-height: 1.05; letter-spacing: -0.02em; color: var(--fg-2); margin-top: 6px; }
-      .bias-card.good .bias-stat { color: var(--kygo-green-dark); }
-      .bias-stat small { font-size: 12px; font-weight: 500; color: var(--fg-3); }
-      .bias-cap { font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0.2px; text-transform: uppercase; color: var(--fg-3); }
-      .bias-card.good .bias-cap { color: var(--kygo-green-dark); }
+      .bias-card.good .bias-stat { color: #15803D; }
+      .bias-stat small { font-size: 12px; font-weight: 500; color: #475569; }
+      .bias-cap { font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0.2px; text-transform: uppercase; color: #475569; }
+      .bias-card.good .bias-cap { color: #15803D; }
       .bias-card p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--fg-2); }
       .bias-note { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; margin: 2px 0 0; font-size: 13px; line-height: 1.55; color: var(--fg-2); background: #fff; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; }
-      .bias-note .ico { width: 16px; height: 16px; color: var(--kygo-green-dark); flex: none; margin-top: 2px; }
+      .bias-note .ico { width: 16px; height: 16px; color: #15803D; flex: none; margin-top: 2px; }
       .bias-note strong { color: var(--fg-1); font-weight: 600; }
-      .bias-note em { font-style: normal; color: var(--fg-3); font-size: 12px; }
+      .bias-note em { font-style: normal; color: #475569; font-size: 12px; }
 
       /* Kygo CTA */
-      .kygo-cta-card { background: var(--kygo-dark); border-radius: 24px; padding: 40px 24px; position: relative; overflow: hidden; color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; }
+      .kygo-cta-card { background: var(--kygo-dark); border-radius: 20px; padding: 40px 24px; position: relative; overflow: hidden; color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; }
       @media (min-width: 720px) { .kygo-cta-card { padding: 56px 40px; } }
       .kygo-cta-card::before { content: ''; position: absolute; top: -160px; right: -160px; width: 520px; height: 520px; background: radial-gradient(closest-side, rgba(34,197,94,0.30), transparent); pointer-events: none; }
       .kygo-cta-card::after { content: ''; position: absolute; bottom: -180px; left: -180px; width: 480px; height: 480px; background: radial-gradient(closest-side, rgba(34,197,94,0.12), transparent); pointer-events: none; }
@@ -2640,11 +2640,11 @@ class KygoWearableAccuracy extends HTMLElement {
       @media (max-width: 560px) { .kygo-cta-card .cta-btn-row .btn-lg { width: 100%; justify-content: center; } }
       .kygo-cta-card .cta-works { position: relative; margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: rgba(255,255,255,0.6); font-size: 13px; }
       .kygo-cta-card .cta-badges { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
-      .kygo-cta-card .cta-badges img { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); padding: 4px; object-fit: contain; }
+      .kygo-cta-card .cta-badges img { width: 32px; height: 32px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); padding: 4px; object-fit: contain; }
 
       /* ── Comparison matrix (logo chart) ───────────────────────────────── */
-      .cmp { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; overflow: hidden; }
-      @media (min-width: 768px) { .cmp { border-radius: 22px; } }
+      .cmp { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; overflow: hidden; }
+      @media (min-width: 768px) { .cmp { border-radius: 20px; } }
       .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       @media (min-width: 768px) { .cmp-scroll { overflow-x: visible; } }
       .cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 560px; }
@@ -2662,7 +2662,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .brand { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
       .brand-img { width: 38px; height: 38px; border-radius: 9px; background: var(--bg-raised); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
       .brand-img img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
-      .brand-img.brand-img--icon { color: var(--fg-3); }
+      .brand-img.brand-img--icon { color: #475569; }
       .brand-img.brand-img--icon .ico { width: 18px; height: 18px; }
       .brand-img.sm { width: 34px; height: 34px; border-radius: 8px; }
       .brand-text { display: flex; flex-direction: column; min-width: 0; }
@@ -2680,39 +2680,39 @@ class KygoWearableAccuracy extends HTMLElement {
       .mk.off { background: var(--bg-raised); }
       .mk .dash { display: block; width: 9px; height: 2px; border-radius: 1px; background: var(--fg-3); }
       .vpill { display: inline-flex; align-items: center; font-family: var(--font-display); font-size: 11.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
-      .vpill.good { background: var(--kygo-green-light); color: var(--kygo-green-dark); }
+      .vpill.good { background: var(--kygo-green-light); color: #15803D; }
       .vpill.mid { background: var(--bg-raised); color: var(--fg-2); }
       .vpill.dark { background: var(--kygo-dark); color: #fff; }
-      .amz-link { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-display); font-weight: 600; font-size: 11px; color: var(--kygo-green-dark); white-space: nowrap; }
+      .amz-link { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-display); font-weight: 600; font-size: 11px; color: #15803D; white-space: nowrap; }
       .amz-link .ico { width: 11px; height: 11px; transition: transform .15s; }
-      .amz-link:hover { color: var(--kygo-green); }
+      .amz-link:hover { color: #15803D; }
       .amz-link:hover .ico { transform: translateX(2px); }
-      .cell-note { display: block; margin-top: 4px; font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--fg-3); }
-      .cmp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 12px 16px 14px; font-size: 12px; line-height: 1.55; color: var(--fg-3); }
-      .cmp-legend .ico { width: 13px; height: 13px; color: var(--kygo-green-dark); background: var(--kygo-green-light); border-radius: 50%; padding: 2px; box-sizing: content-box; flex: none; }
+      .cell-note { display: block; margin-top: 4px; font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: #475569; }
+      .cmp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 12px 16px 14px; font-size: 12px; line-height: 1.55; color: #475569; }
+      .cmp-legend .ico { width: 13px; height: 13px; color: #15803D; background: var(--kygo-green-light); border-radius: 50%; padding: 2px; box-sizing: content-box; flex: none; }
       .cmp-legend strong { color: var(--fg-2); font-weight: 600; }
-      .cmp-legend .lg-good { color: var(--kygo-green-dark); font-weight: 600; }
+      .cmp-legend .lg-good { color: #15803D; font-weight: 600; }
 
       /* ── Interactive comparator ──────────────────────────────────────── */
       .cmpr { display: flex; flex-direction: column; gap: 16px; }
       .cmpr-picker-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
       .cmpr-picker-title { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); }
-      .cmpr-picker-hint { font-size: 12px; color: var(--fg-3); }
-      .picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 10px; }
+      .cmpr-picker-hint { font-size: 12px; color: #475569; }
+      .picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 10px; }
       @media (min-width: 480px) { .picker { grid-template-columns: repeat(4, 1fr); } }
       @media (min-width: 860px) { .picker { grid-template-columns: repeat(7, 1fr); } }
       .pick-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 6px 10px; cursor: pointer; transition: all .15s ease; font-family: var(--font-display); }
       .pick-tile:hover { border-color: var(--fg-3); }
       .pick-tile .brand-img.sm { width: 34px; height: 34px; border-radius: 8px; }
       .pick-name { font-weight: 600; font-size: 11.5px; color: var(--fg-1); line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
-      .pick-check { position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--kygo-green); color: #fff; display: none; align-items: center; justify-content: center; }
+      .pick-check { position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--kygo-green); color: #0F172A; display: none; align-items: center; justify-content: center; }
       .pick-check .ico { width: 10px; height: 10px; }
       .pick-tile.active { border-color: var(--kygo-green); background: rgba(34,197,94,0.06); box-shadow: 0 0 0 3px rgba(34,197,94,0.10); }
-      .pick-tile.active .pick-name { color: var(--kygo-green-dark); }
+      .pick-tile.active .pick-name { color: #166534; }
       .pick-tile.active .pick-check { display: inline-flex; }
 
-      .cr-wrap { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; overflow: hidden; }
-      @media (min-width: 768px) { .cr-wrap { border-radius: 22px; } }
+      .cr-wrap { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; overflow: hidden; }
+      @media (min-width: 768px) { .cr-wrap { border-radius: 20px; } }
       .cr-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .cr-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 440px; }
       .cr-table th, .cr-table td { padding: 11px 7px; text-align: center; vertical-align: middle; }
@@ -2724,8 +2724,8 @@ class KygoWearableAccuracy extends HTMLElement {
       .cr-table tbody tr + tr th, .cr-table tbody tr + tr td { border-top: 1px solid var(--border-subtle); }
       .cr-table tbody th { text-align: left; position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--border-subtle); width: 116px; min-width: 116px; }
       .cr-metric { display: block; font-family: var(--font-body); font-weight: 600; font-size: 12px; color: var(--fg-1); line-height: 1.25; }
-      .cr-unit { display: block; margin-top: 2px; font-size: 10px; color: var(--fg-3); }
-      .cr-dir { display: none; margin-top: 3px; font-family: var(--font-display); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; color: var(--kygo-green-dark); }
+      .cr-unit { display: block; margin-top: 2px; font-size: 10px; color: #475569; }
+      .cr-dir { display: none; margin-top: 3px; font-family: var(--font-display); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; color: #15803D; }
       .cr-table tbody td .vpill { font-size: 11px; padding: 4px 9px; }
       @media (min-width: 768px) {
         .cr-table { min-width: 560px; }
@@ -2741,10 +2741,10 @@ class KygoWearableAccuracy extends HTMLElement {
       .cr-table tbody td .vpill { min-width: 0; }
       .cr-table .vpill .ico { width: 11px; height: 11px; margin-left: 4px; }
       .cr-verdict { display: flex; gap: 12px; align-items: flex-start; background: var(--kygo-green-light); border: 1px solid rgba(34,197,94,0.28); border-radius: 14px; padding: 14px 16px; font-size: 13.5px; line-height: 1.55; color: var(--fg-1); }
-      .cr-verdict .ico { width: 18px; height: 18px; color: var(--kygo-green-dark); flex: none; margin-top: 1px; }
-      .cr-verdict strong { color: var(--kygo-green-dark); font-weight: 700; }
-      .cmpr-empty { display: flex; gap: 10px; align-items: center; justify-content: center; background: #fff; border: 1.5px dashed var(--border-subtle); border-radius: 16px; padding: 28px 20px; color: var(--fg-3); font-size: 14px; text-align: center; }
-      .cmpr-empty .ico { width: 18px; height: 18px; color: var(--kygo-green-dark); flex: none; }
+      .cr-verdict .ico { width: 18px; height: 18px; color: #15803D; flex: none; margin-top: 1px; }
+      .cr-verdict strong { color: #15803D; font-weight: 700; }
+      .cmpr-empty { display: flex; gap: 10px; align-items: center; justify-content: center; background: #fff; border: 1.5px dashed var(--border-subtle); border-radius: 20px; padding: 28px 20px; color: #475569; font-size: 14px; text-align: center; }
+      .cmpr-empty .ico { width: 18px; height: 18px; color: #15803D; flex: none; }
 
       /* Device detail accordion (one row per wearable, click to expand) */
       .dev-acc { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
@@ -2759,54 +2759,54 @@ class KygoWearableAccuracy extends HTMLElement {
       .dacc-id { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
       .dacc-name { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg-1); line-height: 1.2; }
       .dacc-sub { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-      .dacc-chev { color: var(--fg-3); flex: none; }
+      .dacc-chev { color: #475569; flex: none; }
       .dacc-chev .ico { width: 16px; height: 16px; transition: transform .2s; }
-      .dacc[open] .dacc-chev .ico { transform: rotate(90deg); color: var(--kygo-green-dark); }
+      .dacc[open] .dacc-chev .ico { transform: rotate(90deg); color: #15803D; }
       .dacc-body { padding: 0 14px 16px; display: flex; flex-direction: column; gap: 12px; }
       .dev-finding { background: var(--bg-surface); border-radius: 12px; padding: 12px 14px; margin-top: 4px; }
       .dev-finding.alt { background: #fff; border: 1px solid var(--border-subtle); margin-top: 0; }
-      .dev-label { font-family: var(--font-display); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--fg-3); }
+      .dev-label { font-family: var(--font-display); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; }
       .dev-finding p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--fg-1); }
       .dev-finding.alt p { color: var(--fg-2); }
       .dmetrics { display: grid; grid-template-columns: 1fr; gap: 8px; }
       @media (min-width: 460px) { .dmetrics { grid-template-columns: 1fr 1fr; } }
       .dmetric { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 11px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
-      .dm-lbl { font-family: var(--font-display); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--fg-3); }
+      .dm-lbl { font-family: var(--font-display); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: #475569; }
       .dm-vals { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-      .dm-tag { font-family: var(--font-display); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--fg-3); }
-      .dm-none { font-size: 11.5px; color: var(--fg-3); }
-      .dm-note { font-size: 10.5px; line-height: 1.4; color: var(--fg-3); }
+      .dm-tag { font-family: var(--font-display); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: #475569; }
+      .dm-none { font-size: 11.5px; color: #475569; }
+      .dm-note { font-size: 10.5px; line-height: 1.4; color: #475569; }
       .dev-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
       .dev-facts li { display: grid; grid-template-columns: 22px 1fr; gap: 9px; font-size: 13px; line-height: 1.45; color: var(--fg-2); }
-      .dev-facts .fct-ico { width: 22px; height: 22px; border-radius: 6px; background: var(--bg-raised); color: var(--fg-3); display: inline-flex; align-items: center; justify-content: center; }
-      .dev-facts .fct-ico.ok { background: var(--kygo-green-light); color: var(--kygo-green-dark); }
+      .dev-facts .fct-ico { width: 22px; height: 22px; border-radius: 6px; background: var(--bg-raised); color: #475569; display: inline-flex; align-items: center; justify-content: center; }
+      .dev-facts .fct-ico.ok { background: var(--kygo-green-light); color: #15803D; }
       .dev-facts .fct-ico .ico { width: 13px; height: 13px; }
       .dev-facts strong { color: var(--fg-1); font-weight: 600; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; }
-      .dev-amazon { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--kygo-green-light); background: rgba(34,197,94,0.06); color: var(--kygo-green-dark); font-family: var(--font-body); font-weight: 600; font-size: 13px; transition: all .15s ease; }
+      .dev-amazon { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--kygo-green-light); background: rgba(34,197,94,0.06); color: #15803D; font-family: var(--font-body); font-weight: 600; font-size: 13px; transition: all .15s ease; }
       .dev-amazon:hover { border-color: var(--kygo-green); background: rgba(34,197,94,0.12); }
       .dev-amazon .ico { width: 14px; height: 14px; transition: transform .15s; }
       .dev-amazon:hover .ico { transform: translateX(2px); }
-      .aff-disclosure { display: flex; gap: 10px; align-items: flex-start; margin: 20px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--fg-3); font-style: italic; }
-      .aff-disclosure .ico { width: 15px; height: 15px; color: var(--kygo-green-dark); flex: none; margin-top: 2px; }
+      .aff-disclosure { display: flex; gap: 10px; align-items: flex-start; margin: 20px 0 0; font-size: 12.5px; line-height: 1.55; color: #475569; font-style: italic; }
+      .aff-disclosure .ico { width: 15px; height: 15px; color: #15803D; flex: none; margin-top: 2px; }
 
       /* Fact cards (fixed facts) */
       .sig-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 620px) { .sig-grid { grid-template-columns: 1fr 1fr; } }
       @media (min-width: 1000px) { .sig-grid { grid-template-columns: repeat(3, 1fr); } }
-      .sig-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+      .sig-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
       .sig-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
       .fact-ico { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
       .fact-ico .ico { width: 17px; height: 17px; }
-      .fact-ico.tone-good { background: var(--kygo-green-light); color: var(--kygo-green-dark); }
+      .fact-ico.tone-good { background: var(--kygo-green-light); color: #15803D; }
       .fact-ico.tone-mid { background: var(--bg-raised); color: var(--fg-2); }
       .fact-ico.tone-dark { background: var(--kygo-dark); color: #fff; }
-      .sig-rank { font-family: var(--font-display); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--fg-3); }
+      .sig-rank { font-family: var(--font-display); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: #475569; }
       .sig-name { font-family: var(--font-display); font-weight: 600; font-size: 15px; margin: 2px 0 0; line-height: 1.3; color: var(--fg-1); }
       .sig-find { margin: 0; font-size: 13px; line-height: 1.55; color: var(--fg-2); }
-      .sig-src { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: var(--fg-3); border-top: 1px solid var(--border-subtle); }
+      .sig-src { margin-top: auto; padding-top: 8px; font-size: 11.5px; color: #475569; border-top: 1px solid var(--border-subtle); }
 
       /* Bottom line */
-      .bottomline { background: var(--kygo-dark); color: rgba(255,255,255,0.82); border-radius: 22px; padding: 32px 26px; position: relative; overflow: hidden; }
+      .bottomline { background: var(--kygo-dark); color: rgba(255,255,255,0.82); border-radius: 20px; padding: 32px 26px; position: relative; overflow: hidden; }
       @media (min-width: 720px) { .bottomline { padding: 44px 40px; } }
       .bottomline::before { content: ''; position: absolute; top: -120px; right: -120px; width: 360px; height: 360px; background: radial-gradient(closest-side, rgba(34,197,94,0.22), transparent); pointer-events: none; }
       .bottomline-tag { position: relative; display: inline-flex; font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #6EE7A0; background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.25); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
@@ -2822,7 +2822,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .faq details[open] { border-color: var(--kygo-green); }
       .faq summary { list-style: none; padding: 16px 0; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg-1); display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 14px; }
       .faq summary::-webkit-details-marker { display: none; }
-      .faq summary::after { content: '+'; color: var(--kygo-green-dark); font-weight: 600; font-size: 22px; transition: transform .2s; line-height: 1; }
+      .faq summary::after { content: '+'; color: #15803D; font-weight: 600; font-size: 22px; transition: transform .2s; line-height: 1; }
       .faq details[open] summary::after { content: '−'; }
       .faq .body { padding: 0 0 16px; color: var(--fg-2); font-size: 14px; line-height: 1.65; }
 
@@ -2834,18 +2834,18 @@ class KygoWearableAccuracy extends HTMLElement {
       .src { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
       a.src:hover { border-color: var(--kygo-green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src--nolink { background: var(--bg-surface); border-style: dashed; }
-      .src-tag { align-self: flex-start; font-family: var(--font-display); font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--kygo-green-dark); }
-      .src--nolink .src-tag { color: var(--fg-3); }
+      .src-tag { align-self: flex-start; font-family: var(--font-display); font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #15803D; }
+      .src--nolink .src-tag { color: #475569; }
       .src-title { font-family: var(--font-display); font-weight: 600; font-size: 13.5px; color: var(--fg-1); line-height: 1.3; overflow-wrap: anywhere; }
-      a.src:hover .src-title { color: var(--kygo-green-dark); }
-      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--fg-3); line-height: 1.35; overflow-wrap: anywhere; }
-      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: var(--kygo-green-dark); }
+      a.src:hover .src-title { color: #15803D; }
+      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: #475569; line-height: 1.35; overflow-wrap: anywhere; }
+      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: #15803D; }
       .src-go svg { width: 12px; height: 12px; transition: transform .15s; }
       a.src:hover .src-go svg { transform: translate(1px,-1px); }
       .sources.src-extra { margin-top: 8px; }
       .sources.src-extra[hidden] { display: none; }
       .src-toggle-wrap { text-align: center; margin-top: 16px; }
-      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: #fff; color: var(--kygo-green-dark); font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: #fff; color: #15803D; font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
       .src-toggle:hover { border-color: var(--kygo-green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src-toggle svg { width: 14px; height: 14px; transition: transform .2s; }
       .src-toggle.open svg { transform: rotate(90deg); }
@@ -2853,8 +2853,8 @@ class KygoWearableAccuracy extends HTMLElement {
       /* Footer */
       .tool-footer { padding: 56px 20px 40px; background: #fff; color: var(--fg-2); border-top: 1px solid var(--border-subtle); }
       .tool-footer .container { max-width: 720px; margin: 0 auto; text-align: center; padding: 0; }
-      .footer-disclaimer { font-size: 12px; color: var(--fg-3); line-height: 1.6; max-width: 620px; margin: 0 auto 14px; }
-      .footer-copyright { font-size: 12px; color: var(--fg-3); margin: 4px 0; }
+      .footer-disclaimer { font-size: 12px; color: #475569; line-height: 1.6; max-width: 620px; margin: 0 auto 14px; }
+      .footer-copyright { font-size: 12px; color: #475569; margin: 4px 0; }
       .footer-affiliate { font-style: italic; }
 
       @media (prefers-reduced-motion: reduce) {
@@ -2864,16 +2864,16 @@ class KygoWearableAccuracy extends HTMLElement {
       /* ── Wearable-accuracy additions (same system) ───────────────────── */
       .vpill.line { background: #fff; color: var(--fg-2); box-shadow: inset 0 0 0 1px #CBD5E1; }
       .cell { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; }
-      .cell-note { display: block; font-family: var(--font-display); font-size: 9.5px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: var(--fg-3); line-height: 1.3; max-width: 150px; }
+      .cell-note { display: block; font-family: var(--font-display); font-size: 9.5px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: #475569; line-height: 1.3; max-width: 150px; }
       .mini-bar { display: block; width: 72px; height: 4px; border-radius: 99px; background: var(--bg-raised); overflow: hidden; }
       .mini-bar span { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--kygo-green); }
-      .brand-model { display: block; font-family: var(--font-body); font-weight: 500; font-size: 10.5px; color: var(--fg-3); }
+      .brand-model { display: block; font-family: var(--font-body); font-weight: 500; font-size: 10.5px; color: #475569; }
       @media (min-width: 768px) { .brand-model { display: inline; font-size: 12.5px; margin-left: 4px; } }
       @media (min-width: 860px) { .picker.picker-6 { grid-template-columns: repeat(6, 1fr); } }
       .cr-table button.cr-dir { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0; cursor: pointer; }
       .cr-table button.cr-dir .ico { width: 10px; height: 10px; }
       .cr-table button.cr-dir:hover { text-decoration: underline; }
-      .cr-none { font-size: 11px; color: var(--fg-3); }
+      .cr-none { font-size: 11px; color: #475569; }
 
       /* Hero: best-result list */
       .hw { position: relative; display: flex; flex-direction: column; }
@@ -2882,7 +2882,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .hw-metric { font-size: 13px; color: var(--fg-2); }
       .hw-dev { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 13px; color: var(--fg-1); }
       .hw-dev .brand-img.sm { width: 26px; height: 26px; border-radius: 7px; }
-      .hw-val { text-align: right; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--kygo-green-dark); }
+      .hw-val { text-align: right; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #15803D; }
 
       /* Metric explorer */
       .mx-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 14px; margin: 0 -2px; }
@@ -2896,7 +2896,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .mx-head { padding: 4px 2px 2px; }
       .mx-head h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 3vw, 26px); margin: 0 0 6px; letter-spacing: -0.01em; }
       .mx-head p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2); max-width: 72ch; }
-      .mx-insight a { display: inline-flex; align-items: center; gap: 4px; color: var(--kygo-green-dark); font-weight: 600; }
+      .mx-insight a { display: inline-flex; align-items: center; gap: 4px; color: #15803D; font-weight: 600; }
       .mx-insight a .ico { width: 13px; height: 13px; margin: 0; color: inherit; }
 
       /* Dive-deeper drawers */
@@ -2905,8 +2905,8 @@ class KygoWearableAccuracy extends HTMLElement {
       .deep-item[open] { border-color: var(--kygo-green); }
       .deep-item > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 14px 44px 14px 18px; position: relative; font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); }
       .deep-item > summary::-webkit-details-marker { display: none; }
-      .deep-hint { font-family: var(--font-body); font-weight: 400; font-size: 12.5px; color: var(--fg-3); }
-      .deep-item > summary .ico { position: absolute; right: 16px; top: 15px; width: 16px; height: 16px; color: var(--kygo-green-dark); transition: transform .2s; }
+      .deep-hint { font-family: var(--font-body); font-weight: 400; font-size: 12.5px; color: #475569; }
+      .deep-item > summary .ico { position: absolute; right: 16px; top: 15px; width: 16px; height: 16px; color: #15803D; transition: transform .2s; }
       .deep-item[open] > summary .ico { transform: rotate(45deg); }
       .deep-body { padding: 0 18px 18px; display: flex; flex-direction: column; gap: 16px; }
       .mini-title { font-family: var(--font-display); font-weight: 600; font-size: 13.5px; color: var(--fg-1); margin-bottom: 8px; }
@@ -2916,7 +2916,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .mini-table thead .cmp-th-device { background: var(--bg-surface); }
       .mini-table .cmp-td-device { min-width: 0; }
       .mini-table td { white-space: normal; }
-      .mini-foot { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--fg-3); }
+      .mini-foot { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: #475569; }
       .dnotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
       .dnotes li { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--fg-2); }
       .dnotes .brand-img.sm, .dnotes .brand-img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
@@ -2928,7 +2928,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .big-stat strong { color: var(--fg-1); }
       .catch { display: grid; grid-template-columns: minmax(130px, 220px) 1fr 52px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border-subtle); }
       .catch-name { font-size: 13px; font-weight: 600; color: var(--fg-1); display: flex; flex-direction: column; }
-      .catch-name small { font-weight: 400; font-size: 11px; color: var(--fg-3); }
+      .catch-name small { font-weight: 400; font-size: 11px; color: #475569; }
       .catch-bar { height: 8px; border-radius: 99px; background: var(--bg-raised); overflow: hidden; }
       .catch-bar span { display: block; height: 100%; width: var(--w); background: var(--kygo-green); border-radius: inherit; }
       .catch-val { text-align: right; font-family: var(--font-display); font-weight: 600; font-size: 13px; }
@@ -2936,16 +2936,16 @@ class KygoWearableAccuracy extends HTMLElement {
       @media (min-width: 768px) { .st-list { grid-template-columns: 1fr 1fr; } }
       .st-row { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border: 1px solid var(--border-subtle); border-radius: 11px; transition: border-color .15s; }
       a.st-row:hover { border-color: var(--kygo-green); }
-      .st-who { font-family: var(--font-display); font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--kygo-green-dark); }
+      .st-who { font-family: var(--font-display); font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #15803D; }
       .st-who.funded { color: var(--fg-2); }
       .st-title { font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--fg-1); line-height: 1.3; }
-      .st-cite { font-size: 11.5px; color: var(--fg-3); }
+      .st-cite { font-size: 11.5px; color: #475569; }
 
       /* FDA table */
       .fda-table { min-width: 640px; }
       .fda-table .cmp-td-device { padding-left: 14px; }
       .fda-table .cmp-td-device .brand-name { max-width: none; }
-      .fda-yes { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--kygo-green); color: #fff; align-items: center; justify-content: center; }
+      .fda-yes { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--kygo-green); color: #0F172A; align-items: center; justify-content: center; }
       .fda-yes .ico { width: 12px; height: 12px; }
       .fda-total th, .fda-total td { background: var(--bg-surface); }
 
@@ -2953,8 +2953,8 @@ class KygoWearableAccuracy extends HTMLElement {
       .dev-list { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--fg-1); }
       .dev-finding.alt .dev-list { color: var(--fg-2); }
       .dev-note { display: flex; gap: 8px; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--fg-2); }
-      .dev-note .ico { width: 15px; height: 15px; color: var(--kygo-green-dark); flex: none; margin-top: 2px; }
-      .dev-meta { margin: 0; font-size: 12px; line-height: 1.55; color: var(--fg-3); }
+      .dev-note .ico { width: 15px; height: 15px; color: #15803D; flex: none; margin-top: 2px; }
+      .dev-meta { margin: 0; font-size: 12px; line-height: 1.55; color: #475569; }
       .dev-meta strong { color: var(--fg-2); font-weight: 600; }
       @media (prefers-reduced-motion: reduce) { .mx-panel { transition: none; } }
 
@@ -2962,30 +2962,30 @@ class KygoWearableAccuracy extends HTMLElement {
       .mi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       @media (min-width: 720px) { .mi-grid { grid-template-columns: repeat(3, 1fr); } }
       @media (min-width: 1000px) { .mi-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
-      .mi-card { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 16px; padding: 14px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+      .mi-card { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 14px; transition: border-color .15s, box-shadow .15s, transform .15s; }
       .mi-card:hover { border-color: var(--kygo-green); box-shadow: var(--shadow-md); transform: translateY(-1px); }
       .mi-top { display: flex; justify-content: space-between; align-items: center; }
-      .mi-num { font-family: var(--font-display); font-size: 11px; font-weight: 700; color: var(--fg-3); letter-spacing: .5px; }
-      .mi-tag { font-family: var(--font-display); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--kygo-green-dark); background: var(--kygo-green-light); padding: 3px 8px; border-radius: 999px; }
+      .mi-num { font-family: var(--font-display); font-size: 11px; font-weight: 700; color: #475569; letter-spacing: .5px; }
+      .mi-tag { font-family: var(--font-display); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: #15803D; background: var(--kygo-green-light); padding: 3px 8px; border-radius: 999px; }
       .mi-name { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg-1); line-height: 1.25; }
       .mi-best { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--fg-2); }
       .mi-best .brand-img.sm { width: 28px; height: 28px; border-radius: 7px; flex: none; }
       .mi-best strong { display: block; font-family: var(--font-display); font-size: 12.5px; color: var(--fg-1); }
-      .mi-best em { display: block; font-style: normal; font-size: 11.5px; color: var(--kygo-green-dark); font-weight: 600; }
-      .mi-best.mi-none { font-size: 12px; font-weight: 600; color: var(--fg-3); min-height: 28px; }
+      .mi-best em { display: block; font-style: normal; font-size: 11.5px; color: #15803D; font-weight: 600; }
+      .mi-best.mi-none { font-size: 12px; font-weight: 600; color: #475569; min-height: 28px; }
       .mi-compare { background: var(--bg-raised); border-style: dashed; }
-      .mi-compare .mi-date { display: inline-flex; align-items: center; gap: 4px; color: var(--kygo-green-dark); font-weight: 600; }
+      .mi-compare .mi-date { display: inline-flex; align-items: center; gap: 4px; color: #15803D; font-weight: 600; }
       .mi-compare .mi-date .ico { width: 11px; height: 11px; }
-      .mi-date { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-size: 10.5px; color: var(--fg-3); }
+      .mi-date { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-size: 10.5px; color: #475569; }
 
       .metric-sec { scroll-margin-top: 70px; }
       .m-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 14px; }
-      .m-date { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 11.5px; font-weight: 600; color: var(--kygo-green-dark); background: var(--kygo-green-light); padding: 5px 11px; border-radius: 999px; }
+      .m-date { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 11.5px; font-weight: 600; color: #15803D; background: var(--kygo-green-light); padding: 5px 11px; border-radius: 999px; }
       .m-date .ico { width: 13px; height: 13px; }
-      .m-ref { font-size: 12.5px; color: var(--fg-3); }
+      .m-ref { font-size: 12.5px; color: #475569; }
       .m-stack { display: flex; flex-direction: column; gap: 14px; }
 
-      .spoke { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; background: var(--kygo-dark); color: #fff; border-radius: 18px; padding: 20px; transition: transform .15s, box-shadow .15s; }
+      .spoke { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; background: var(--kygo-dark); color: #fff; border-radius: 20px; padding: 20px; transition: transform .15s, box-shadow .15s; }
       .spoke::before { content: ''; position: absolute; top: -120px; right: -100px; width: 320px; height: 320px; background: radial-gradient(closest-side, rgba(34,197,94,.22), transparent); pointer-events: none; }
       .spoke:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(15,23,42,.18); }
       @media (min-width: 768px) { .spoke { flex-direction: row; align-items: center; justify-content: space-between; padding: 22px 26px; } }
@@ -2994,19 +2994,19 @@ class KygoWearableAccuracy extends HTMLElement {
       .spoke-title { font-family: var(--font-display); font-weight: 600; font-size: 19px; }
       .spoke-blurb { font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,.72); }
       .spoke-meta { font-size: 12px; color: rgba(255,255,255,.5); }
-      .spoke-btn { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--kygo-green); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 14px; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow-cta); }
+      .spoke-btn { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--kygo-green); color: #0F172A; font-family: var(--font-display); font-weight: 600; font-size: 14px; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow-cta); }
       .spoke:hover .spoke-btn { background: var(--kygo-green-dark); }
       .spoke-btn .ico { width: 15px; height: 15px; }
 
       /* ── v4: bar-chart tables, neutral takeaway, white Go deeper cards ─ */
-      .metric-sec .section-head h2 .hl { color: var(--kygo-green); }
+      .metric-sec .section-head h2 .hl { color: #16A34A; }
 
       /* Evidence-checked chip stays, in neutral gray */
       .m-date { color: var(--fg-2); background: var(--bg-raised); }
 
       .takeaway { background: #fff; border: 1px solid var(--border-subtle); border-left: 4px solid var(--kygo-dark); border-radius: 12px; padding: 14px 18px; }
       .bg-white .takeaway { background: var(--bg-surface); }
-      .takeaway-k { display: block; font-family: var(--font-display); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--fg-3); margin-bottom: 4px; }
+      .takeaway-k { display: block; font-family: var(--font-display); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #475569; margin-bottom: 4px; }
       .takeaway p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--fg-1); }
 
       .rank-table thead th.th-bar { width: 38%; text-align: left; padding-left: 14px; }
@@ -3032,13 +3032,13 @@ class KygoWearableAccuracy extends HTMLElement {
       .spoke-media { flex: none; background: var(--bg-raised); display: flex; align-items: center; justify-content: center; padding: 18px; }
       @media (min-width: 768px) { .spoke-media { width: 300px; } }
       .spoke-panel { width: 100%; max-width: 260px; background: #fff; border-radius: 12px; box-shadow: 0 6px 18px rgba(15,23,42,.08); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-      .spoke-cap { font-family: var(--font-display); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--fg-3); }
+      .spoke-cap { font-family: var(--font-display); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #475569; }
       .spoke-body { padding: 18px 22px; gap: 6px; max-width: none; flex: 1; }
-      .spoke-k { color: var(--kygo-green-dark); }
+      .spoke-k { color: #15803D; }
       .spoke-blurb { color: var(--fg-2); }
       .spoke-meta { display: none; }
-      .spoke-btn { align-self: flex-start; margin-top: 8px; background: #fff; color: var(--kygo-green-dark); border: 1.5px solid var(--kygo-green); box-shadow: none; padding: 9px 14px; font-size: 13.5px; }
-      .spoke:hover .spoke-btn { background: var(--kygo-green); color: #fff; }
+      .spoke-btn { align-self: flex-start; margin-top: 8px; background: #fff; color: #15803D; border: 1.5px solid var(--kygo-green); box-shadow: none; padding: 9px 14px; font-size: 13.5px; }
+      .spoke:hover .spoke-btn { background: var(--kygo-green); color: #0F172A; }
       @media (prefers-reduced-motion: reduce) { .bar-fill { transition: none; width: var(--w); } }
 
       /* ── Hero evidence panel ── */
@@ -3047,8 +3047,8 @@ class KygoWearableAccuracy extends HTMLElement {
       .ev-big > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px; text-align: center; }
       .ev-big > div + div { border-left: 1px solid var(--border-subtle); }
       .ev-big strong { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4vw, 34px); line-height: 1; letter-spacing: -0.02em; color: var(--fg-1); }
-      .ev-big > div:first-child strong { color: var(--kygo-green-dark); }
-      .ev-big span { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--fg-3); }
+      .ev-big > div:first-child strong { color: #15803D; }
+      .ev-big span { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: #475569; }
       .ev-rows { position: relative; display: flex; flex-direction: column; gap: 9px; }
       .ev-row { display: grid; grid-template-columns: 104px 1fr 74px; gap: 12px; align-items: center; }
       .ev-dev { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--fg-1); }
@@ -3056,9 +3056,9 @@ class KygoWearableAccuracy extends HTMLElement {
       .ev-bar { display: flex; height: 10px; border-radius: 999px; background: #EEF2F6; overflow: hidden; }
       .ev-ind { background: var(--sky-ink); }
       .ev-fund { background: repeating-linear-gradient(135deg, #A9C1D9 0 4px, #D6E4F2 4px 8px); }
-      .ev-n { text-align: right; font-size: 12px; color: var(--fg-3); white-space: nowrap; }
+      .ev-n { text-align: right; font-size: 12px; color: #475569; white-space: nowrap; }
       .ev-n strong { font-family: var(--font-display); font-size: 14px; color: var(--fg-1); margin-right: 2px; }
-      .ev-legend { position: relative; display: flex; justify-content: center; gap: 18px; font-size: 12px; color: var(--fg-3); }
+      .ev-legend { position: relative; display: flex; justify-content: center; gap: 18px; font-size: 12px; color: #475569; }
       .ev-legend span { display: inline-flex; align-items: center; gap: 6px; }
       .ev-key { display: inline-block; width: 12px; height: 8px; border-radius: 3px; }
       .ev-key.ind { background: var(--sky-ink); }
@@ -3069,7 +3069,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .bc-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 640px) { .bc-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (min-width: 1000px) { .bc-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
-      .bc { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--border-subtle); border-radius: 18px; padding: 20px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+      .bc { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--border-subtle); border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
       .bc-head { display: flex; align-items: center; gap: 12px; }
       .bc-head .brand-img { width: 44px; height: 44px; border-radius: 12px; }
       .bc-head h3 { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin: 0; color: var(--fg-1); }
@@ -3078,16 +3078,16 @@ class KygoWearableAccuracy extends HTMLElement {
       .bc-tag { font-size: 12.5px; line-height: 1.4; padding: 7px 10px; border-radius: 10px; }
       .bc-tag b { font-family: var(--font-display); font-weight: 600; margin-right: 4px; }
       .bc-tag.good { background: #F0FDF4; color: var(--fg-1); }
-      .bc-tag.good b { color: var(--kygo-green-dark); }
+      .bc-tag.good b { color: #15803D; }
       .bc-tag.weak { background: #F1F5F9; color: var(--fg-1); }
       .bc-tag.weak b { color: var(--fg-2); }
       .bc-more { border-top: 1px solid #F1F5F9; padding-top: 10px; margin-top: auto; }
       .bc-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--fg-2); }
       .bc-more summary::-webkit-details-marker { display: none; }
-      .bc-more summary .ico { color: var(--fg-3); transition: transform .2s; }
+      .bc-more summary .ico { color: #475569; transition: transform .2s; }
       .bc-more[open] summary .ico { transform: rotate(45deg); }
       .bc-body { padding-top: 12px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
-      .bc-amz { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--kygo-green-dark); }
+      .bc-amz { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #15803D; }
       .bc-amz .ico { width: 13px; height: 13px; }
 
       /* ── Metric jump nav ── */
@@ -3098,7 +3098,7 @@ class KygoWearableAccuracy extends HTMLElement {
 
       /* ── v9: footnote separated from last row; takeaway as a light-blue callout ── */
       .cmp-legend { border-top: 1px solid #CBD5E1; background: var(--bg-surface); }
-      .takeaway { display: flex; gap: 14px; align-items: flex-start; background: #F4F8FC; border: 1px solid #D6E4F2; border-left: 1px solid #D6E4F2; border-radius: 16px; padding: 16px 18px; }
+      .takeaway { display: flex; gap: 14px; align-items: flex-start; background: #F4F8FC; border: 1px solid #D6E4F2; border-left: 1px solid #D6E4F2; border-radius: 20px; padding: 16px 18px; }
       .bg-white .takeaway { background: #F4F8FC; }
       .tk-ico { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: #3E6286; display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.06); }
       .tk-body { min-width: 0; }
@@ -3131,7 +3131,7 @@ class KygoWearableAccuracy extends HTMLElement {
         .rank-table .brand-name, .mini-table .brand-name { font-size: 15px; max-width: none; }
         .rank-table .brand-model, .mini-table .brand-model { display: inline; font-size: 12px; margin-left: 4px; }
         table.rank-table tbody td, table.mini-table tbody td { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; text-align: right; background: none !important; }
-        .rank-table td[data-label]::before, .mini-table td[data-label]::before { content: attr(data-label); font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: var(--fg-3); text-align: left; flex: none; max-width: 55%; }
+        .rank-table td[data-label]::before, .mini-table td[data-label]::before { content: attr(data-label); font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: #475569; text-align: left; flex: none; max-width: 55%; }
         .rank-table .cell, .mini-table .cell { align-items: flex-end; }
         .rank-table .cell-note { max-width: none; text-align: right; }
         .rank-table td.td-grade { grid-column: 2; grid-row: 1; }
@@ -3146,7 +3146,7 @@ class KygoWearableAccuracy extends HTMLElement {
         .rank-table td.td-bar .fund-tag, .rank-table td.td-bar .cell-note { align-self: flex-start; }
         .rank-table td.td-buy { justify-content: flex-end; }
         .rank-table tr.row-empty td:not(.td-buy) { display: none; }
-        .rank-table tr.row-empty::after { content: 'No independent study'; grid-column: 1 / -1; grid-row: 2; font-size: 12.5px; color: var(--fg-3); }
+        .rank-table tr.row-empty::after { content: 'No independent study'; grid-column: 1 / -1; grid-row: 2; font-size: 12.5px; color: #475569; }
         .rank-table tr.row-empty td.td-buy { grid-column: 2; grid-row: 1; }
         .mini .cmp-scroll { overflow: visible; }
 
@@ -3159,15 +3159,15 @@ class KygoWearableAccuracy extends HTMLElement {
         .fdam-head .brand-img.sm { width: 32px; height: 32px; }
         .fdam-name { flex: 1; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg-1); }
         .fdam-count { display: inline-flex; align-items: center; gap: 6px; }
-        .fdam-count em { font-style: normal; font-size: 12px; color: var(--fg-3); }
+        .fdam-count em { font-style: normal; font-size: 12px; color: #475569; }
         .fdam-list { list-style: none; margin: 10px 0 0; padding: 0 0 0 42px; display: flex; flex-direction: column; gap: 7px; }
         .fdam-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: var(--fg-1); line-height: 1.4; }
-        .fdam-list li small { color: var(--fg-3); font-size: 12px; }
-        .fdam-ico { width: 18px; height: 18px; border-radius: 50%; background: var(--kygo-green); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+        .fdam-list li small { color: #475569; font-size: 12px; }
+        .fdam-ico { width: 18px; height: 18px; border-radius: 50%; background: var(--kygo-green); color: #0F172A; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
         .fdam-ico .ico svg { width: 10px; height: 10px; }
-        .fdam-list li.w .fdam-ico { background: var(--bg-raised); color: var(--fg-3); }
+        .fdam-list li.w .fdam-ico { background: var(--bg-raised); color: #475569; }
         .fdam-list li.w { color: var(--fg-2); }
-        .fdam-none { margin: 8px 0 0 42px; font-size: 13px; color: var(--fg-3); }
+        .fdam-none { margin: 8px 0 0 42px; font-size: 13px; color: #475569; }
 
         /* Card groups become swipeable rows with a peek of the next card */
         .swipe-hint { display: inline-flex; align-items: center; gap: 6px; margin: -6px 0 12px; font-family: var(--font-display); font-size: 12.5px; font-weight: 600; color: #3E6286; }
@@ -3198,7 +3198,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .bc-tag { display: flex; align-items: flex-start; gap: 8px; }
       .bc-ti { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: 0; }
       .bc-ti .ico svg { width: 11px; height: 11px; }
-      .bc-tag.good .bc-ti { background: var(--kygo-green); color: #fff; }
+      .bc-tag.good .bc-ti { background: var(--kygo-green); color: #0F172A; }
       .bc-tag.weak .bc-ti { background: #E2E8F0; color: var(--fg-2); }
       .dk-lab { display: inline-flex; align-items: center; gap: 10px; }
       .deep-item > summary .dk-ico .ico { position: static; width: auto; height: auto; color: inherit; transform: none; }
@@ -3210,17 +3210,17 @@ class KygoWearableAccuracy extends HTMLElement {
       @media (max-width: 639px) { .m-ico { width: 38px; height: 38px; font-size: 18px; border-radius: 11px; } .dk-ico { width: 28px; height: 28px; } }
 
       /* ── v12: one grouped card under each table for tool link, more data, studies ── */
-      .deep.m-links { display: block; gap: 0; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 16px; overflow: hidden; }
+      .deep.m-links { display: block; gap: 0; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; overflow: hidden; }
       .m-links .deep-item { border: 0; border-radius: 0; background: none; }
       .deep.m-links > .deep-item + .deep-item, .deep.m-links > .ml-tool + .deep-item { border-top: 1px solid var(--border-subtle); }
       .m-links .deep-item[open] { background: #FBFCFE; }
       .m-links .deep-item > summary:hover, .ml-tool:hover { background: var(--bg-surface); }
       .ml-tool { display: flex; align-items: center; gap: 10px; padding: 12px 16px 12px 18px; transition: background .15s; }
-      .ml-tool-ico { background: var(--kygo-green-light); color: var(--kygo-green-dark); }
+      .ml-tool-ico { background: var(--kygo-green-light); color: #15803D; }
       .ml-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
       .ml-title { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); }
-      .ml-hint { font-size: 12.5px; color: var(--fg-3); }
-      .ml-go { display: inline-flex; align-items: center; gap: 5px; flex: none; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--kygo-green-dark); }
+      .ml-hint { font-size: 12.5px; color: #475569; }
+      .ml-go { display: inline-flex; align-items: center; gap: 5px; flex: none; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #15803D; }
       .ml-go .ico { width: 14px; height: 14px; transition: transform .15s; }
       .ml-tool:hover .ml-go .ico { transform: translateX(2px); }
       .m-links .deep-item > summary { padding-top: 12px; padding-bottom: 12px; }
@@ -3233,7 +3233,7 @@ class KygoWearableAccuracy extends HTMLElement {
       a.st-row { position: relative; padding-right: 44px; }
       .st-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--bg-raised); color: var(--fg-2); display: inline-flex; align-items: center; justify-content: center; transition: background .15s, color .15s; }
       .st-go .ico svg { width: 13px; height: 13px; }
-      a.st-row:hover .st-go { background: var(--kygo-green); color: #fff; }
+      a.st-row:hover .st-go { background: var(--kygo-green); color: #0F172A; }
 
       /* ── v14: condensed copy; full original text lives in More data ── */
       .full-txt { margin-bottom: 14px; }
@@ -3244,17 +3244,17 @@ class KygoWearableAccuracy extends HTMLElement {
       /* ── v17: brand cards share one fixed 10-tile grid, coloured by grade ── */
       .bc { gap: 14px; }
       .bc-head h3 { flex: 1; min-width: 0; }
-      .bc-fda { flex: none; font-family: var(--font-display); font-size: 11px; font-weight: 600; color: var(--kygo-green-dark); background: var(--kygo-green-light); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
-      .bc-fda.zero { color: var(--fg-3); background: var(--bg-raised); }
+      .bc-fda { flex: none; font-family: var(--font-display); font-size: 11px; font-weight: 600; color: #15803D; background: var(--kygo-green-light); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+      .bc-fda.zero { color: #475569; background: var(--bg-raised); }
       .bc-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 4px; }
       .bc-ic { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
       .bc-ic-box { width: 40px; height: 40px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; box-sizing: border-box; }
       .bc-ic em { font-style: normal; font-family: var(--font-display); font-size: 10.5px; font-weight: 600; text-align: center; line-height: 1.2; min-height: 2.4em; color: var(--fg-2); }
-      .bc-ic.good .bc-ic-box { background: var(--kygo-green); color: #fff; }
+      .bc-ic.good .bc-ic-box { background: var(--kygo-green); color: #0F172A; }
       .bc-ic.fair .bc-ic-box { background: #EAF1F8; color: #3E6286; }
       .bc-ic.weak .bc-ic-box { background: #CBD5E1; color: #475569; }
       .bc-ic.none .bc-ic-box { background: transparent; color: #CBD5E1; border: 1.5px dashed #CBD5E1; }
-      .bc-ic.none em { color: var(--fg-3); font-weight: 500; }
+      .bc-ic.none em { color: #475569; font-weight: 500; }
       .bc-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; font-size: 12.5px; color: var(--fg-2); }
       .bc-legend span { display: inline-flex; align-items: center; gap: 6px; }
       .bc-legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; box-sizing: border-box; }
@@ -3267,7 +3267,7 @@ class KygoWearableAccuracy extends HTMLElement {
       @media (max-width: 639px) { .bc-ic-box { width: 36px; height: 36px; font-size: 17px; border-radius: 10px; } .bc-ic em { font-size: 10px; } }
 
       /* ── v18: scoreboard (replaces brand cards), fact switcher ── */
-      .sb-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; box-shadow: var(--shadow-md); padding: 4px 24px 0; }
+      .sb-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-md); padding: 4px 24px 0; }
       .sb { display: grid; grid-template-columns: 200px repeat(var(--sb-n, 6), minmax(0, 1fr)); }
       .sb > * { border-top: 1px solid #EEF2F6; }
       .sb > .sb-h { border-top: 0; }
@@ -3275,7 +3275,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .sb-h .brand-img { width: 40px; height: 40px; border-radius: 11px; }
       .sb-hn { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); }
       .sb-corner { align-items: flex-start; justify-content: flex-end; }
-      .sb-corner span { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #64748B; }
+      .sb-corner span { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #475569; }
       .sb-lab { display: flex; align-items: center; gap: 10px; padding: 12px 0; font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); min-width: 0; }
       .sb-lab .ico { color: #3E6286; font-size: 18px; flex: none; }
       .sb-c { display: flex; align-items: center; justify-content: center; padding: 12px 0; }
@@ -3291,9 +3291,9 @@ class KygoWearableAccuracy extends HTMLElement {
       .pill-n.good { background: var(--kygo-green-light); color: #15803D; }
       .pill-n.fair { background: #EAF1F8; color: #3E6286; }
       .pill-n.zero { background: #E2E8F0; color: #334155; }
-      .sb-buy-lab span { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #64748B; }
-      .sb-buy { font-family: var(--font-display); font-weight: 600; font-size: 12.5px; color: var(--kygo-green-dark); }
-      .sb-buy:hover { color: var(--kygo-green); }
+      .sb-buy-lab span { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #475569; }
+      .sb-buy { font-family: var(--font-display); font-weight: 600; font-size: 12.5px; color: #15803D; }
+      .sb-buy:hover { color: #15803D; }
       .sb-under { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-top: 14px; }
       .sb-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--fg-2); }
       .sb-legend span { display: inline-flex; align-items: center; gap: 7px; }
@@ -3307,7 +3307,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .sbd-head { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 15px; }
       .sbd-head .brand-img.sm { width: 30px; height: 30px; }
       @media (max-width: 639px) {
-        .sb-card { padding: 0 10px; border-radius: 16px; }
+        .sb-card { padding: 0 10px; border-radius: 20px; }
         .sb { grid-template-columns: 62px repeat(var(--sb-n, 6), minmax(0, 1fr)); }
         .sb-h { padding: 12px 0 10px; gap: 4px; }
         .sb-h .brand-img { width: 28px; height: 28px; border-radius: 8px; }
@@ -3323,7 +3323,7 @@ class KygoWearableAccuracy extends HTMLElement {
         .sbd-grid { grid-template-columns: 1fr; }
       }
 
-      .fx { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden; }
+      .fx { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden; }
       .fx-tabs { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-right: 1px solid #EEF2F6; background: #FBFCFE; }
       .fx-tab { display: flex; align-items: center; gap: 12px; text-align: left; background: none; border: 0; padding: 11px 12px; border-radius: 12px; cursor: pointer; font: inherit; color: inherit; transition: background .15s; }
       .fx-tab:hover { background: #F1F5F9; }
@@ -3332,7 +3332,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .fx-ico { width: 34px; height: 34px; border-radius: 10px; background: #EAF1F8; color: #3E6286; display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 16px; }
       .fx-tab.on .fx-ico { background: #3E6286; color: #fff; }
       .fx-tt { display: flex; flex-direction: column; min-width: 0; }
-      .fx-tag { font-family: var(--font-display); font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #64748B; }
+      .fx-tag { font-family: var(--font-display); font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #475569; }
       .fx-ttl { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); line-height: 1.3; }
       .fx-main { padding: 34px 40px; display: flex; flex-direction: column; justify-content: center; gap: 20px; min-width: 0; }
       .fx-panel { display: flex; flex-direction: column; gap: 8px; }
@@ -3345,7 +3345,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .fx-nav { display: none; align-items: center; gap: 12px; }
       .fx-step { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border-subtle); background: #fff; color: var(--fg-1); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
       .fx-step:first-child .ico { transform: rotate(180deg); }
-      .fx-count { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: #64748B; min-width: 48px; text-align: center; }
+      .fx-count { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: #475569; min-width: 48px; text-align: center; }
       @media (max-width: 879px) {
         .fx { grid-template-columns: 1fr; }
         .fx-tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; border-right: 0; border-bottom: 1px solid #EEF2F6; padding: 10px; gap: 6px; }
@@ -3369,7 +3369,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .cx-tabs > :last-child { margin-right: auto; }
       .cx-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 7px 12px 7px 10px; }
       .cx-tab .ico { font-size: 15px; color: #3E6286; }
-      .cx-tab.on .ico { color: var(--kygo-green-dark); }
+      .cx-tab.on .ico { color: #15803D; }
       @media (max-width: 639px) { .cx-tabs > :first-child { margin-left: 0; } .cx-tabs > :last-child { margin-right: 0; } }
 
 
@@ -3378,16 +3378,16 @@ class KygoWearableAccuracy extends HTMLElement {
       .cx-sec .section-head .lede { margin-left: auto; margin-right: auto; }
       .cx { display: flex; flex-direction: column; gap: 18px; }
       .cx-cards { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 0 14px; max-width: 860px; margin: 0 auto; width: 100%; }
-      .cx-vsb { align-self: center; width: 40px; height: 40px; border-radius: 50%; background: var(--kygo-green); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-      .cx-card { position: relative; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; box-shadow: var(--shadow-md); padding: 22px 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
+      .cx-vsb { align-self: center; width: 40px; height: 40px; border-radius: 50%; background: var(--kygo-green); color: #0F172A; font-family: var(--font-display); font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+      .cx-card { position: relative; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-md); padding: 22px 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
       .cx-card .brand-img { width: 52px; height: 52px; border-radius: 14px; margin-bottom: 2px; }
       .cx-sel { position: relative; display: inline-flex; width: 100%; max-width: 240px; }
-      .cx-sel select { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 40px; padding: 0 34px 0 14px; border: 1.5px solid var(--border-subtle); border-radius: 10px; background: #F8FAFC; font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--fg-1); text-align: center; text-align-last: center; cursor: pointer; text-overflow: ellipsis; }
+      .cx-sel select { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 40px; padding: 0 34px 0 14px; border: 1.5px solid var(--border-subtle); border-radius: 10px; background: #F1F5F9; font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--fg-1); text-align: center; text-align-last: center; cursor: pointer; text-overflow: ellipsis; }
       .cx-sel select:hover { background: #fff; border-color: #A9C1D9; }
       .cx-sel select:focus-visible { outline: 2px solid var(--kygo-green); outline-offset: 2px; }
       .cx-sel .ico { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--fg-2); font-size: 16px; pointer-events: none; }
       .cx-card-best { font-size: 13px; color: var(--fg-2); line-height: 1.4; }
-      .cx-card-sub { font-size: 12px; color: #64748B; }
+      .cx-card-sub { font-size: 12px; color: #475569; }
       .cx-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 6px; scrollbar-width: none; padding: 2px 2px 4px; }
       .cx-tabs::-webkit-scrollbar { display: none; }
       .cx-tabs > :first-child { margin-left: auto; }
@@ -3395,32 +3395,32 @@ class KygoWearableAccuracy extends HTMLElement {
       .cx-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-weight: 500; font-size: 13px; color: var(--fg-1); background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 999px; padding: 7px 12px 7px 10px; cursor: pointer; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
       .cx-tab .ico { font-size: 15px; color: #3E6286; }
       .cx-tab:hover { border-color: #A9C1D9; }
-      .cx-tab.on { border-color: var(--kygo-green); color: var(--kygo-green-dark); background: #F0FDF4; font-weight: 600; }
-      .cx-tab.on .ico { color: var(--kygo-green-dark); }
+      .cx-tab.on { border-color: var(--kygo-green); color: #15803D; background: #F0FDF4; font-weight: 600; }
+      .cx-tab.on .ico { color: #15803D; }
       .cx-tab:focus-visible, .cx-go:focus-visible { outline: 2px solid var(--kygo-green); outline-offset: 2px; }
       .cx-panel { display: flex; flex-direction: column; gap: 14px; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-md); padding: 26px 28px; }
       .cx-head { display: flex; align-items: center; gap: 12px; }
       .cx-ico { width: 40px; height: 40px; border-radius: 12px; background: #EAF1F8; color: #3E6286; display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 19px; }
       .cx-title h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(19px, 2.6vw, 24px); margin: 0; color: var(--fg-1); }
-      .cx-meta { font-size: 12.5px; color: var(--fg-3); }
+      .cx-meta { font-size: 12.5px; color: #475569; }
       .cx-verdict { margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2); max-width: 75ch; }
-      .cx-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--fg-3); }
-      .cx-go { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--kygo-green); color: var(--kygo-green-dark); font-family: var(--font-display); font-weight: 600; font-size: 13.5px; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
-      .cx-go:hover { background: var(--kygo-green); color: #fff; }
+      .cx-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: #475569; }
+      .cx-go { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--kygo-green); color: #15803D; font-family: var(--font-display); font-weight: 600; font-size: 13.5px; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+      .cx-go:hover { background: var(--kygo-green); color: #0F172A; }
       .cx-go .ico { width: 13px; height: 13px; }
-      .ov { display: grid; grid-template-columns: 190px repeat(var(--n), minmax(0, 1fr)); background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; overflow: hidden; }
+      .ov { display: grid; grid-template-columns: 190px repeat(var(--n), minmax(0, 1fr)); background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; overflow: hidden; }
       .ov > * { border-top: 1px solid #EEF2F6; }
       .ov > .ov-h { border-top: 0; }
-      .ov-h { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 10px; background: #F8FAFC; font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); }
+      .ov-h { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 10px; background: #F1F5F9; font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); }
       .ov-h .brand-img.sm { width: 28px; height: 28px; border-radius: 8px; }
-      .ov-h0 { justify-content: flex-start; padding-left: 18px; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: #64748B; }
+      .ov-h0 { justify-content: flex-start; padding-left: 18px; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: #475569; }
       .ov-lab { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: none; border: 0; border-top: 1px solid #EEF2F6; text-align: left; font: inherit; font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--fg-1); cursor: pointer; }
       .ov-lab .ico { color: #3E6286; font-size: 17px; flex: none; }
-      .ov-lab:hover span { color: var(--kygo-green-dark); text-decoration: underline; }
+      .ov-lab:hover span { color: #15803D; text-decoration: underline; }
       .ov-c { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 10px; font-size: 13.5px; color: var(--fg-1); text-align: center; line-height: 1.3; }
-      .ov-c.na { color: var(--fg-3); font-size: 12.5px; }
+      .ov-c.na { color: #475569; font-size: 12.5px; }
       .ov-c.win { background: #F0FDF4; color: #15803D; font-weight: 600; }
-      .ov-chk { width: 18px; height: 18px; border-radius: 50%; background: var(--kygo-green); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+      .ov-chk { width: 18px; height: 18px; border-radius: 50%; background: var(--kygo-green); color: #0F172A; display: inline-flex; align-items: center; justify-content: center; flex: none; }
       .ov-chk .ico svg { width: 10px; height: 10px; }
       @media (max-width: 639px) {
         .cx-cards { gap: 0 8px; }
@@ -3435,7 +3435,7 @@ class KygoWearableAccuracy extends HTMLElement {
         .cx-tabs { margin: 0 -16px; padding: 2px 16px 6px; }
         .cx-tabs > :first-child { margin-left: 0; }
         .cx-tabs > :last-child { margin-right: 0; }
-        .cx-panel { padding: 18px 14px; border-radius: 16px; }
+        .cx-panel { padding: 18px 14px; border-radius: 20px; }
         .cx-ico { width: 34px; height: 34px; font-size: 16px; }
         .cx-verdict { font-size: 14.5px; }
         .cx-foot { flex-direction: column; align-items: stretch; }
@@ -3454,7 +3454,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .sc-body { padding: 18px 22px 8px; }
       .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
       .sc-tabs { display: inline-flex; gap: 4px; background: #EEF2F6; border-radius: 999px; padding: 4px; }
-      .sc-tab { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; border-radius: 999px; padding: 7px 14px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #64748B; cursor: pointer; white-space: nowrap; }
+      .sc-tab { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; border-radius: 999px; padding: 7px 14px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #475569; cursor: pointer; white-space: nowrap; }
       .sc-tab .ico, .sc-tab svg { width: 15px; height: 15px; }
       .sc-tab.on { background: #fff; color: var(--fg-1); box-shadow: 0 1px 3px rgba(15,23,42,0.10); }
       .sc-ts { display: none; }
@@ -3466,14 +3466,14 @@ class KygoWearableAccuracy extends HTMLElement {
       .sc-q { margin: 0; font-size: 14px; color: #475569; }
       .sc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; margin: 2px 0 8px; }
       .sc-foot .sc-refkey { margin: 0; }
-      .sc-miss { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-family: var(--font-display); font-size: 12px; font-weight: 600; color: #94A3B8; }
-      .sc-mi { display: inline-flex; align-items: center; gap: 5px; color: #64748B; }
+      .sc-miss { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-family: var(--font-display); font-size: 12px; font-weight: 600; color: #475569; }
+      .sc-mi { display: inline-flex; align-items: center; gap: 5px; color: #475569; }
       .sc-mi .brand-img { width: 20px; height: 20px; border-radius: 6px; flex: none; }
       .sc-row { display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid #EEF2F6; }
       .sc-row:first-child { border-top: 0; }
       .sc-dev { display: flex; align-items: center; gap: 10px; min-width: 0; }
       .sc-dev .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--fg-1); }
-      .sc-dev .brand-model { display: block; font-weight: 500; font-size: 12px; color: #64748B; }
+      .sc-dev .brand-model { display: block; font-weight: 500; font-size: 12px; color: #475569; }
       .sc-buy { margin-left: auto; }
       .sc-bars { display: grid; gap: 6px; }
       .sc-bar { display: grid; grid-template-columns: 1fr 104px; align-items: center; gap: 12px; }
@@ -3489,10 +3489,10 @@ class KygoWearableAccuracy extends HTMLElement {
       .sc-ref { position: absolute; left: var(--l); top: -4px; bottom: -4px; border-left: 2px dashed #0F172A; opacity: .35; }
       .sc-val { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--fg-1); white-space: nowrap; }
       .sc-bar.alt .sc-fill, .sc-bar.alt .dv-fill { opacity: .45; }
-      .sc-alt { margin-left: 6px; font-family: var(--font-body, inherit); font-weight: 500; font-size: 11px; color: #64748B; }
-      .sc-bar.is-na .sc-val { font-weight: 500; font-size: 12.5px; color: #94A3B8; }
+      .sc-alt { margin-left: 6px; font-family: var(--font-body, inherit); font-weight: 500; font-size: 11px; color: #475569; }
+      .sc-bar.is-na .sc-val { font-weight: 500; font-size: 12.5px; color: #475569; }
       .sc-bar.is-na .sc-track { background: repeating-linear-gradient(90deg, #F1F5F9 0 6px, transparent 6px 10px); }
-      .sc-refkey { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 12px; color: #64748B; }
+      .sc-refkey { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 12px; color: #475569; }
       .sc-refmark { width: 0; height: 14px; border-left: 2px dashed #0F172A; opacity: .35; }
       @media (prefers-reduced-motion: reduce) { .sc-fill, .sc-rng { transition: none; width: var(--w); } }
       @media (max-width: 767px) {
@@ -3522,13 +3522,13 @@ class KygoWearableAccuracy extends HTMLElement {
       .dv-axis { display: grid; grid-template-columns: 250px 1fr; gap: 18px; margin-top: 4px; }
       .dv-axis::before { content: ''; }
       .dv-axis > span:last-child { display: none; }
-      .dv-ax { display: grid; grid-template-columns: 1fr auto 1fr 104px; align-items: center; gap: 0 12px; font-family: var(--font-display); font-size: 11.5px; font-weight: 600; color: #94A3B8; }
+      .dv-ax { display: grid; grid-template-columns: 1fr auto 1fr 104px; align-items: center; gap: 0 12px; font-family: var(--font-display); font-size: 11.5px; font-weight: 600; color: #475569; }
       .dv-ax::after { content: ''; }
       .dv-ax > span { display: inline-flex; align-items: center; gap: 4px; }
       .dv-ax > span:first-child svg { transform: rotate(180deg); }
       .dv-ax > span:nth-child(3) { justify-content: flex-end; }
       .dv-ax svg { width: 12px; height: 12px; }
-      .dv-ax b { color: #64748B; }
+      .dv-ax b { color: #475569; }
       @media (max-width: 767px) {
         .dv-axis { grid-template-columns: 1fr; gap: 0; }
         .dv-axis::before { display: none; }
@@ -3538,10 +3538,10 @@ class KygoWearableAccuracy extends HTMLElement {
       /* v33 grouped rows */
       .sc-grp { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 14px 0 4px; border-top: 1px solid #E2E8F0; }
       .sc-rows > .sc-grp:first-child { border-top: 0; padding-top: 4px; }
-      .sc-grp-t { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .3px; text-transform: uppercase; color: var(--kygo-green-dark); }
-      .sc-grp-s { font-size: 12px; color: #64748B; }
+      .sc-grp-t { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .3px; text-transform: uppercase; color: #15803D; }
+      .sc-grp-s { font-size: 12px; color: #475569; }
       .metric-sec.section { padding-top: 22px; padding-bottom: 22px; }
-      .m-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+      .m-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
       .m-card .m-card-head { max-width: none; margin: 0; padding: 26px 28px 20px; }
       .m-card .m-card-head h2 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; margin: 12px 0 8px; }
       .m-card .m-card-head .m-meta { margin-top: 12px; }
@@ -3550,7 +3550,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .m-card-foot .deep.m-links { border-radius: 14px; }
       @media (max-width: 767px) {
         .metric-sec.section { padding: 14px 12px; }
-        .m-card { border-radius: 18px; }
+        .m-card { border-radius: 20px; }
         .m-card .m-card-head { padding: 18px 16px 14px; }
         .m-card-foot { padding: 12px 12px 12px; }
       }
@@ -3564,13 +3564,13 @@ class KygoWearableAccuracy extends HTMLElement {
       .sc-more > summary svg { width: 12px; height: 12px; transition: transform .2s; }
       .sc-more[open] > summary svg { transform: rotate(45deg); }
       .sc-more ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
-      .sc-more li { display: grid; grid-template-columns: 130px 1fr auto; gap: 12px; align-items: baseline; font-size: 12.5px; color: #64748B; padding: 8px 12px; border-radius: 10px; background: #F8FAFC; }
+      .sc-more li { display: grid; grid-template-columns: 130px 1fr auto; gap: 12px; align-items: baseline; font-size: 12.5px; color: #475569; padding: 8px 12px; border-radius: 10px; background: #F1F5F9; }
       .scm-m { font-weight: 600; color: #0F172A; }
       .scm-v { font-family: var(--font-display); font-weight: 700; color: #0F172A; white-space: nowrap; }
       @media (max-width: 767px) { .sc-more { grid-column: 1 / -1; margin-top: 0; } .sc-more li { grid-template-columns: 1fr auto; } .sc-more .scm-n { grid-column: 1 / -1; grid-row: 2; } }
       .sc-ico { width: 36px; height: 36px; flex: none; border-radius: 10px; background: #EFF6FF; color: #1E3A5F; display: grid; place-items: center; }
       .sc-ico svg { width: 20px; height: 20px; }
-      .sc-note .sc-notet { font-size: 12.5px; line-height: 1.4; color: #64748B; }
+      .sc-note .sc-notet { font-size: 12.5px; line-height: 1.4; color: #475569; }
       .sc-callout { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: #EFF6FF; color: #0F172A; font-size: 13px; line-height: 1.5; }
       .sc-callout svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: #3B82F6; }
       .sc-grp + .sc-row { border-top: 0; }
@@ -3592,15 +3592,15 @@ class KygoWearableAccuracy extends HTMLElement {
       .sb-legend .sb-fair { background: #fff; box-shadow: inset 0 0 0 1.5px #94A3B8; }
       .sb-legend .sb-fair::after { background: #64748B; }
       .sb-legend .sb-none { border: 1.5px dashed #CBD5E1; }
-      .sb-lab.sb-sub { font-weight: 500; font-size: 13px; color: #64748B; padding-top: 8px; padding-bottom: 8px; }
+      .sb-lab.sb-sub { font-weight: 500; font-size: 13px; color: #475569; padding-top: 8px; padding-bottom: 8px; }
       .sb-lab.sb-sub::before { content: ''; width: 18px; height: 12px; margin-left: 4px; border-left: 1.5px solid #CBD5E1; border-bottom: 1.5px solid #CBD5E1; border-bottom-left-radius: 4px; transform: translateY(-4px); flex: none; }
       .sb-sub + .sb-c, .sb-sub ~ .sb-c { }
-      .sb-rule { flex-basis: 100%; margin: 0; font-size: 12px; color: #64748B; }
+      .sb-rule { flex-basis: 100%; margin: 0; font-size: 12px; color: #475569; }
       @media (max-width: 767px) { .sb-medal { width: 22px; height: 22px; font-size: 11px; } .sb-lab.sb-sub { font-size: 11.5px; line-height: 1.25; } .sb-lab.sb-sub::before { display: none; } }
 
       /* v37 scoreboard breakdowns */
       .sb-card:not(.open) .sb-x { display: none; }
-      .sb-toggle { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--kygo-green); background: #fff; color: var(--kygo-green-dark); border-radius: 999px; padding: 8px 16px; font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; }
+      .sb-toggle { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--kygo-green); background: #fff; color: #15803D; border-radius: 999px; padding: 8px 16px; font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; }
       .sb-toggle svg { width: 15px; height: 15px; }
       .sb-toggle .sb-tg-on, .sb-toggle.on .sb-tg-off { display: none; }
       .sb-toggle.on .sb-tg-on { display: inline; }
@@ -3621,9 +3621,9 @@ class KygoWearableAccuracy extends HTMLElement {
       .sc-alt { display: block; margin: 1px 0 0; line-height: 1.2; white-space: nowrap; }
       .sc-val { white-space: nowrap; }
 
-      .m-card .cmp-table thead th, .m-card .cmp-table thead .cmp-th-device { background: #F8FAFC; color: #64748B; border-bottom: 1px solid #EEF2F6; }
-      .m-card .fda-total th, .m-card .fda-total td { background: #F8FAFC; }
-      .fx-tab.on .fx-ico { background: var(--kygo-green); color: #fff; }
+      .m-card .cmp-table thead th, .m-card .cmp-table thead .cmp-th-device { background: #F1F5F9; color: #475569; border-bottom: 1px solid #EEF2F6; }
+      .m-card .fda-total th, .m-card .fda-total td { background: #F1F5F9; }
+      .fx-tab.on .fx-ico { background: var(--kygo-green); color: #0F172A; }
       .cx-sec .section-head { text-align: left; margin-left: 0; margin-right: 0; }
       .cx-sec .section-head .lede { margin-left: 0; margin-right: 0; }
       .cx-cards { margin: 0; }
@@ -3659,7 +3659,7 @@ class KygoWearableAccuracy extends HTMLElement {
       .m-ico[data-i="lungs"] path:nth-child(-n+2) { fill: currentColor; }
       .m-ico[data-i="heartPulse"] polyline, .m-ico[data-i="shieldPlus"] path:nth-child(2) { stroke: #F1F5F9; stroke-width: 2; }
       .m-ico[data-i="activity"] svg, .m-ico[data-i="wind"] svg { stroke-width: 2.6; }
-      .m-card .cmp { margin: 20px 22px 4px; border: 1px solid #DDE4EC; border-radius: 16px; overflow: hidden; background: #fff; }
+      .m-card .cmp { margin: 20px 22px 4px; border: 1px solid #DDE4EC; border-radius: 20px; overflow: hidden; background: #fff; }
       .m-card .m-card-chart > .cmp { border-top: 1px solid #DDE4EC; }
       .sc-row { border-top-color: #E6EBF1; }
       .m-card .cmp-legend { border-radius: 0; }
@@ -3691,7 +3691,7 @@ class KygoWearableAccuracy extends HTMLElement {
       /* 10 FDA counts: one style, grey only for zero */
       .pill-n.good { background: #EAF1F8; color: #3E6286; }
       /* 11 big stat in the facts switcher matches the other big stats */
-      .fx-stat { color: var(--kygo-green); }
+      .fx-stat { color: #15803D; }
       /* 14 and 15: one-view charts get a static label in the tab slot */
       .sc-tabs-one .sc-tab { cursor: default; flex: none; }
       .sc-tabs-one { align-self: flex-start; }
@@ -3701,7 +3701,7 @@ class KygoWearableAccuracy extends HTMLElement {
       /* 18 reference line lives in the key */
       .sc-key .sw.ref { width: 0; height: 14px; border-radius: 0; border-left: 2px dashed #64748B; background: none; margin: 0 4px; }
       /* 20 chart footnotes easier to read */
-      .cmp-legend { font-size: 12.5px; line-height: 1.6; color: #64748B; }
+      .cmp-legend { font-size: 12.5px; line-height: 1.6; color: #475569; }
       /* 21 chart panel lines up with the takeaway and drawers below it */
       .m-card .cmp { margin-left: 20px; margin-right: 20px; }
       @media (max-width: 767px) { .m-card .cmp { margin-left: 12px; margin-right: 12px; } }
@@ -3714,8 +3714,8 @@ class KygoWearableAccuracy extends HTMLElement {
       .rank-plain .td-stack .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 12.5px; color: var(--fg-1); }
       .cell-plain { display: flex; flex-direction: column; align-items: center; gap: 2px; }
       .cp-v { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--fg-1); white-space: nowrap; }
-      .cp-n { font-size: 11px; font-weight: 500; color: #64748B; line-height: 1.25; }
-      .cp-na { font-family: var(--font-display); font-weight: 500; font-size: 12.5px; color: #94A3B8; }
+      .cp-n { font-size: 11px; font-weight: 500; color: #475569; line-height: 1.25; }
+      .cp-na { font-family: var(--font-display); font-weight: 500; font-size: 12.5px; color: #475569; }
       @media (max-width: 767px) {
         .rank-plain .cmp-td-device.td-stack { width: auto; min-width: 0; padding: 0; }
         .rank-plain .td-stack .brand { flex-direction: row; text-align: left; }
@@ -3724,7 +3724,7 @@ class KygoWearableAccuracy extends HTMLElement {
       }
       /* 7 FDA table brand headers: normal case, same type as the charts */
       .fda-table thead th .cr-dev-name { text-transform: none; letter-spacing: 0; }
-      .fda-table .cell-note { text-transform: none; letter-spacing: 0; font-family: var(--font-body, inherit); font-size: 11px; font-weight: 500; color: #64748B; }
+      .fda-table .cell-note { text-transform: none; letter-spacing: 0; font-family: var(--font-body, inherit); font-size: 11px; font-weight: 500; color: #475569; }
       .fda-table .cr-dev-name { font-weight: 700; font-size: 12.5px; color: var(--fg-1); }
       .fda-table .cr-dev .brand-img.sm { width: 34px; height: 34px; }
       /* 24 scoreboard sub-rows shaded across the whole row */
@@ -3740,7 +3740,7 @@ class KygoWearableAccuracy extends HTMLElement {
       /* 28 FAQ uses the same plus icon as the drawers */
       .faq summary::after, .faq details[open] summary::after { content: none; }
       .faq summary { gap: 16px; }
-      .faq summary .ico { width: 16px; height: 16px; flex: none; color: var(--kygo-green-dark); transition: transform .2s; }
+      .faq summary .ico { width: 16px; height: 16px; flex: none; color: #15803D; transition: transform .2s; }
       .faq details[open] summary .ico { transform: rotate(45deg); }
       /* 29 source cards: link icon pinned top right, never on its own line */
       .src { position: relative; padding-right: 34px; }

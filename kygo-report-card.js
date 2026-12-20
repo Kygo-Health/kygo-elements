@@ -64,6 +64,15 @@
     static get observedAttributes() { return ['wixsettings', 'slug', 'surface', 'topic']; }
 
     connectedCallback() {
+      // A web font named only inside a shadow root never loads, and a blog iframe
+      // has no page around it that loads it, so the card asks for it itself.
+      if (!document.querySelector('link[data-kygo-font]')) {
+        const font = document.createElement('link');
+        font.rel = 'stylesheet';
+        font.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap';
+        font.setAttribute('data-kygo-font', '');
+        document.head.appendChild(font);
+      }
       this._parseWixAttributes();
       this.render();
       this._wire();

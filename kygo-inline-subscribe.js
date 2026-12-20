@@ -106,11 +106,11 @@
 
       this.shadowRoot.innerHTML = `
         <style>
-          @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
           :host {
-            --dark: #1E293B;
-            --light: #F8FAFC;
+            --dark: #0F172A;
+            --light: #F1F5F9;
             --green: #22C55E;
             --green-dark: #16A34A;
             --green-light: rgba(34, 197, 94, 0.10);
@@ -121,7 +121,7 @@
             width: 100%;
             max-width: 100%;
             overflow-x: hidden;
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             color: var(--dark);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
@@ -132,7 +132,7 @@
           .band {
             background: linear-gradient(135deg, var(--green-light) 0%, rgba(34,197,94,0.04) 100%);
             border: 1.5px solid rgba(34,197,94,0.3);
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 20px;
           }
           @media (min-width: 768px) { .band { padding: 22px 26px; } }
@@ -153,7 +153,7 @@
           .pitch .ic {
             flex: 0 0 auto;
             width: 34px; height: 34px; border-radius: 9px;
-            background: var(--green); color: #fff;
+            background: var(--green); color: #0F172A;
             display: flex; align-items: center; justify-content: center;
           }
           .pitch .ic svg { width: 18px; height: 18px; }
@@ -179,7 +179,7 @@
             color: var(--dark);
             transition: border-color 180ms ease, box-shadow 180ms ease;
           }
-          input::placeholder { color: var(--gray-400); }
+          input::placeholder { color: #475569; }
           input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-light); }
 
           button {
@@ -187,9 +187,9 @@
             border: 0; cursor: pointer;
             min-height: 48px;
             padding: 0 22px;
-            border-radius: 10px;
+            border-radius: 12px;
             background: var(--green);
-            color: #fff;
+            color: #0F172A;
             font-family: inherit; font-weight: 600; font-size: 15px;
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
             transition: background 180ms ease, box-shadow 180ms ease, transform 120ms ease;
@@ -208,9 +208,9 @@
             font-size: 12px; color: var(--gray-600);
           }
           .trust span { display: inline-flex; align-items: center; gap: 5px; }
-          .trust svg { width: 12px; height: 12px; color: var(--green); }
+          .trust svg { width: 12px; height: 12px; color: #15803D; }
 
-          .error { margin-top: 10px; font-size: 13px; color: #DC2626; }
+          .error { margin-top: 10px; font-size: 13px; color: #B91C1C; }
 
           .success {
             display: flex; align-items: center; gap: 12px;
@@ -219,7 +219,7 @@
           .success .ic {
             flex: 0 0 auto;
             width: 40px; height: 40px; border-radius: 10px;
-            background: var(--green); color: #fff;
+            background: var(--green); color: #0F172A;
             display: flex; align-items: center; justify-content: center;
           }
           .success .ic svg { width: 22px; height: 22px; }

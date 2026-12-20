@@ -67,7 +67,7 @@ class CaloriesInAnything extends HTMLElement {
     this.dailyLimit = 20;
     this.supportedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
     this.maxFileSizeMB = 10;
-    this.logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    this.logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
     this.uploadedImageData = null;
   }
 
@@ -289,20 +289,20 @@ class CaloriesInAnything extends HTMLElement {
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         .calories-app {
-          --dark: #1E293B;
-          --light: #F8FAFC;
+          --dark: #0F172A;
+          --light: #F1F5F9;
           --green: #22C55E;
           --green-dark: #16A34A;
           --green-light: rgba(34, 197, 94, 0.1);
           --green-glow: rgba(34, 197, 94, 0.3);
-          --gray-50: #f9fafb;
+          --gray-50: #F1F5F9;
           --gray-100: #F1F5F9;
           --gray-200: #E2E8F0;
           --gray-400: #94A3B8;
           --gray-600: #475569;
           --gray-700: #334155;
 
-          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
           background: var(--light);
           min-height: 100%;
           color: var(--dark);
@@ -359,7 +359,7 @@ class CaloriesInAnything extends HTMLElement {
           align-items: center;
           gap: 6px;
           background: var(--green-light);
-          color: var(--green-dark);
+          color: #166534;
           padding: 6px 14px;
           border-radius: 50px;
           font-size: 12px;
@@ -374,7 +374,7 @@ class CaloriesInAnything extends HTMLElement {
           letter-spacing: -0.5px;
           line-height: 1.15;
         }
-        .hero h1 span { color: var(--green); }
+        .hero h1 span { color: #16A34A; }
         .hero p {
           font-size: 15px;
           color: var(--gray-600);
@@ -396,7 +396,7 @@ class CaloriesInAnything extends HTMLElement {
         .upload-section { padding: 24px 16px; }
         .upload-zone {
           border: 2px dashed var(--gray-200);
-          border-radius: 16px;
+          border-radius: 20px;
           padding: 32px 20px;
           text-align: center;
           cursor: pointer;
@@ -422,7 +422,7 @@ class CaloriesInAnything extends HTMLElement {
           justify-content: center;
           margin: 0 auto 20px;
           transition: all 0.3s;
-          color: var(--green);
+          color: #15803D;
         }
         .upload-icon svg { width: 28px; height: 28px; stroke: currentColor; }
         .upload-zone:hover .upload-icon {
@@ -431,7 +431,7 @@ class CaloriesInAnything extends HTMLElement {
         }
         .upload-text { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
         .upload-hint { color: var(--gray-600); font-size: 14px; margin-bottom: 20px; }
-        .upload-formats { color: var(--gray-400); font-size: 12px; margin-top: 20px; }
+        .upload-formats { color: #475569; font-size: 12px; margin-top: 20px; }
 
         /* BUTTONS */
         .btn {
@@ -450,7 +450,7 @@ class CaloriesInAnything extends HTMLElement {
         }
         .btn-primary {
           background: var(--green);
-          color: white;
+          color: #0F172A;
         }
         .btn-primary:hover {
           background: var(--green-dark);
@@ -479,19 +479,19 @@ class CaloriesInAnything extends HTMLElement {
           color: #92400E;
           margin-top: 16px;
         }
-        .rate-notice a { color: var(--green-dark); font-weight: 600; text-decoration: underline; }
+        .rate-notice a { color: #15803D; font-weight: 600; text-decoration: underline; }
 
         /* ERROR BOX */
         .error-box {
           background: rgba(239, 68, 68, 0.05);
           border: 1px solid rgba(239, 68, 68, 0.15);
-          border-radius: 16px;
+          border-radius: 20px;
           padding: 32px 20px;
           text-align: center;
           margin: 20px;
         }
-        .error-icon { color: #ef4444; margin-bottom: 12px; display: flex; justify-content: center; }
-        .error-text { color: #DC2626; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+        .error-icon { color: #B91C1C; margin-bottom: 12px; display: flex; justify-content: center; }
+        .error-text { color: #B91C1C; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
         .error-hint { color: var(--gray-600); font-size: 14px; margin-bottom: 20px; }
 
         /* ANALYZING STATE */
@@ -500,12 +500,12 @@ class CaloriesInAnything extends HTMLElement {
           width: 72px;
           height: 72px;
           background: var(--green-light);
-          border-radius: 24px;
+          border-radius: 20px;
           display: flex;
           align-items: center;
           justify-content: center;
           margin: 0 auto 24px;
-          color: var(--green);
+          color: #15803D;
           animation: pulse 2s infinite;
         }
         .analyzing-icon svg { stroke: currentColor; width: 32px; height: 32px; }
@@ -550,7 +550,7 @@ class CaloriesInAnything extends HTMLElement {
           right: 16px;
           width: 40px;
           height: 40px;
-          border-radius: 10px;
+          border-radius: 12px;
           background: var(--gray-100);
           border: 1px solid var(--gray-200);
           color: var(--gray-600);
@@ -561,7 +561,7 @@ class CaloriesInAnything extends HTMLElement {
           transition: all 0.2s;
           z-index: 10;
         }
-        .result-share-btn:hover { background: var(--green-light); color: var(--green); border-color: var(--green); }
+        .result-share-btn:hover { background: var(--green-light); color: #15803D; border-color: var(--green); }
 
         .result-top-row {
           display: flex;
@@ -648,7 +648,7 @@ class CaloriesInAnything extends HTMLElement {
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.5px;
-          color: var(--gray-400);
+          color: #475569;
           margin-bottom: 2px;
         }
         .health-score-text { font-size: 13px; color: var(--gray-600); }
@@ -670,7 +670,7 @@ class CaloriesInAnything extends HTMLElement {
           font-family: 'Space Grotesk', sans-serif;
           font-size: 32px;
           font-weight: 800;
-          color: var(--green-dark);
+          color: #15803D;
           line-height: 1;
         }
         .result-cal-unit { font-size: 14px; color: var(--gray-600); font-weight: 400; margin-left: 2px; }
@@ -699,7 +699,7 @@ class CaloriesInAnything extends HTMLElement {
           text-align: center;
         }
         .result-macro-value { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--dark); }
-        .result-macro-label { font-size: 9px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+        .result-macro-label { font-size: 9px; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
 
         /* Dietary tags */
         .dietary-tags {
@@ -713,7 +713,7 @@ class CaloriesInAnything extends HTMLElement {
           align-items: center;
           gap: 4px;
           background: var(--green-light);
-          color: var(--green-dark);
+          color: #15803D;
           padding: 5px 10px;
           border-radius: 20px;
           font-size: 11px;
@@ -732,7 +732,7 @@ class CaloriesInAnything extends HTMLElement {
         .health-insights-title {
           font-size: 11px;
           font-weight: 700;
-          color: var(--green-dark);
+          color: #15803D;
           text-transform: uppercase;
           letter-spacing: 0.5px;
           margin-bottom: 10px;
@@ -751,7 +751,7 @@ class CaloriesInAnything extends HTMLElement {
           margin-bottom: 8px;
         }
         .health-insight-item:last-child { margin-bottom: 0; }
-        .health-insight-item svg { width: 16px; height: 16px; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+        .health-insight-item svg { width: 16px; height: 16px; color: #15803D; flex-shrink: 0; margin-top: 2px; }
 
         /* Vitamins grid */
         .vitamins-section {
@@ -764,7 +764,7 @@ class CaloriesInAnything extends HTMLElement {
         .vitamins-title {
           font-size: 11px;
           font-weight: 700;
-          color: var(--gray-400);
+          color: #475569;
           text-transform: uppercase;
           letter-spacing: 0.5px;
           margin-bottom: 10px;
@@ -782,7 +782,7 @@ class CaloriesInAnything extends HTMLElement {
         .vitamin-dv {
           font-size: 11px;
           font-weight: 600;
-          color: var(--green-dark);
+          color: #15803D;
           background: var(--green-light);
           padding: 2px 8px;
           border-radius: 10px;
@@ -799,7 +799,7 @@ class CaloriesInAnything extends HTMLElement {
         .result-verdict-label {
           font-size: 11px;
           font-weight: 700;
-          color: var(--green-dark);
+          color: #15803D;
           text-transform: uppercase;
           letter-spacing: 0.5px;
           margin-bottom: 4px;
@@ -832,14 +832,14 @@ class CaloriesInAnything extends HTMLElement {
           background: var(--gray-50);
           border-top: 1px solid var(--gray-200);
           font-size: 10px;
-          color: var(--gray-400);
+          color: #475569;
           line-height: 1.4;
         }
         .disclaimer svg { stroke: currentColor; flex-shrink: 0; margin-top: 1px; }
 
         /* CTA SECTION */
         .cta-section {
-          background: linear-gradient(135deg, var(--green), var(--green-dark));
+          background: #0F172A;
           border-radius: 20px;
           padding: 26px 16px;
           text-align: center;
@@ -862,7 +862,7 @@ class CaloriesInAnything extends HTMLElement {
           width: 56px;
           height: 56px;
           background: rgba(255,255,255,0.2);
-          border-radius: 16px;
+          border-radius: 20px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -899,20 +899,20 @@ class CaloriesInAnything extends HTMLElement {
         .cta-buttons{display:flex;justify-content:center}
         
         /* EARLY CONTEXTUAL CTA */
-        .kearly { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 16px; padding: 24px 20px; text-align: center; max-width: 768px; margin: 24px auto 0; }
+        .kearly { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 20px; padding: 24px 20px; text-align: center; max-width: 768px; margin: 24px auto 0; }
         .kearly-copy { font-size: 16px; line-height: 1.5; font-weight: 500; margin: 0 0 16px; color: var(--dark); }
         .kearly-btns { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-        .kearly-btns > a { width: 100%; max-width: 320px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; }
-        .kearly-btns > a:hover { background: var(--green-dark); color: #fff; }
+        .kearly-btns > a { width: 100%; max-width: 320px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #0F172A; padding: 14px 28px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; }
+        .kearly-btns > a:hover { background: var(--green-dark); color: #0F172A; }
         .kearly-btns > a svg { width: 18px; height: 18px; }
         @media (min-width: 520px) { .kearly-btns { flex-direction: row; justify-content: center; } .kearly-btns > a { width: auto; } }
         .kband { max-width: 1100px; margin: 0 auto; container-type: inline-size; }
         .kband-inner { position: relative; overflow: hidden; background: #fff; border: 2px solid #E2E8F0; border-radius: 20px; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
         .kband-glow { position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(34,197,94,0.14), transparent 65%); pointer-events: none; }
         .kband-copy { position: relative; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px; min-width: 0; max-width: 620px; }
-        .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #16A34A; }
+        .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #15803D; }
         .kband-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: kygoPulse 2s ease-out infinite; flex-shrink: 0; }
-        .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; color: #1E293B; }
+        .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; color: #0F172A; }
         .kband-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; flex: 0 1 auto; min-width: min(440px, 100%); }
         @keyframes kygoPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
         /* The band stacks on its own width, not the viewport's: on Wix this
@@ -937,7 +937,7 @@ class CaloriesInAnything extends HTMLElement {
         .examples-title {
           font-size: 11px;
           font-weight: 700;
-          color: var(--gray-400);
+          color: #475569;
           text-transform: uppercase;
           letter-spacing: 2px;
           text-align: center;
@@ -951,7 +951,7 @@ class CaloriesInAnything extends HTMLElement {
         .example-card {
           background: white;
           border: 1px solid var(--gray-200);
-          border-radius: 16px;
+          border-radius: 20px;
           padding: 20px;
           text-align: center;
           transition: all 0.3s;
@@ -981,8 +981,8 @@ class CaloriesInAnything extends HTMLElement {
         .example-icon svg { width: 22px; height: 22px; stroke: currentColor; }
         .example-info { text-align: left; }
         .example-label { font-weight: 600; color: var(--dark); margin-bottom: 2px; font-size: 14px; }
-        .example-calories { color: var(--green-dark); font-weight: 700; font-size: 16px; }
-        .example-health { color: var(--gray-400); font-size: 11px; margin-top: 2px; }
+        .example-calories { color: #15803D; font-weight: 700; font-size: 16px; }
+        .example-health { color: #475569; font-size: 11px; margin-top: 2px; }
 
         /* FAQ SECTION */
         .faq-section { margin-top: 32px; }
@@ -1018,7 +1018,7 @@ class CaloriesInAnything extends HTMLElement {
           -webkit-tap-highlight-color: transparent;
         }
         .faq-question:hover { background: var(--gray-50); }
-        .faq-arrow { color: var(--gray-400); transition: transform 0.3s; display: flex; flex-shrink: 0; }
+        .faq-arrow { color: #475569; transition: transform 0.3s; display: flex; flex-shrink: 0; }
         .faq-arrow.open { transform: rotate(180deg); }
         .faq-answer {
           padding: 0 16px 18px;
@@ -1026,7 +1026,7 @@ class CaloriesInAnything extends HTMLElement {
           font-size: 13px;
           line-height: 1.7;
         }
-        .faq-answer a { color: var(--green); text-decoration: none; font-weight: 500; }
+        .faq-answer a { color: #15803D; text-decoration: none; font-weight: 500; }
         .faq-answer a:hover { text-decoration: underline; }
 
         /* FOOTER */
@@ -1046,7 +1046,7 @@ class CaloriesInAnything extends HTMLElement {
           margin-bottom: 6px;
           font-size: 14px;
         }
-        .footer-brand:hover { color: var(--green); }
+        .footer-brand:hover { color: #15803D; }
         .footer-logo { height: 24px; }
         .footer-tagline { color: var(--gray-600); font-size: 12px; margin-bottom: 12px; }
         .footer-links {
@@ -1057,9 +1057,9 @@ class CaloriesInAnything extends HTMLElement {
           margin-bottom: 12px;
           flex-wrap: wrap;
         }
-        .footer-links a { color: var(--gray-400); text-decoration: none; }
+        .footer-links a { color: #475569; text-decoration: none; }
         .footer-links a:hover { color: var(--dark); }
-        .footer-copyright { color: var(--gray-400); font-size: 11px; }
+        .footer-copyright { color: #475569; font-size: 11px; }
 
         /* =============================================
            TABLET BREAKPOINT (min-width: 480px)
@@ -1113,20 +1113,20 @@ class CaloriesInAnything extends HTMLElement {
           .hero { margin-bottom: 40px; }
           .hero h1 { font-size: 40px; letter-spacing: -1px; margin-bottom: 16px; }
           .hero p { font-size: 18px; }
-          .card { border-radius: 24px; }
+          .card { border-radius: 20px; }
           .upload-section { padding: 48px; }
           .upload-zone { padding: 56px 32px; border-radius: 20px; }
           .upload-zone:hover { transform: translateY(-2px); }
-          .upload-icon { width: 80px; height: 80px; border-radius: 24px; margin-bottom: 24px; }
+          .upload-icon { width: 80px; height: 80px; border-radius: 20px; margin-bottom: 24px; }
           .upload-icon svg { width: 36px; height: 36px; }
           .upload-text { font-size: 22px; margin-bottom: 8px; }
           .upload-hint { font-size: 15px; margin-bottom: 28px; }
           .upload-formats { font-size: 13px; margin-top: 24px; }
-          .btn { padding: 14px 28px; border-radius: 14px; font-size: 15px; gap: 10px; }
+          .btn { padding: 14px 28px; border-radius: 12px; font-size: 15px; gap: 10px; }
           .result-compact { padding: 32px; }
           .result-share-btn { top: 24px; right: 24px; }
           .result-top-row { gap: 16px; margin-bottom: 20px; padding-right: 48px; }
-          .result-img { width: 72px; height: 72px; border-radius: 16px; }
+          .result-img { width: 72px; height: 72px; border-radius: 20px; }
           .result-item-name { font-size: 20px; margin-bottom: 4px; }
           .result-intro-text { font-size: 13px; }
           .result-calories-row { padding: 16px 20px; margin-bottom: 16px; }
@@ -1148,7 +1148,7 @@ class CaloriesInAnything extends HTMLElement {
           .error-box { border-radius: 20px; padding: 48px; margin: 32px; }
           .error-text { font-size: 18px; margin-bottom: 8px; }
           .error-hint { font-size: 15px; margin-bottom: 24px; }
-          .cta-section { border-radius: 24px; padding: 44px 32px; margin-top: 48px; }
+          .cta-section { border-radius: 20px; padding: 44px 32px; margin-top: 48px; }
           .cta-icon { width: 64px; height: 64px; border-radius: 20px; margin-bottom: 24px; }
           .cta-section h2 { font-size: 28px; margin-bottom: 12px; }
           .cta-section > .cta-section-content > p { font-size: 16px; margin-bottom: 32px; }
@@ -1157,12 +1157,12 @@ class CaloriesInAnything extends HTMLElement {
           .examples-title { margin-bottom: 24px; }
           .example-card { border-radius: 20px; padding: 28px; }
           .example-card:hover { transform: translateY(-4px); }
-          .example-icon { width: 56px; height: 56px; border-radius: 16px; }
+          .example-icon { width: 56px; height: 56px; border-radius: 20px; }
           .example-icon svg { width: 26px; height: 26px; }
           .faq-section { margin-top: 48px; }
           .faq-title { font-size: 28px; margin-bottom: 28px; }
           .faq-list { gap: 12px; }
-          .faq-item { border-radius: 16px; }
+          .faq-item { border-radius: 20px; }
           .faq-question { padding: 24px; font-size: 16px; gap: 16px; }
           .faq-answer { padding: 0 24px 24px; font-size: 15px; }
           .footer { margin-top: 48px; padding-top: 32px; }
@@ -1279,7 +1279,7 @@ class CaloriesInAnything extends HTMLElement {
               <h2>Go beyond calories. See cause and effect.</h2>
               <p>Kygo connects your meals with sleep, HRV, and recovery data from Oura, Fitbit, Garmin & Apple Watch to reveal which foods help you perform best.</p>
               <div class="cta-buttons">
-                <kygo-cta theme="green" slug="calories-footer" surface="tool"
+                <kygo-cta theme="dark" slug="calories-footer" surface="tool"
                   note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
               </div>
               <div class="cta-features">

@@ -566,28 +566,28 @@ class KygoSmartRingComparison extends HTMLElement {
     if (m === 'ring') {
       const v = c.ringValue != null ? c.ringValue : 72;
       const off = (238.8 * (1 - v / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#1E293B">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#94A3B8">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#16A34A;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 96 96" width="80" height="80"><circle cx="48" cy="48" r="38" fill="none" stroke="#E2E8F0" stroke-width="11"/><circle cx="48" cy="48" r="38" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${off}" transform="rotate(-90 48 48)"/><text x="48" y="46" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0F172A">${v}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" letter-spacing="0.5" fill="#64748B">SCORE</text></svg><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#15803D;">&#8593; ${c.ringNote || 'Validated'}</div></div>`;
     }
     if (m === 'pulse') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#1E293B">${c.bpm}</text>` : ''}</svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><path d="M0 48 L34 48 L44 48 L52 18 L60 60 L70 30 L80 48 L118 48 L128 48 L136 14 L144 58 L154 34 L164 48 L200 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="14" r="4" fill="#22C55E"/>${c.bpm ? `<text x="200" y="68" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#0F172A">${c.bpm}</text>` : ''}</svg>`;
     }
     if (m === 'gauge') {
       const pct = c.gaugePct != null ? c.gaugePct : 70;
       const off = (125.7 * (1 - pct / 100)).toFixed(1);
-      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#1E293B">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">${c.gaugeUnit || ''}</text></svg></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;padding:2px 0;"><svg viewBox="0 0 96 64" width="118" height="78"><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/><path d="M8 56 A40 40 0 0 1 88 56" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="${off}"/><text x="48" y="50" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#0F172A">${c.gaugeValue || ''}</text><text x="48" y="62" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">${c.gaugeUnit || ''}</text></svg></div>`;
     }
     if (m === 'decay') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtDecay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,197,94,0.22)"/><stop offset="1" stop-color="rgba(34,197,94,0)"/></linearGradient></defs><path d="M0 10 C40 10 46 58 96 66 L200 74 L200 88 L0 88 Z" fill="url(#mtDecay)"/><path d="M0 10 C40 10 46 58 96 66 L200 74" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="66" r="4" fill="#22C55E"/></svg>`;
     }
     if (m === 'hypno') {
       const rem = c.stage === 'rem', deep = c.stage === 'deep';
-      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#94A3B8"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
+      return `<svg viewBox="0 0 200 80" width="100%" style="display:block;"><g font-family="Space Grotesk" font-weight="600" font-size="7" fill="#64748B"><text x="0" y="11">Awake</text><text x="0" y="33">REM</text><text x="0" y="55">Light</text><text x="0" y="77">Deep</text></g><path d="M36 8 L54 8 L54 52 L80 52 L80 74 L106 74 L106 30 L128 30 L128 52 L152 52 L152 30 L176 30 L176 52 L200 52" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${rem ? '<rect x="106" y="24" width="22" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}${deep ? '<rect x="80" y="68" width="26" height="12" rx="3" fill="rgba(34,197,94,0.16)"/>' : ''}</svg>`;
     }
     if (m === 'donut') {
-      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#1E293B">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#94A3B8">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
+      return `<div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0;"><svg viewBox="0 0 84 84" width="78" height="78"><circle cx="42" cy="42" r="34" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="96 213.6" stroke-dashoffset="0" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#22C55E" stroke-width="12" stroke-dasharray="64 213.6" stroke-dashoffset="-96" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="34" fill="none" stroke="#86EFAC" stroke-width="12" stroke-dasharray="53 213.6" stroke-dashoffset="-160" transform="rotate(-90 42 42)"/><text x="42" y="40" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#0F172A">540</text><text x="42" y="53" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="7" letter-spacing="0.5" fill="#64748B">KCAL</text></svg><div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:9px;color:#475569;"><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#16A34A;"></span>Protein</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#22C55E;"></span>Carbs</span><span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#86EFAC;"></span>Fat</span></div></div>`;
     }
     if (m === 'range') {
-      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#1E293B">${c.rangeLabel || ''}</text></svg>`;
+      return `<svg viewBox="0 0 200 74" width="100%" style="display:block;"><defs><linearGradient id="mtRange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><line x1="6" y1="50" x2="194" y2="50" stroke="#E2E8F0" stroke-width="2"/><g stroke="#CBD5E1" stroke-width="2"><line x1="6" y1="46" x2="6" y2="54"/><line x1="100" y1="46" x2="100" y2="54"/><line x1="194" y1="46" x2="194" y2="54"/></g><rect x="78" y="22" width="76" height="16" rx="8" fill="rgba(34,197,94,0.18)"/><rect x="78" y="44" width="76" height="12" rx="6" fill="url(#mtRange)"/><circle cx="116" cy="50" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/><text x="116" y="16" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="12" fill="#0F172A">${c.rangeLabel || ''}</text></svg>`;
     }
     if (m === 'steps') {
       return `<svg viewBox="0 0 200 88" width="100%" style="display:block;"><defs><linearGradient id="mtSteps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><g><rect x="2" y="50" width="20" height="34" rx="4" fill="#CBD5E1"/><rect x="30" y="40" width="20" height="44" rx="4" fill="#86EFAC"/><rect x="58" y="58" width="20" height="26" rx="4" fill="#CBD5E1"/><rect x="86" y="20" width="20" height="64" rx="4" fill="url(#mtSteps)"/><rect x="114" y="44" width="20" height="40" rx="4" fill="#86EFAC"/><rect x="142" y="34" width="20" height="50" rx="4" fill="#22C55E" opacity="0.8"/><rect x="170" y="54" width="20" height="30" rx="4" fill="#CBD5E1"/></g></svg>`;
@@ -625,13 +625,13 @@ class KygoSmartRingComparison extends HTMLElement {
       const OE = 27, cy = 44;
       const sw = [10, 12, 8];
       const colors = ['#CBD5E1', '#94A3B8', '#16A34A'];
-      const lbl = ['#94A3B8', '#94A3B8', '#16A34A'];
+      const lbl = ['#64748B', '#64748B', '#15803D'];
       const cxs = [34, 100, 166];
       const body = r.map((rr, i) => {
         const w = sw[i] != null ? sw[i] : 10;
         const rad = OE - w / 2;
         const cx = cxs[i] != null ? cxs[i] : (200 / r.length) * (i + 0.5);
-        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#94A3B8'}">${rr.label}</text>`;
+        return `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" fill="none" stroke="${colors[i] || '#16A34A'}" stroke-width="${w}"/><text x="${cx}" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="${i === r.length - 1 ? 700 : 600}" font-size="9" fill="${lbl[i] || '#64748B'}">${rr.label}</text>`;
       }).join('');
       return `<svg viewBox="0 0 200 100" width="100%" style="display:block;">${body}</svg>`;
     }
@@ -646,7 +646,7 @@ class KygoSmartRingComparison extends HTMLElement {
         return `<rect x="${(cx - la).toFixed(1)}" y="${y}" width="${la.toFixed(1)}" height="10" rx="5" fill="#16A34A"/><rect x="${cx}" y="${y}" width="${lb.toFixed(1)}" height="10" rx="5" fill="#86EFAC"/>`;
       }).join('');
       const h = 24 + rows.length * 22;
-      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#16A34A">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#94A3B8">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
+      return `<svg viewBox="0 0 200 ${h}" width="100%" style="display:block;"><text x="2" y="12" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#15803D">${a}</text><text x="198" y="12" text-anchor="end" font-family="Space Grotesk" font-weight="600" font-size="10" fill="#64748B">${b}</text><line x1="${cx}" y1="18" x2="${cx}" y2="${h - 2}" stroke="#E2E8F0" stroke-width="2"/>${body}</svg>`;
     }
     if (m === 'tiers') {
       const t = Array.isArray(c.tiers) ? c.tiers : [];
@@ -658,7 +658,7 @@ class KygoSmartRingComparison extends HTMLElement {
         const hh = Math.max(0.1, Math.min(1, tt.h)) * (base - 14);
         const y = base - hh;
         const fill = i === n - 1 ? 'url(#mtTier)' : (fills[i] || '#86EFAC');
-        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#94A3B8">${tt.label}</text>`;
+        const out = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${colW.toFixed(1)}" height="${hh.toFixed(1)}" rx="6" fill="${fill}"/><text x="${(x + colW / 2).toFixed(1)}" y="96" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="8" fill="#64748B">${tt.label}</text>`;
         x += colW + gap;
         return out;
       }).join('');
@@ -724,13 +724,13 @@ class KygoSmartRingComparison extends HTMLElement {
       @media(min-width:720px){.rp-section{padding:80px 24px}}
       .rp-inner{max-width:1200px;margin:0 auto}
       .rp-head{margin-bottom:28px;max-width:720px}
-      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rp-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rp-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A))}
-      .rp-h2 .rp-hl{color:var(--kygo-green,var(--green,#22C55E))}
-      .rp-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rp-h2 .rp-hl{color: #16A34A}
+      .rp-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,var(--gray-600,#475569));font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rp-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rp-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rp-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,var(--gray-200,#E2E8F0));border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rp-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,var(--green,#22C55E)),var(--kygo-green-dark,var(--green-dark,#16A34A)));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rp-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rp-card:hover::after{opacity:1}
@@ -740,12 +740,12 @@ class KygoSmartRingComparison extends HTMLElement {
       .rp-card:hover .rp-media img{transform:scale(1.03)}
       .rp-media.rp-noimg img{display:none}
       .rp-body{flex:1;padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
-      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-cat{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color: #15803D}
       .rp-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,var(--dark,#0F172A));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-      .rp-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rp-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,var(--gray-600,#475569));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:5px}
-      .rp-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,var(--gray-400,#94A3B8));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,var(--green-dark,#16A34A))}
+      .rp-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rp-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rp-open svg{width:15px;height:15px}
       </style>
       <section class="rp-section${bg === 'gray' ? ' rp-gray' : ''}" id="related-reading">
@@ -780,26 +780,26 @@ class KygoSmartRingComparison extends HTMLElement {
       @media(min-width:720px){.rt-section{padding:80px 24px}}
       .rt-inner{max-width:1200px;margin:0 auto}
       .rt-head{margin-bottom:28px;max-width:720px}
-      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--kygo-green-dark,#16A34A);background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
+      .rt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color: #166534;background:var(--kygo-green-light,rgba(34,197,94,.12));padding:6px 12px;border-radius:999px}
       .rt-h2{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:clamp(26px,4vw,42px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-h2 .rt-hl{color:var(--kygo-green,#22C55E)}
-      .rt-lede{font-family:var(--font-body,'DM Sans',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
+      .rt-h2 .rt-hl{color: #16A34A}
+      .rt-lede{font-family:var(--font-body,'Space Grotesk',sans-serif);color:var(--fg-2,#475569);font-size:16px;line-height:1.55;max-width:62ch;margin:0}
       .rt-grid{display:grid;grid-template-columns:1fr;gap:18px}
       @media(min-width:720px){.rt-grid{grid-template-columns:repeat(3,1fr);gap:22px}}
-      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+      .rt-card{position:relative;display:flex;flex-direction:column;background:var(--bg-canvas,#fff);border:1px solid var(--border-subtle,#E2E8F0);border-radius: 20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(15,23,42,.05);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
       .rt-card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--kygo-green,#22C55E),var(--kygo-green-dark,#16A34A));opacity:0;transition:opacity .25s ease;pointer-events:none}
       .rt-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rt-card:hover::after{opacity:1}
       .rt-card:focus-visible{outline:2px solid var(--kygo-green,#22C55E);outline-offset:3px}
       .rt-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-raised,#F1F5F9);display:flex;align-items:center;justify-content:center}
       .rt-panel{display:block;background:var(--bg-canvas,#fff);border:1px solid #EAECEF;border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08);padding:13px 15px;width:78%}
-      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--fg-3,#94A3B8);margin-bottom:8px}
+      .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color: #475569;margin-bottom:8px}
       .rt-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
       .rt-title{font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--fg-1,#0F172A)}
-      .rt-blurb{font-family:var(--font-body,'DM Sans',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .rt-blurb{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13.5px;line-height:1.55;color:var(--fg-2,#475569);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .rt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
-      .rt-meta{font-family:var(--font-body,'DM Sans',sans-serif);font-size:12px;font-weight:500;color:var(--fg-3,#94A3B8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'DM Sans',sans-serif);font-size:13px;font-weight:600;color:var(--kygo-green-dark,#16A34A)}
+      .rt-meta{font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:12px;font-weight:500;color: #475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rt-open{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-body,'Space Grotesk',sans-serif);font-size:13px;font-weight:600;color: #15803D}
       .rt-open svg{width:15px;height:15px}
       </style>
       <section class="rt-section${bg === 'gray' ? ' rt-gray' : ''}" id="related-tools">
@@ -916,7 +916,7 @@ class KygoSmartRingComparison extends HTMLElement {
       .kp-wrap{margin:32px 0 0}
       .kp-wrap kygo-picks-card{display:block}
       .kp-hub{margin:14px 0 0;font-size:14px;line-height:1.5;color:#475569}
-      .kp-hub a{color:#16A34A;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+      .kp-hub a{color: #15803D;font-weight:600;text-decoration:underline;text-underline-offset:3px}
       .kp-hub a:hover{color:#0F172A}
       </style>
       <div class="kp-wrap">
@@ -926,7 +926,7 @@ class KygoSmartRingComparison extends HTMLElement {
   }
 
   render() {
-    const logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    const logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
     const h = this._heroStats;
     const d = this._featureDepth;
     const ft = this._featureTotals;
@@ -1108,7 +1108,7 @@ class KygoSmartRingComparison extends HTMLElement {
 
       ${this._renderRelatedPosts()}
 
-      <footer class="tool-footer" style="background:#F8FAFC">
+      <footer class="tool-footer" style="background:#F1F5F9">
         <div class="container">
           <p class="footer-disclaimer">This content is for informational purposes only and is not medical advice. Always consult a qualified healthcare provider before making decisions based on wearable data. None of these rings is a medical device and none of these brands holds an FDA clearance for the features described. RingConn's sleep apnea and vascular features do not diagnose any condition or measure blood pressure; Oura's Blood Pressure Signals and breathing features are not FDA-cleared; Ultrahuman's AFib feature runs on FibriCheck's clearance (K173872), not Ultrahuman's own.</p>
           <p class="footer-copyright">Prices, specs, warranty terms and availability read on the manufacturers' own pages and verified September 2, 2026. Regulatory facts from the Federal Register (ITC 337-TA-1398), CBP ruling HQ H354023 and the openFDA API. Sale pricing, promotions and stock change without notice. Last updated September 2026.</p>
@@ -1801,25 +1801,25 @@ class KygoSmartRingComparison extends HTMLElement {
   }
   _styles() {
     return `
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
       :host {
         --kygo-green: #22C55E;
         --kygo-green-dark: #16A34A;
         --kygo-green-light: #DCFCE7;
         --kygo-dark: #0F172A;
-        --kygo-light: #F8FAFC;
+        --kygo-light: #F1F5F9;
         --bg-canvas: #FFFFFF;
-        --bg-surface: #F8FAFC;
+        --bg-surface: #F1F5F9;
         --bg-raised: #F1F5F9;
         --fg-1: #0F172A;
         --fg-2: #475569;
-        --fg-3: #94A3B8;
+        --fg-3: #475569;
         --border-subtle: #E2E8F0;
         --shadow-md: 0 8px 24px rgba(15,23,42,0.06);
         --shadow-cta: 0 8px 24px rgba(34,197,94,0.30);
         --font-display: 'Space Grotesk', sans-serif;
-        --font-body: 'DM Sans', sans-serif;
+        --font-body: 'Space Grotesk', sans-serif;
         --font-numeric: 'Space Grotesk', sans-serif;
         --ease-out: cubic-bezier(.16,1,.3,1);
         display: block;
@@ -1841,9 +1841,9 @@ class KygoSmartRingComparison extends HTMLElement {
       /* Nav */
 
       /* Buttons */
-      .btn { font-family: var(--font-body); font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all .2s var(--ease-out); white-space: nowrap; }
+      .btn { font-family: var(--font-body); font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 12px; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all .2s var(--ease-out); white-space: nowrap; }
       .btn .ico { width: 16px; height: 16px; }
-      .btn-primary { background: var(--kygo-green); color: #fff; box-shadow: 0 4px 12px rgba(34,197,94,0.25); }
+      .btn-primary { background: var(--kygo-green); color: #0F172A; box-shadow: 0 4px 12px rgba(34,197,94,0.25); }
       .btn-primary:hover { background: var(--kygo-green-dark); transform: translateY(-1px); box-shadow: var(--shadow-cta); }
       .btn-lg { padding: 14px 22px; font-size: 15px; border-radius: 12px; }
       .btn-lg .ico { width: 18px; height: 18px; }
@@ -1853,26 +1853,26 @@ class KygoSmartRingComparison extends HTMLElement {
       .hero-light-inner { max-width: 1200px; margin: 0 auto; padding: 48px 20px 36px; }
       .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; margin-bottom: 32px; }
       @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 48px; } .hero-light-inner { padding: 64px 24px 48px; } }
-      .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.10); color: var(--kygo-green-dark); padding: 6px 14px; border-radius: 999px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; }
+      .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.10); color: #15803D; padding: 6px 14px; border-radius: 999px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; }
       .hero-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--kygo-green); flex: none; }
       .hero-light h1 { font-family: var(--font-display); font-weight: 700; color: var(--fg-1); font-size: clamp(30px, 5.5vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 18px; }
-      .hero-light h1 .hl { color: var(--kygo-green); }
+      .hero-light h1 .hl { color: #16A34A; }
       .hero-lede { font-size: clamp(15px, 1.6vw, 18px); line-height: 1.55; color: var(--fg-2); max-width: 60ch; margin: 0; }
       .hero-lede strong { color: var(--fg-1); font-weight: 600; }
       .hero-vis { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; background: linear-gradient(158deg, #ffffff 0%, #EEF2F7 100%); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 18px 20px; justify-content: center; box-shadow: 0 16px 40px rgba(15,23,42,0.08); }
       .hero-vis::before { content: ''; position: absolute; top: -90px; right: -70px; width: 240px; height: 240px; background: radial-gradient(closest-side, rgba(34,197,94,0.16), transparent); pointer-events: none; }
       .hero-vis::after { content: ''; position: absolute; bottom: -110px; left: -70px; width: 230px; height: 230px; background: radial-gradient(closest-side, rgba(148,163,184,0.16), transparent); pointer-events: none; }
       .hero-vis-head { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-      .hero-vis-title { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--fg-3); white-space: nowrap; }
+      .hero-vis-title { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #475569; white-space: nowrap; }
       .hero-vis-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--kygo-green); box-shadow: 0 0 0 3px rgba(34,197,94,0.18); flex: none; }
-      .hero-vis-tag { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: var(--kygo-green-dark); background: var(--kygo-green-light); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+      .hero-vis-tag { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: #15803D; background: var(--kygo-green-light); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
       .hero-vis svg { position: relative; width: 100%; flex: 1; min-height: 0; display: block; }
       @media (max-width: 880px) { .hero-vis { width: 100%; max-width: none; margin: 6px 0 0; padding: 16px 18px; } }
       .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; border-top: 1px solid var(--border-subtle); padding-top: 24px; }
       @media (min-width: 720px) { .hero-stats { grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 28px; } }
-      .hero-stat .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4.2vw, 44px); line-height: 1; color: var(--kygo-green); letter-spacing: -0.02em; display: inline-flex; align-items: baseline; gap: 2px; }
-      .hero-stat .num .unit { color: var(--kygo-green); font-size: 0.55em; font-weight: 600; }
-      .hero-stat .lbl { margin-top: 10px; color: var(--fg-3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; line-height: 1.4; }
+      .hero-stat .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4.2vw, 44px); line-height: 1; color: #15803D; letter-spacing: -0.02em; display: inline-flex; align-items: baseline; gap: 2px; }
+      .hero-stat .num .unit { color: #15803D; font-size: 0.55em; font-weight: 600; }
+      .hero-stat .lbl { margin-top: 10px; color: #475569; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; line-height: 1.4; }
 
       /* Sections */
       .section { padding: 56px 20px; }
@@ -1881,9 +1881,9 @@ class KygoSmartRingComparison extends HTMLElement {
       .section.bg-white { background: #fff; }
       .section.bg-light { background: var(--kygo-light); }
       .section-head { margin-bottom: 28px; max-width: 760px; }
-      .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--kygo-green-dark); background: var(--kygo-green-light); padding: 6px 12px; border-radius: 999px; }
+      .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #166534; background: var(--kygo-green-light); padding: 6px 12px; border-radius: 999px; }
       .section h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 4vw, 42px); line-height: 1.1; margin: 16px 0 10px; letter-spacing: -0.01em; }
-      .section h2 .hl { color: var(--kygo-green); }
+      .section h2 .hl { color: #16A34A; }
       .lede { color: var(--fg-2); font-size: 16px; line-height: 1.55; max-width: 66ch; margin: 0; }
 
       /* Quick-answer summary (crawlable prose) */
@@ -1892,21 +1892,21 @@ class KygoSmartRingComparison extends HTMLElement {
       .tldr-lead strong { color: var(--fg-1); font-weight: 600; }
       .cmp-blocks { display: grid; grid-template-columns: 1fr; gap: 16px; }
       @media (min-width: 760px) { .cmp-blocks { grid-template-columns: 1fr 1fr; } }
-      .cmp-block { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-md); }
+      .cmp-block { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-md); }
       .cmp-block.cmp-block-wide { grid-column: 1 / -1; }
       .cmp-block h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(17px, 2vw, 20px); line-height: 1.2; margin: 0 0 6px; color: var(--fg-1); }
-      .cmp-verdict { font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 1.4; color: var(--kygo-green-dark); margin: 0 0 12px; }
+      .cmp-verdict { font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 1.4; color: #15803D; margin: 0 0 12px; }
       .cmp-block p { font-size: 14.5px; line-height: 1.65; color: var(--fg-2); margin: 0; }
       .cmp-block p strong { color: var(--fg-1); font-weight: 600; }
 
       /* Verdict gaps / trade-off cards */
       .gaps { display: grid; grid-template-columns: 1fr; gap: 16px; }
       @media (min-width: 720px) { .gaps { grid-template-columns: 1fr 1fr; } }
-      .gap { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-md); }
-      .gap h4 { font-family: var(--font-display); font-weight: 600; font-size: 12px; color: var(--fg-3); text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 16px; }
+      .gap { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-md); }
+      .gap h4 { font-family: var(--font-display); font-weight: 600; font-size: 12px; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 16px; }
       .gap ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
       .gap li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 14px; line-height: 1.55; color: var(--fg-2); }
-      .gap li .num-tag { color: var(--kygo-green-dark); background: var(--kygo-green-light); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+      .gap li .num-tag { color: #15803D; background: var(--kygo-green-light); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
       .gap li .num-tag .ico { width: 15px; height: 15px; }
       .gap li strong { color: var(--fg-1); font-weight: 600; }
 
@@ -1914,25 +1914,25 @@ class KygoSmartRingComparison extends HTMLElement {
       .bestfor-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 560px) { .bestfor-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (min-width: 1000px) { .bestfor-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
-      .bestfor { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-md); transition: all .25s var(--ease-out); }
+      .bestfor { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-md); transition: all .25s var(--ease-out); }
       .bestfor:hover { border-color: var(--kygo-green); box-shadow: var(--shadow-md); transform: translateY(-3px); }
-      .bestfor .for-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--kygo-green-light); color: var(--kygo-green-dark); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+      .bestfor .for-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--kygo-green-light); color: #15803D; display: flex; align-items: center; justify-content: center; font-size: 20px; }
       .bestfor .for-icon .ico { width: 22px; height: 22px; }
       .bestfor h3 { font-family: var(--font-display); font-weight: 600; font-size: 14px; margin: 0; color: var(--fg-2); line-height: 1.35; }
       .bestfor .pick { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.15; color: var(--fg-1); margin: -4px 0 0; }
-      .bestfor .pick em { color: var(--kygo-green-dark); font-style: normal; }
+      .bestfor .pick em { color: #15803D; font-style: normal; }
       .bestfor .reason { font-size: 13.5px; color: var(--fg-2); line-height: 1.55; margin: 0; }
       .bestfor .footer-row { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
       .bestfor .price { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--fg-1); }
-      .bestfor .yrly { color: var(--fg-3); font-size: 12px; }
+      .bestfor .yrly { color: #475569; font-size: 12px; }
 
       /* Spec + feature tables */
       .tbl-wrap { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md); }
       .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       @media (min-width: 768px) { .tbl-scroll { overflow-x: visible; } }
-      .tbl-note { color: var(--fg-3); font-size: 12.5px; line-height: 1.55; margin: 0; padding: 14px 18px 16px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
+      .tbl-note { color: #475569; font-size: 12.5px; line-height: 1.55; margin: 0; padding: 14px 18px 16px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
       .tbl-tabs { display: flex; gap: 4px; padding: 12px; border-bottom: 1px solid var(--border-subtle); overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .tbl-tabs button { font-family: var(--font-body); font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 0; background: transparent; color: var(--fg-2); cursor: pointer; white-space: nowrap; transition: all .15s ease; display: inline-flex; align-items: center; gap: 8px; }
+      .tbl-tabs button { font-family: var(--font-body); font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 12px; border: 0; background: transparent; color: var(--fg-2); cursor: pointer; white-space: nowrap; transition: all .15s ease; display: inline-flex; align-items: center; gap: 8px; }
       .tbl-tabs button:hover { background: var(--bg-raised); color: var(--fg-1); }
       .tbl-tabs button.active { background: var(--kygo-dark); color: #fff; }
       .tbl-tabs button .ct { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(0,0,0,0.06); }
@@ -1944,33 +1944,33 @@ class KygoSmartRingComparison extends HTMLElement {
       .tbl thead th:first-child { z-index: 3; background: var(--bg-raised); }
       .tbl tbody td:first-child { background: #fff; }
       .tbl tbody tr:hover td:first-child { background: var(--bg-raised); }
-      .tbl thead th { text-align: left; padding: 16px 18px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--fg-3); text-transform: uppercase; letter-spacing: 0.4px; background: var(--bg-raised); vertical-align: top; }
+      .tbl thead th { text-align: left; padding: 16px 18px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; background: var(--bg-raised); vertical-align: top; }
       .tbl thead th .head-prod { display: flex; align-items: center; gap: 10px; color: var(--fg-1); text-transform: none; letter-spacing: 0; font-size: 14px; }
       .tbl thead th .head-prod img { width: 22px; height: 22px; border-radius: 5px; background: #fff; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); object-fit: contain; }
-      .tbl thead th .head-sub { display: block; margin-top: 5px; font-family: var(--font-body); font-size: 11px; font-weight: 500; color: var(--fg-3); text-transform: none; letter-spacing: 0; }
-      .tbl thead th .head-sub-green { color: var(--kygo-green-dark); font-weight: 600; }
-      .tbl thead th .amazon-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-family: var(--font-body); font-size: 11px; font-weight: 600; color: var(--kygo-green-dark); text-transform: none; letter-spacing: 0; text-decoration: none; transition: color .15s; }
-      .tbl thead th .amazon-link:hover { color: var(--kygo-green); }
+      .tbl thead th .head-sub { display: block; margin-top: 5px; font-family: var(--font-body); font-size: 11px; font-weight: 500; color: #475569; text-transform: none; letter-spacing: 0; }
+      .tbl thead th .head-sub-green { color: #15803D; font-weight: 600; }
+      .tbl thead th .amazon-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-family: var(--font-body); font-size: 11px; font-weight: 600; color: #15803D; text-transform: none; letter-spacing: 0; text-decoration: none; transition: color .15s; }
+      .tbl thead th .amazon-link:hover { color: #15803D; }
       .tbl thead th .amazon-link .ico { width: 12px; height: 12px; transition: transform .15s; }
       .tbl thead th .amazon-link:hover .ico { transform: translateX(2px); }
       .tbl tbody td { padding: 14px 18px; border-top: 1px solid var(--border-subtle); vertical-align: top; font-size: 14px; line-height: 1.5; }
       .tbl tbody tr:hover { background: var(--bg-raised); }
       .tbl .spec-name { font-weight: 600; color: var(--fg-1); overflow-wrap: anywhere; }
-      .tbl .spec-name .info { font-size: 12px; font-weight: 400; color: var(--fg-3); margin-top: 2px; line-height: 1.4; }
-      .tbl .y { color: var(--kygo-green-dark); font-weight: 600; }
+      .tbl .spec-name .info { font-size: 12px; font-weight: 400; color: #475569; margin-top: 2px; line-height: 1.4; }
+      .tbl .y { color: #15803D; font-weight: 600; }
       .tbl .n { color: var(--fg-2); }
       .tbl .num { font-family: var(--font-numeric); font-weight: 600; font-size: 15px; color: var(--fg-1); }
-      .tbl .num.y { color: var(--kygo-green-dark); }
+      .tbl .num.y { color: #15803D; }
       .fcell { display: flex; align-items: flex-start; gap: 8px; }
       .fcell .ico { flex: none; width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
       .fcell .ico svg { width: 12px; height: 12px; }
-      .fcell.yes .ico { background: var(--kygo-green-light); color: var(--kygo-green-dark); }
-      .fcell.no .ico { background: var(--bg-raised); color: var(--fg-3); }
+      .fcell.yes .ico { background: var(--kygo-green-light); color: #15803D; }
+      .fcell.no .ico { background: var(--bg-raised); color: #475569; }
       .fcell.yes span { color: var(--fg-1); }
-      .fcell.no span { color: var(--fg-3); }
+      .fcell.no span { color: #475569; }
       .aff-row-inner { display: none; flex-direction: column; gap: 8px; padding: 14px 14px 2px; }
       @media (max-width: 767px) { .aff-row-inner { display: flex; } }
-      .aff-btn { display: inline-flex; align-items: center; gap: 8px; justify-content: center; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--kygo-green-light); background: rgba(34,197,94,0.06); color: var(--kygo-green-dark); font-family: var(--font-body); font-weight: 600; font-size: 13px; transition: all .15s ease; }
+      .aff-btn { display: inline-flex; align-items: center; gap: 8px; justify-content: center; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--kygo-green-light); background: rgba(34,197,94,0.06); color: #166534; font-family: var(--font-body); font-weight: 600; font-size: 13px; transition: all .15s ease; }
       .aff-btn:hover { border-color: var(--kygo-green); background: rgba(34,197,94,0.1); }
       .aff-btn img { width: 18px; height: 18px; border-radius: 4px; background: #fff; padding: 2px; object-fit: contain; }
       .aff-btn .ico { width: 13px; height: 13px; }
@@ -1996,15 +1996,15 @@ class KygoSmartRingComparison extends HTMLElement {
       .calc-block .label { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg-1); }
       .calc-block .label img { width: 22px; height: 22px; border-radius: 5px; background: #fff; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); object-fit: contain; }
       .seg { display: flex; gap: 4px; background: var(--bg-raised); padding: 4px; border-radius: 10px; }
-      .seg button { flex: 1; font-family: var(--font-body); font-size: 12px; font-weight: 600; padding: 9px 10px; border-radius: 8px; border: 0; background: transparent; color: var(--fg-2); cursor: pointer; transition: all .15s; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.2; }
-      .seg button .px { font-size: 10px; color: var(--fg-3); font-weight: 500; }
+      .seg button { flex: 1; font-family: var(--font-body); font-size: 12px; font-weight: 600; padding: 9px 10px; border-radius: 12px; border: 0; background: transparent; color: var(--fg-2); cursor: pointer; transition: all .15s; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.2; }
+      .seg button .px { font-size: 10px; color: #475569; font-weight: 500; }
       .seg button.active { background: #fff; color: var(--fg-1); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-      .seg button.active .px { color: var(--kygo-green-dark); }
+      .seg button.active .px { color: #15803D; }
       .calc-slider { display: flex; align-items: center; gap: 14px; }
       .calc-slider input[type=range] { flex: 1; accent-color: var(--kygo-green); }
       .calc-slider .yrs { font-family: var(--font-display); font-weight: 700; font-size: 22px; min-width: 80px; text-align: right; }
-      .calc-slider .yrs span { color: var(--fg-3); font-size: 13px; font-weight: 500; }
-      .calc-foot { margin: 0; color: var(--fg-3); font-size: 12px; line-height: 1.5; }
+      .calc-slider .yrs span { color: #475569; font-size: 13px; font-weight: 500; }
+      .calc-foot { margin: 0; color: #475569; font-size: 12px; line-height: 1.5; }
 
       .calc-result { background: var(--kygo-dark); color: #fff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden; }
       @media (min-width: 720px) { .calc-result { padding: 28px; } }
@@ -2025,18 +2025,18 @@ class KygoSmartRingComparison extends HTMLElement {
       /* Validation cards */
       .valid-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
       @media (min-width: 720px) { .valid-grid { grid-template-columns: 1fr 1fr; } }
-      .valid-card { display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-md); }
+      .valid-card { display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-md); }
       .valid-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
       .valid-ico { width: 44px; height: 44px; border-radius: 11px; background: #fff; border: 1.5px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
       .valid-ico img { width: 28px; height: 28px; object-fit: contain; }
       .valid-head h3 { font-family: var(--font-display); font-weight: 600; font-size: 19px; margin: 0; color: var(--fg-1); }
       .valid-card p { font-size: 14px; line-height: 1.6; color: var(--fg-2); margin: 0 0 14px; }
-      .valid-tag { align-self: flex-start; margin-top: auto; font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--kygo-green-dark); background: var(--kygo-green-light); padding: 6px 12px; border-radius: 999px; }
-      .valid-note { margin: 20px 0 0; font-size: 13px; line-height: 1.6; color: var(--fg-3); max-width: 90ch; }
+      .valid-tag { align-self: flex-start; margin-top: auto; font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #15803D; background: var(--kygo-green-light); padding: 6px 12px; border-radius: 999px; }
+      .valid-note { margin: 20px 0 0; font-size: 13px; line-height: 1.6; color: #475569; max-width: 90ch; }
 
       /* Kygo CTA */
       .kygo-cta-card { background: var(--kygo-dark); border-radius: 20px; padding: 40px 24px; position: relative; overflow: hidden; color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; }
-      @media (min-width: 720px) { .kygo-cta-card { padding: 56px 40px; border-radius: 24px; } }
+      @media (min-width: 720px) { .kygo-cta-card { padding: 56px 40px; border-radius: 20px; } }
       .kygo-cta-card::before { content: ''; position: absolute; top: -160px; right: -160px; width: 520px; height: 520px; background: radial-gradient(closest-side, rgba(34,197,94,0.30), transparent); pointer-events: none; }
       .kygo-cta-card::after { content: ''; position: absolute; bottom: -180px; left: -180px; width: 480px; height: 480px; background: radial-gradient(closest-side, rgba(34,197,94,0.12), transparent); pointer-events: none; }
       .kygo-cta-card .cta-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.16); color: #6EE7A0; padding: 6px 14px; border-radius: 999px; font-family: var(--font-display); font-size: 12px; font-weight: 600; border: 1px solid rgba(34,197,94,0.25); }
@@ -2050,7 +2050,7 @@ class KygoSmartRingComparison extends HTMLElement {
       .kygo-cta-card .cta-works { position: relative; margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: rgba(255,255,255,0.6); font-size: 13px; }
       .kygo-cta-card .cta-badges { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
       @media (max-width: 560px) { .kygo-cta-card .cta-badges { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; } }
-      .kygo-cta-card .cta-badges img { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); padding: 4px; object-fit: contain; }
+      .kygo-cta-card .cta-badges img { width: 32px; height: 32px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); padding: 4px; object-fit: contain; }
 
       /* Sources */
       /* Sources · Kygo standard module */
@@ -2060,18 +2060,18 @@ class KygoSmartRingComparison extends HTMLElement {
       .src { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
       a.src:hover { border-color: var(--kygo-green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src--nolink { background: var(--bg-surface); border-style: dashed; }
-      .src-tag { align-self: flex-start; font-family: var(--font-display); font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--kygo-green-dark); }
-      .src--nolink .src-tag { color: var(--fg-3); }
+      .src-tag { align-self: flex-start; font-family: var(--font-display); font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #15803D; }
+      .src--nolink .src-tag { color: #475569; }
       .src-title { font-family: var(--font-display); font-weight: 600; font-size: 13.5px; color: var(--fg-1); line-height: 1.3; overflow-wrap: anywhere; }
-      a.src:hover .src-title { color: var(--kygo-green-dark); }
-      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--fg-3); line-height: 1.35; overflow-wrap: anywhere; }
-      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: var(--kygo-green-dark); }
+      a.src:hover .src-title { color: #15803D; }
+      .src-cite { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: #475569; line-height: 1.35; overflow-wrap: anywhere; }
+      .src-go { display: inline-flex; align-self: center; flex-shrink: 0; color: #15803D; }
       .src-go svg { width: 12px; height: 12px; transition: transform .15s; }
       a.src:hover .src-go svg { transform: translate(1px,-1px); }
       .sources.src-extra { margin-top: 8px; }
       .sources.src-extra[hidden] { display: none; }
       .src-toggle-wrap { text-align: center; margin-top: 16px; }
-      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: #fff; color: var(--kygo-green-dark); font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+      .src-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: #fff; color: #15803D; font-family: var(--font-display); font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
       .src-toggle:hover { border-color: var(--kygo-green); box-shadow: 0 4px 14px rgba(15,23,42,.08); }
       .src-toggle svg { width: 14px; height: 14px; transition: transform .2s; }
       .src-toggle.open svg { transform: rotate(90deg); }
@@ -2082,7 +2082,7 @@ class KygoSmartRingComparison extends HTMLElement {
       .faq details[open] { border-color: var(--kygo-green); }
       .faq summary { list-style: none; padding: 16px 0; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg-1); display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 14px; }
       .faq summary::-webkit-details-marker { display: none; }
-      .faq summary::after { content: '+'; color: var(--kygo-green-dark); font-weight: 600; font-size: 22px; transition: transform .2s; line-height: 1; }
+      .faq summary::after { content: '+'; color: #15803D; font-weight: 600; font-size: 22px; transition: transform .2s; line-height: 1; }
       .faq details[open] summary::after { content: '\\2212'; }
       .faq .body { padding: 0 0 16px; color: var(--fg-2); font-size: 14px; line-height: 1.65; }
 
@@ -2090,13 +2090,13 @@ class KygoSmartRingComparison extends HTMLElement {
       /* Footer */
       .tool-footer { padding: 56px 20px 40px; background: #fff; color: var(--fg-2); border-top: 1px solid var(--border-subtle); }
       .tool-footer .container { max-width: 720px; margin: 0 auto; text-align: center; }
-      .footer-disclaimer { font-size: 12px; color: var(--fg-3); line-height: 1.6; max-width: 640px; margin: 0 auto 14px; }
-      .footer-copyright { font-size: 12px; color: var(--fg-3); margin: 4px 0; }
+      .footer-disclaimer { font-size: 12px; color: #475569; line-height: 1.6; max-width: 640px; margin: 0 auto 14px; }
+      .footer-copyright { font-size: 12px; color: #475569; margin: 4px 0; }
       .footer-affiliate { font-style: italic; }
 
 
       /* Hero visual footnote */
-      .hero-vis-foot { margin: 12px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--fg-3); }
+      .hero-vis-foot { margin: 12px 0 0; font-size: 11.5px; line-height: 1.45; color: #475569; }
       /* Hero bars in HTML, so the labels stay at their real size on a phone */
       .hv-bars { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
       .hv-bar { display: grid; grid-template-columns: 76px minmax(0,1fr) 26px; align-items: center; gap: 10px; }
@@ -2111,23 +2111,23 @@ class KygoSmartRingComparison extends HTMLElement {
 
       /* Ring finder */
       .finder { display: flex; flex-direction: column; gap: 20px; }
-      .finder-controls { background: var(--bg-raised); border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 18px; }
+      .finder-controls { background: var(--bg-raised); border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 18px; }
       @media (min-width: 720px) { .finder-controls { padding: 22px; } }
       .finder-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
       .finder-label { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg-1); }
-      .finder-state { font-size: 12.5px; color: var(--fg-3); font-weight: 500; }
-      .finder-clear { border: 0; background: none; padding: 0; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--kygo-green-dark); cursor: pointer; text-decoration: underline; }
+      .finder-state { font-size: 12.5px; color: #475569; font-weight: 500; }
+      .finder-clear { border: 0; background: none; padding: 0; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: #15803D; cursor: pointer; text-decoration: underline; }
       /* One column on a phone, two on a small tablet, four on desktop */
       .fchips { display: grid; grid-template-columns: 1fr; gap: 8px; }
       @media (min-width: 560px) { .fchips { grid-template-columns: repeat(2, 1fr); } }
       @media (min-width: 900px) { .fchips { grid-template-columns: repeat(4, 1fr); } }
       .fchip { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 11px 14px; text-align: left; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: #fff; color: var(--fg-2); font-family: var(--font-body); font-weight: 600; font-size: 13px; cursor: pointer; transition: all .15s ease; }
-      .fchip .ico { flex: none; width: 15px; height: 15px; color: var(--fg-3); }
+      .fchip .ico { flex: none; width: 15px; height: 15px; color: #475569; }
       .fchip span { min-width: 0; }
       .fchip:hover { border-color: var(--kygo-green); }
       .fchip.on { background: var(--kygo-dark); border-color: var(--kygo-dark); color: #fff; }
-      .fchip.on .ico { color: var(--kygo-green); }
-      .finder-note { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--fg-3); max-width: 100ch; }
+      .fchip.on .ico { color: #15803D; }
+      .finder-note { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: #475569; max-width: 100ch; }
 
       .fr-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 720px) {
@@ -2136,34 +2136,34 @@ class KygoSmartRingComparison extends HTMLElement {
         .fr-grid-2 { grid-template-columns: repeat(2, 1fr); }
       }
       .fr-note { margin: 0 0 2px; font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--fg-2); }
-      .fr-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-md); }
+      .fr-card { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-md); }
       .fr-card.fr-win { border-color: var(--kygo-green); box-shadow: 0 8px 24px rgba(34,197,94,0.16); }
-      .fr-rank { align-self: flex-start; font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--fg-3); background: var(--bg-raised); padding: 5px 11px; border-radius: 999px; }
-      .fr-card.fr-win .fr-rank { color: var(--kygo-green-dark); background: var(--kygo-green-light); }
+      .fr-rank { align-self: flex-start; font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #475569; background: var(--bg-raised); padding: 5px 11px; border-radius: 999px; }
+      .fr-card.fr-win .fr-rank { color: #15803D; background: var(--kygo-green-light); }
       .fr-head { display: flex; align-items: center; gap: 11px; }
       .fr-logo { width: 40px; height: 40px; border-radius: 10px; background: #fff; border: 1.5px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; flex: none; }
       .fr-logo img { width: 26px; height: 26px; object-fit: contain; }
       .fr-head h3 { font-family: var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.2; margin: 0; color: var(--fg-1); }
-      .fr-brand { font-size: 12px; color: var(--fg-3); }
-      .fr-value { font-family: var(--font-display); font-weight: 700; font-size: clamp(17px, 2.1vw, 21px); line-height: 1.2; color: var(--kygo-green-dark); }
+      .fr-brand { font-size: 12px; color: #475569; }
+      .fr-value { font-family: var(--font-display); font-weight: 700; font-size: clamp(17px, 2.1vw, 21px); line-height: 1.2; color: #15803D; }
       .fr-why { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--fg-2); }
 
       .fr-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
       .fr-price { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--fg-1); }
-      .fr-buy { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--kygo-green-dark); }
+      .fr-buy { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: #15803D; }
       .fr-buy .ico { width: 13px; height: 13px; transition: transform .15s; }
       .fr-buy:hover .ico { transform: translateX(2px); }
 
       .fr-empty { display: flex; align-items: center; gap: 12px; background: #fff; border: 1.5px solid var(--kygo-green-light); border-radius: 14px; padding: 14px 16px; }
-      .fr-empty-ico { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--kygo-green-light); color: var(--kygo-green-dark); display: flex; align-items: center; justify-content: center; }
+      .fr-empty-ico { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--kygo-green-light); color: #15803D; display: flex; align-items: center; justify-content: center; }
       .fr-empty-ico .ico { width: 16px; height: 16px; }
       .fr-empty p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg-2); }
       .fr-empty strong { color: var(--fg-1); font-weight: 600; }
-      .fr-rest { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 6px 18px 14px; box-shadow: var(--shadow-md); }
-      .fr-rest-head { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--fg-3); padding: 14px 0 10px; }
+      .fr-rest { background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 6px 18px 14px; box-shadow: var(--shadow-md); }
+      .fr-rest-head { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #475569; padding: 14px 0 10px; }
       .fr-row { display: grid; grid-template-columns: 30px 26px minmax(0,1fr); align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border-subtle); }
       @media (min-width: 560px) { .fr-row { grid-template-columns: 30px 26px minmax(0,1fr) auto; } }
-      .fr-row-rank { font-family: var(--font-numeric); font-size: 12px; font-weight: 600; color: var(--fg-3); }
+      .fr-row-rank { font-family: var(--font-numeric); font-size: 12px; font-weight: 600; color: #475569; }
       .fr-row-logo { height: 22px; display: flex; align-items: center; justify-content: center; }
       .fr-row-logo img { width: 22px; height: 22px; object-fit: contain; display: block; }
       .fr-row-name { font-size: 13.5px; font-weight: 600; color: var(--fg-1); overflow-wrap: anywhere; }
@@ -2176,10 +2176,10 @@ class KygoSmartRingComparison extends HTMLElement {
       .fr-row-plain .fr-buy { justify-content: flex-end; }
 
       /* Spec-table model picker */
-      .modelpick-wrap { background: var(--bg-raised); border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+      .modelpick-wrap { background: var(--bg-raised); border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 16px; margin-bottom: 16px; }
       .modelpick-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
       .modelpick-label { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg-1); }
-      .modelpick-count { font-size: 12.5px; color: var(--fg-3); font-weight: 500; }
+      .modelpick-count { font-size: 12.5px; color: #475569; font-weight: 500; }
       .modelpick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
       @media (min-width: 560px) { .modelpick { grid-template-columns: repeat(3, 1fr); } }
       @media (min-width: 880px) { .modelpick { grid-template-columns: repeat(5, 1fr); } }
@@ -2191,8 +2191,8 @@ class KygoSmartRingComparison extends HTMLElement {
       .mp-logo { height: 24px; display: flex; align-items: center; justify-content: center; }
       .mp-logo img { width: 24px; height: 24px; object-fit: contain; display: block; }
       .mp-name { font-family: var(--font-display); font-weight: 600; font-size: 12px; line-height: 1.25; color: var(--fg-1); }
-      .mp-tile.on .mp-name { color: var(--kygo-green-dark); }
-      .mp-price { font-family: var(--font-numeric); font-size: 11px; font-weight: 600; color: var(--fg-3); }
+      .mp-tile.on .mp-name { color: #166534; }
+      .mp-price { font-family: var(--font-numeric); font-size: 11px; font-weight: 600; color: #475569; }
 
       /* Calculator: a wrapping segmented control for nine models, plus the
          PowerPlugs toggle */
@@ -2211,13 +2211,13 @@ class KygoSmartRingComparison extends HTMLElement {
       /* Before-you-buy caveats */
       .caveats { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 880px) { .caveats { grid-template-columns: 1fr 1fr; } }
-      .caveat { display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-md); }
+      .caveat { display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--border-subtle); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-md); }
       .caveat-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
-      .caveat-ico { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--kygo-green-light); color: var(--kygo-green-dark); display: flex; align-items: center; justify-content: center; }
+      .caveat-ico { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--kygo-green-light); color: #15803D; display: flex; align-items: center; justify-content: center; }
       .caveat-ico .ico { width: 16px; height: 16px; }
       .caveat-head h3 { font-family: var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.25; margin: 0; color: var(--fg-1); }
       .caveat p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--fg-2); }
-      .caveat-src { margin-top: auto; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: var(--fg-3); padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+      .caveat-src { margin-top: auto; font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.3px; color: #475569; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
 
 
     `;
