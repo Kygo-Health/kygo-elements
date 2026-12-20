@@ -80,7 +80,7 @@ function kygoWelcomeDemo(root){
   var start=performance.now(),visible=true,raf=0;
   var FH=26,TH=44,KB=156,AH=16,SCROLL=57,SH=512;
   function frame(now){
-    var el=now-start,t=reduce?2400:el%12000;
+    var el=now-start,t=reduce?2400:(el<1000?6800:(el-1000+6800)%12000);
     remeasure();
     var help=bt(t,T.toHelping,T.insightReset);op('help',help);op('hurt',1-help);
     var hb=bt(t,T.hurtBars,T.insightReset),gb=bt(t,T.helpBars,T.insightReset);
