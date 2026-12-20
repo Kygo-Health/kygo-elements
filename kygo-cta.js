@@ -581,11 +581,11 @@ class KygoCta extends HTMLElement {
     const themeName = String(this._getSetting('theme', 'light')).toLowerCase();
     const theme = ['dark', 'green'].indexOf(themeName) > -1 ? themeName : 'light';
     const palette = {
-      light: { hook: 'var(--gray-600)', note: 'var(--gray-400)', outline: 'var(--green-dark)',
-               pBg: 'var(--green)', pFg: '#fff', pShadow: '0 8px 20px rgba(34,197,94,.25)', pHover: 'var(--green-dark)',
+      light: { hook: 'var(--gray-600)', note: 'var(--gray-600)', outline: 'var(--green-dark)',
+               pBg: 'var(--green)', pFg: '#0F172A', pShadow: '0 8px 20px rgba(34,197,94,.25)', pHover: 'var(--green-dark)',
                sBg: '#fff', sFg: 'var(--dark)', sBorder: '#E2E8F0', sHoverFg: 'var(--green-dark)', sHoverBorder: 'var(--green)' },
       dark:  { hook: 'rgba(255,255,255,.72)', note: 'rgba(255,255,255,.72)', outline: '#fff',
-               pBg: 'var(--green)', pFg: '#fff', pShadow: '0 8px 20px rgba(34,197,94,.25)', pHover: 'var(--green-dark)',
+               pBg: 'var(--green)', pFg: '#0F172A', pShadow: '0 8px 20px rgba(34,197,94,.25)', pHover: 'var(--green-dark)',
                sBg: 'rgba(255,255,255,.08)', sFg: '#fff', sBorder: 'rgba(255,255,255,.22)', sHoverFg: '#fff', sHoverBorder: 'var(--green)' },
       green: { hook: 'rgba(255,255,255,.9)', note: 'rgba(255,255,255,.9)', outline: '#fff',
                pBg: '#fff', pFg: 'var(--green-dark)', pShadow: '0 8px 20px rgba(15,23,42,.14)', pHover: '#F0FDF4',
@@ -645,9 +645,9 @@ class KygoCta extends HTMLElement {
 
     this.shadowRoot.innerHTML = `
       <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        :host{--green:#22C55E;--green-dark:#16A34A;--dark:#1E293B;--gray-600:#475569;--gray-400:#94A3B8;display:block;min-width:0;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6}
+        :host{--green:#22C55E;--green-dark:#16A34A;--dark:#0F172A;--gray-600:#475569;--gray-400:#94A3B8;display:block;min-width:0;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6}
         .cta{display:flex;flex-direction:column;gap:14px;align-items:${align === 'left' ? 'flex-start' : 'center'};text-align:${align};width:100%;max-width:720px;margin:0 auto}
         .hook{font-size:clamp(14px,1.7vw,16px);line-height:1.55;max-width:56ch;color:${palette.hook}}
         .btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:${align === 'left' ? 'flex-start' : 'center'};width:100%;max-width:100%;min-width:0}
@@ -694,7 +694,7 @@ class KygoCta extends HTMLElement {
         .cta{gap:0;width:auto;max-width:none;margin:0}
         .btns{flex-wrap:nowrap;gap:8px;width:auto}
         .alts{flex-wrap:nowrap;gap:8px}
-        .btn{padding:8px 12px;border-radius:8px;font-size:13px;gap:6px;line-height:1}
+        .btn{padding:8px 12px;border-radius:12px;font-size:13px;gap:6px;line-height:1}
         .btn svg{width:15px;height:15px}
         .btn.primary{box-shadow:none}
         .btn.primary:hover,.btn.secondary:hover{transform:none}

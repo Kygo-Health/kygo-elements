@@ -86,10 +86,10 @@ class KygoHeroSection extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = `
       <style>
-        :host{--dark:#1E293B;--navy:#0F172A;--light:#F8FAFC;--green:#22C55E;--green-dark:#16A34A;--green-glow:rgba(34,197,94,0.12);--gray-400:#94A3B8;--gray-500:#64748B;--gray-600:#475569;--border:#E2E8F0;--red:#EF4444;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:var(--dark);line-height:1.6;-webkit-font-smoothing:antialiased}
+        :host{--dark:#0F172A;--navy:#0F172A;--light:#F8FAFC;--green:#22C55E;--green-dark:#16A34A;--green-glow:rgba(34,197,94,0.12);--gray-400:#94A3B8;--green-text:#15803D;--gray-500:#64748B;--gray-600:#475569;--border:#E2E8F0;--red:#EF4444;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;background:#F1F5F9;color:var(--dark);line-height:1.6;-webkit-font-smoothing:antialiased}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
-        .hero{position:relative;padding:clamp(48px,6vw,84px) 20px clamp(52px,6vw,80px);background:#fff;border-bottom:1px solid #F1F5F9;overflow:hidden}
+        .hero{position:relative;padding:clamp(48px,6vw,84px) 20px clamp(52px,6vw,80px);background:#F1F5F9;border-bottom:1px solid #E2E8F0;overflow:hidden}
         .hero-glow{position:absolute;top:-160px;right:-80px;width:640px;height:640px;max-width:120vw;background:radial-gradient(circle,var(--green-glow) 0%,transparent 62%);pointer-events:none}
         .container{max-width:1180px;margin:0 auto;position:relative}
         .hero-row{display:flex;flex-wrap:wrap;gap:clamp(40px,5vw,64px);align-items:center}
@@ -97,17 +97,17 @@ class KygoHeroSection extends HTMLElement {
         /* ---- Left column (copy) ---- */
         .hero-copy{flex:1 1 420px;min-width:0}
         .hero-copy h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,52px);line-height:1.05;letter-spacing:-0.03em;margin-bottom:20px;color:var(--dark);animation:hiwUp .6s ease-out .06s both}
-        .hero-copy h1 .highlight{color:var(--green)}
+        .hero-copy h1 .highlight{color:var(--green-dark)}
         .hero-subheadline{font-size:clamp(16px,2.2vw,19px);color:var(--gray-600);max-width:440px;margin-bottom:30px;line-height:1.6;animation:hiwUp .6s ease-out .12s both}
         .cta-group-top{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;animation:hiwUp .6s ease-out .18s both}
-        .cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--green);color:#fff;font-weight:600;font-size:16px;padding:15px 26px;border-radius:12px;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -8px rgba(34,197,94,0.5);transition:transform .2s,background .2s;border:none;cursor:pointer}
+        .cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--green);color:#0F172A;font-weight:600;font-size:16px;padding:15px 26px;border-radius:12px;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -8px rgba(34,197,94,0.5);transition:transform .2s,background .2s;border:none;cursor:pointer}
         .cta-primary:hover{transform:translateY(-2px);background:var(--green-dark)}
         .cta-primary svg{width:20px;height:20px;flex-shrink:0}
         .cta-android{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--dark);color:#fff;font-weight:600;font-size:16px;padding:15px 26px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:transform .2s,background .2s;border:none;cursor:pointer}
         .cta-android:hover{transform:translateY(-2px);background:var(--navy)}
         .cta-android svg{width:20px;height:20px;flex-shrink:0}
-        .risk-reversal{font-size:14px;color:var(--gray-400);font-weight:500;margin-bottom:14px;animation:hiwUp .6s ease-out .24s both}
-        .cta-secondary{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--green-dark);text-decoration:none;cursor:pointer;background:none;border:none;transition:gap .2s ease,color .2s ease;animation:hiwUp .6s ease-out .3s both}
+        .risk-reversal{font-size:14px;color:var(--gray-600);font-weight:500;margin-bottom:14px;animation:hiwUp .6s ease-out .24s both}
+        .cta-secondary{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--green-text);text-decoration:none;cursor:pointer;background:none;border:none;transition:gap .2s ease,color .2s ease;animation:hiwUp .6s ease-out .3s both}
         .cta-secondary:hover{color:#15803d;gap:12px}
         .cta-secondary svg{width:16px;height:16px;flex-shrink:0}
 
@@ -116,14 +116,14 @@ class KygoHeroSection extends HTMLElement {
         .phone-wrap{position:relative;width:300px;max-width:82vw}
         .phone-float{position:relative;animation:hiwFloat 6s ease-in-out infinite}
         .phone-bezel{position:relative;background:var(--navy);border-radius:44px;padding:11px;box-shadow:0 44px 84px -34px rgba(15,23,42,.6),0 0 0 1px rgba(255,255,255,.06) inset}
-        .phone-screen{position:relative;background:#F5F7FA;border-radius:34px;overflow:hidden;height:604px}
+        .phone-screen{position:relative;background:#F1F5F9;border-radius:34px;overflow:hidden;height:604px}
         .phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:9;width:104px;height:26px;background:var(--navy);border-radius:99px}
         .swap-track{position:absolute;top:0;left:0;right:0;height:1208px;animation:hiwSwap 15s ease-in-out infinite}
-        .app-screen{height:604px;position:relative;background:#F5F7FA}
+        .app-screen{height:604px;position:relative;background:#F1F5F9}
         .sg{font-family:'Space Grotesk',sans-serif}
 
         /* Screen A */
-        .a-topbar{background:#F5F7FA;padding:44px 13px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+        .a-topbar{background:#F1F5F9;padding:44px 13px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
         .a-pill{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--border);background:#fff;border-radius:11px;padding:7px 11px;font-weight:700;font-size:13px;color:var(--navy);white-space:nowrap}
         .a-pill-time{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--border);background:#fff;border-radius:11px;padding:7px 10px;font-weight:600;font-size:12px;color:var(--gray-600);white-space:nowrap}
         .a-add{width:30px;height:30px;flex-shrink:0;border:1.5px solid var(--border);background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center}
@@ -132,7 +132,7 @@ class KygoHeroSection extends HTMLElement {
         .a-advlabel img{width:16px;height:16px;object-fit:contain}
         .a-advlabel span{font-size:11px;font-weight:600;color:var(--gray-500)}
         .a-bub-ai{align-self:flex-start;max-width:82%;background:#fff;border-radius:15px 15px 15px 5px;padding:9px 14px;font-weight:600;font-size:13px;color:var(--navy);box-shadow:0 3px 10px rgba(15,23,42,.06)}
-        .a-bub-user{align-self:flex-end;max-width:82%;background:var(--green);color:#fff;border-radius:15px 15px 5px 15px;padding:9px 14px;font-size:12.5px;font-weight:500;box-shadow:0 6px 14px -6px rgba(34,197,94,.6);opacity:0;animation:hiwUserBub 15s ease-in-out infinite}
+        .a-bub-user{align-self:flex-end;max-width:82%;background:var(--green);color:#0F172A;border-radius:15px 15px 5px 15px;padding:9px 14px;font-size:12.5px;font-weight:500;box-shadow:0 6px 14px -6px rgba(34,197,94,.6);opacity:0;animation:hiwUserBub 15s ease-in-out infinite}
         .a-logged{align-self:flex-start;display:flex;align-items:center;gap:6px;opacity:0;animation:hiwAdv 15s ease-in-out infinite}
         .a-logged img{width:15px;height:15px;object-fit:contain}
         .a-logged span{font-size:11px;font-weight:700;color:var(--green-dark)}
@@ -151,7 +151,7 @@ class KygoHeroSection extends HTMLElement {
         .a-total-val{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:var(--navy)}
         .a-total-val small{font-size:9px;color:var(--gray-400);font-weight:600}
         .a-bookmark{width:32px;height:32px;border-radius:9px;background:#F1F5F9;display:flex;align-items:center;justify-content:center}
-        .a-logbtn{position:relative;background:var(--green);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;padding:10px 16px;border-radius:10px;animation:hiwLift 15s ease-in-out infinite}
+        .a-logbtn{position:relative;background:var(--green);color:#0F172A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;padding:10px 16px;border-radius:10px;animation:hiwLift 15s ease-in-out infinite}
         .a-ripple{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:99px;background:rgba(255,255,255,.5);animation:hiwTap 15s ease-in-out infinite}
         .a-dock{position:absolute;left:0;right:0;bottom:0;background:rgba(248,250,252,.97);border-top:1px solid #EEF2F6;padding:9px 12px 12px;display:flex;flex-direction:column;gap:8px}
         .a-dockrow{display:flex;align-items:center;gap:8px}
@@ -166,11 +166,11 @@ class KygoHeroSection extends HTMLElement {
         .a-tool{width:30px;height:30px;border:1px solid var(--border);border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center}
 
         /* Screen B */
-        .b-screen{height:604px;position:relative;background:#F5F7FA;display:flex;flex-direction:column}
+        .b-screen{height:604px;position:relative;background:#F1F5F9;display:flex;flex-direction:column}
         .b-head{background:#fff;padding:42px 15px 10px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex-shrink:0}
         .b-head > svg{justify-self:start}
         .b-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--navy);text-align:center}
-        .b-day{justify-self:end;background:var(--green);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+        .b-day{justify-self:end;background:var(--green);color:#0F172A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;padding:5px 10px;border-radius:999px;white-space:nowrap}
         .b-tabs{background:#fff;display:flex;justify-content:center;gap:18px;padding:0 15px;border-bottom:1px solid #F1F5F9;flex-shrink:0}
         .b-tab{padding:8px 0 10px;border-bottom:2px solid transparent;font-weight:700;font-size:11px}
         .b-tab.help{animation:hiwTabHelp 15s ease-in-out infinite}
@@ -192,7 +192,7 @@ class KygoHeroSection extends HTMLElement {
         .b-pill-neg{font-size:11px;font-weight:700;color:var(--red);background:#FEF2F2;padding:4px 9px;border-radius:999px}
         .b-pill-pos{font-size:11px;font-weight:700;color:var(--green-dark);background:#ECFDF5;padding:4px 9px;border-radius:999px}
         .b-detdesc{font-size:11.5px;color:var(--gray-600);line-height:1.5;margin-bottom:12px}
-        .b-bars{background:#F5F7FA;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:9px}
+        .b-bars{background:#F1F5F9;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:9px}
         .b-barrow{display:flex;align-items:center;gap:8px}
         .b-barlbl{font-size:10px;color:var(--gray-500);width:64px;flex-shrink:0}
         .b-track{flex:1;height:7px;background:var(--border);border-radius:99px;overflow:hidden}
@@ -216,7 +216,7 @@ class KygoHeroSection extends HTMLElement {
         .hero-badge-icon img{width:22px;height:22px;object-fit:contain}
         .hero-badge-icon.rounded img{border-radius:5px}
         .hero-badge-label{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--navy);white-space:nowrap}
-        .patent-notice{position:relative;z-index:40;margin-top:40px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gray-400);font-weight:600;text-align:center;animation:hiwUp .6s ease-out .5s both}
+        .patent-notice{position:relative;z-index:40;margin-top:40px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gray-600);font-weight:600;text-align:center;animation:hiwUp .6s ease-out .5s both}
         .hero-demo .cta-secondary{margin-top:18px}
 
         /* ---- Keyframes ---- */
@@ -309,10 +309,10 @@ class KygoHeroSection extends HTMLElement {
                             <span class="a-add"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" style="width:15px;height:15px"><path d="M12 5v14M5 12h14"/></svg></span>
                           </div>
                           <div class="a-chat">
-                            <span class="a-advlabel"><img src="https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png" alt="Kygo"><span>Kygo Advisor</span></span>
+                            <span class="a-advlabel"><img src="https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png" alt="Kygo"><span>Kygo Advisor</span></span>
                             <span class="a-bub-ai">Morning! What are we logging?</span>
                             <span class="a-bub-user">Oatmeal, banana &amp; coffee</span>
-                            <span class="a-logged"><img src="https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png" alt="Kygo"><span>Logged 3 items · 268 kcal</span></span>
+                            <span class="a-logged"><img src="https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png" alt="Kygo"><span>Logged 3 items · 268 kcal</span></span>
                             <div class="a-row r1">
                               <span class="a-tile">☕</span>
                               <span class="a-rowmid"><span class="a-rowname">Coffee</span><span class="a-rowmeta">1 cup · 95mg caffeine</span></span>
@@ -493,9 +493,9 @@ class KygoSocialProofSection extends HTMLElement {
     const stat3Label = this._getSetting('stat3-label', 'Setup Time');
     this.shadowRoot.innerHTML = `
       <style>
-        :host{--dark:#1E293B;--green:#22C55E;--gray-400:#94A3B8;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+        :host{--dark:#0F172A;--green:#22C55E;--gray-600:#475569;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        .social-proof{background:var(--dark);padding:24px 0}
+        .social-proof{background:#fff;border-bottom:1px solid #E2E8F0;padding:24px 0}
         .container{max-width:1200px;margin:0 auto;padding:0 20px}
         .social-proof-inner{display:flex;flex-direction:column;align-items:center;gap:20px}
         .stats-bar{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
@@ -504,13 +504,13 @@ class KygoSocialProofSection extends HTMLElement {
         .stat-item:nth-child(2){animation-delay:0.2s}
         .stat-item:nth-child(3){animation-delay:0.3s}
         @keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-        .stat-number{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:22px;font-weight:700;color:var(--green);line-height:1.2}
-        .stat-label{font-size:11px;color:var(--gray-400);margin-top:2px;line-height:1.3}
+        .stat-number{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:22px;font-weight:700;color:#15803D;line-height:1.2}
+        .stat-label{font-size:11px;color:var(--gray-600);margin-top:2px;line-height:1.3}
         .device-logos{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeInUp 0.5s ease-out 0.4s forwards}
-        .device-logos-label{color:var(--gray-400);font-size:11px}
-        .device-logo-item{width:32px;height:32px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;cursor:pointer;overflow:hidden}
-        .device-logo-item:hover{background:rgba(255,255,255,0.15);transform:scale(1.08)}
-        .device-logo-item img{width:20px;height:20px;object-fit:contain;border-radius:4px;opacity:0.7;transition:opacity 0.2s}
+        .device-logos-label{color:var(--gray-600);font-size:11px}
+        .device-logo-item{width:32px;height:32px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;cursor:pointer;overflow:hidden}
+        .device-logo-item:hover{background:#fff;transform:scale(1.08)}
+        .device-logo-item img{width:20px;height:20px;object-fit:contain;border-radius:4px;opacity:1;transition:opacity 0.2s}
         .device-logo-item:hover img{opacity:1}
         /* Mobile: hide the "Works with" logo row so the band stays compact */
         @media(max-width:767px){.device-logos{display:none}}
@@ -628,7 +628,7 @@ class KygoProblemSection extends HTMLElement {
       "Stop cutting foods that don't affect you",
       'Photo, voice or chat, all under 10 seconds a meal'
     ];
-    const xIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    const xIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
     const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
     // Row/badge stagger: old-way rows start at 0.24s, Kygo-way rows at 0.32s; +70ms per index; badge lands +80ms behind its row.
     const rows = (items, baseDelay, iconHtml) => items.map((text, i) => {
@@ -642,30 +642,30 @@ class KygoProblemSection extends HTMLElement {
     }).join('');
     this.shadowRoot.innerHTML = `
       <style>
-        :host{--dark:#1E293B;--navy:#0F172A;--green:#22C55E;--green-dark:#16A34A;--slate-600:#475569;--slate-500:#64748B;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-400:#94A3B8;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+        :host{--dark:#0F172A;--navy:#0F172A;--green:#22C55E;--green-dark:#16A34A;--slate-600:#475569;--slate-500:#64748B;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-400:#94A3B8;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         h2{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:700;line-height:1.08}
-        .why-section{padding:clamp(56px,7vw,92px) 20px;background:#fff;border-bottom:1px solid #F1F5F9}
+        .why-section{padding:clamp(56px,7vw,92px) 20px;background:#F1F5F9}
         .container{max-width:1180px;margin:0 auto}
         .why-header{text-align:center;max-width:660px;margin:0 auto 48px}
-        .why-eyebrow{font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green-dark);margin-bottom:12px}
+        .why-eyebrow{font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#15803D;margin-bottom:12px}
         .why-header h2{font-size:clamp(28px,3.8vw,40px);letter-spacing:-0.03em;color:var(--navy);margin-bottom:14px}
         .why-header p{font-size:clamp(16px,2.2vw,18px);color:var(--slate-600)}
         .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
-        .why-card{border-radius:18px;padding:30px 26px}
-        .why-card.old-way{background:var(--gray-100);border:1px solid var(--gray-200)}
+        .why-card{border-radius:20px;padding:30px 26px}
+        .why-card.old-way{background:#E9EEF4;border:1px solid #DCE3EB}
         .why-card.kygo-way{position:relative;background:#fff;border:2px solid var(--green);box-shadow:0 16px 40px -22px rgba(34,197,94,.4);transition:transform .25s ease-out,box-shadow .25s ease-out}
         .why-card-label{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
-        .why-card.old-way .why-card-label{color:var(--gray-400)}
-        .why-card.kygo-way .why-card-label{color:var(--green-dark)}
+        .why-card.old-way .why-card-label{color:var(--slate-600)}
+        .why-card.kygo-way .why-card-label{color:#15803D}
         .why-rows{display:flex;flex-direction:column;gap:14px}
         .why-row{display:flex;align-items:flex-start;gap:12px}
         .why-badge{width:24px;height:24px;flex-shrink:0;border-radius:99px;display:flex;align-items:center;justify-content:center}
         .why-badge svg{width:13px;height:13px}
-        .why-card.old-way .why-badge{background:var(--gray-200)}
+        .why-card.old-way .why-badge{background:#D5DDE7}
         .why-card.kygo-way .why-badge{background:rgba(34,197,94,.14)}
         .why-item-text{font-size:15.5px;font-weight:500}
-        .why-card.old-way .why-item-text{color:var(--slate-500)}
+        .why-card.old-way .why-item-text{color:var(--slate-600)}
         .why-card.kygo-way .why-item-text{color:var(--dark)}
 
         /* Entry animations — gated on .visible so they fire when the section scrolls into view */
@@ -751,21 +751,21 @@ class KygoInsightsSteps extends HTMLElement {
     const icons = this.getWearableIcons();
     this.shadowRoot.innerHTML = `
       <style>
-        :host{--dark:#0F172A;--green:#22C55E;--green-dark:#16A34A;--navy:#1E293B;--navy-deep:#0F172A;--canvas:#F8FAFC;--slate-100:#F1F5F9;--border:#E2E8F0;--body:#475569;--label:#64748B;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--dark);line-height:1.6;-webkit-font-smoothing:antialiased}
+        :host{--dark:#0F172A;--green:#22C55E;--green-dark:#16A34A;--navy:#0F172A;--navy-deep:#0F172A;--canvas:#F1F5F9;--slate-100:#F1F5F9;--border:#E2E8F0;--body:#475569;--label:#475569;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--dark);line-height:1.6;-webkit-font-smoothing:antialiased}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         @keyframes hiwUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
         @keyframes hiwPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
         .insights-section{padding:clamp(56px,7vw,92px) 20px;background:var(--canvas)}
         .container{max-width:1180px;margin:0 auto}
         .section-header{text-align:center;max-width:640px;margin:0 auto 48px}
-        .kicker{font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green-dark);margin-bottom:12px}
+        .kicker{font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#15803D;margin-bottom:12px}
         .section-header h2{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1.08;letter-spacing:-0.03em;color:var(--dark);margin-bottom:14px}
         .section-subtitle{font-size:clamp(16px,2.2vw,18px);color:var(--body)}
         .steps-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-        .step-card{position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:2px solid var(--border);border-radius:18px;padding:28px 24px;box-shadow:0 4px 12px rgba(15,23,42,.04);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+        .step-card{position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:2px solid var(--border);border-radius:20px;padding:28px 24px;box-shadow:0 4px 12px rgba(15,23,42,.04);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
         .step-card:hover{transform:translateY(-5px);border-color:var(--green);box-shadow:0 18px 40px -22px rgba(15,23,42,.4)}
-        .ghost-num{position:absolute;top:10px;right:18px;font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:700;font-size:66px;line-height:1;color:var(--slate-100);pointer-events:none;user-select:none}
-        .step-icon{position:relative;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#22C55E,#16A34A);display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 16px -8px rgba(34,197,94,.7)}
+        .ghost-num{position:absolute;top:10px;right:18px;font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:700;font-size:66px;line-height:1;color:#E2E8F0;pointer-events:none;user-select:none}
+        .step-icon{position:relative;width:46px;height:46px;border-radius:13px;background:#22C55E;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 16px -8px rgba(34,197,94,.7)}
         .step-icon svg{width:23px;height:23px}
         .step-card h3{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:700;font-size:21px;color:var(--dark);margin-bottom:8px;line-height:1.2}
         .step-card p{font-size:15px;color:var(--body);margin-bottom:20px}
@@ -797,10 +797,10 @@ class KygoInsightsSteps extends HTMLElement {
         .result-pill.good .arrow{color:var(--green-dark)}
         .result-pill.bad .arrow{color:#EF4444}
         .result-stat{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:11.5px;font-weight:700}
-        .result-pill.good .result-stat{color:var(--green-dark)}
-        .result-pill.bad .result-stat{color:#EF4444}
+        .result-pill.good .result-stat{color:#15803D}
+        .result-pill.bad .result-stat{color:#B91C1C}
         .steps-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
-        .cta-primary{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#fff;font-weight:600;font-size:16px;padding:15px 26px;border-radius:12px;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -8px rgba(34,197,94,.5);transition:transform .2s ease,background .2s ease,box-shadow .2s ease;cursor:pointer;border:none;font-family:inherit}
+        .cta-primary{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#0F172A;font-weight:600;font-size:16px;padding:15px 26px;border-radius:12px;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -8px rgba(34,197,94,.5);transition:transform .2s ease,background .2s ease,box-shadow .2s ease;cursor:pointer;border:none;font-family:inherit}
         .cta-primary:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(34,197,94,.6)}
         .cta-primary svg{width:20px;height:20px;flex-shrink:0}
         .cta-android{display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;font-weight:600;font-size:16px;padding:15px 26px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;cursor:pointer;border:none;font-family:inherit}
@@ -846,7 +846,7 @@ class KygoInsightsSteps extends HTMLElement {
           <div class="steps-container">
             <div class="step-card" data-step="1">
               <span class="ghost-num" aria-hidden="true">01</span>
-              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
               <h3>Log your food</h3>
               <p>Photo, voice, barcode, or text. Logging takes seconds and Kygo does the counting so you don't have to.</p>
               <div class="hfoot hfoot-methods">
@@ -870,7 +870,7 @@ class KygoInsightsSteps extends HTMLElement {
             </div>
             <div class="step-card" data-step="2">
               <span class="ghost-num" aria-hidden="true">02</span>
-              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5V12l1.6 1.2"/><path d="M8.6 6.6 8 3.4A1 1 0 0 1 9 2.2h6a1 1 0 0 1 1 1.2l-.6 3.2"/><path d="m8.6 17.4-.6 3.2a1 1 0 0 0 1 1.2h6a1 1 0 0 0 1-1.2l-.6-3.2"/></svg></span>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5V12l1.6 1.2"/><path d="M8.6 6.6 8 3.4A1 1 0 0 1 9 2.2h6a1 1 0 0 1 1 1.2l-.6 3.2"/><path d="m8.6 17.4-.6 3.2a1 1 0 0 0 1 1.2h6a1 1 0 0 0 1-1.2l-.6-3.2"/></svg></span>
               <h3>Connect your wearable</h3>
               <p>One device or several, we sync them all, then prioritize the most accurate source for each metric automatically.</p>
               <div class="hfoot hfoot-devices">
@@ -910,7 +910,7 @@ class KygoInsightsSteps extends HTMLElement {
             </div>
             <div class="step-card" data-step="3">
               <span class="ghost-num" aria-hidden="true">03</span>
-              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z"/></svg></span>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z"/></svg></span>
               <h3>Discover your patterns</h3>
               <p>Kygo connects your meals and your metrics to show which foods are helping or hurting your sleep, energy, and recovery.</p>
               <div class="hfoot hfoot-results">
@@ -1038,16 +1038,16 @@ class KygoCorrelationsOverview extends HTMLElement {
     const heading = this._getSetting('heading', 'Patterns only your data could show.');
     this.shadowRoot.innerHTML = `
       <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-        :host{--green:#22C55E;--green-dark:#16A34A;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:#0F172A;color:#1E293B;line-height:1.6;-webkit-font-smoothing:antialiased}
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+        :host{--green:#22C55E;--green-dark:#16A34A;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;background:#F1F5F9;color:#0F172A;line-height:1.6;-webkit-font-smoothing:antialiased}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         @keyframes hiwUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-        .corr-section{position:relative;background:#0F172A;padding:clamp(44px,5.5vw,72px) 0;overflow:hidden}
-        .corr-glow{position:absolute;top:-180px;right:-120px;width:600px;height:600px;background:radial-gradient(circle,rgba(34,197,94,.16) 0%,transparent 62%);pointer-events:none}
+        .corr-section{position:relative;background:#F1F5F9;padding:clamp(44px,5.5vw,72px) 0;overflow:hidden}
+        .corr-glow{position:absolute;top:50%;right:-60px;width:760px;height:100%;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(34,197,94,.14) 0%,transparent 100%);pointer-events:none}
         .corr-grid{position:relative;max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
-        .kicker{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#22C55E;margin-bottom:12px}
-        .corr-copy h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-0.03em;color:#fff;margin-bottom:16px}
-        .corr-copy p{font-size:clamp(16px,2vw,18px);color:#94A3B8;margin-bottom:14px}
+        .kicker{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#15803D;margin-bottom:12px}
+        .corr-copy h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-0.03em;color:#0F172A;margin-bottom:16px}
+        .corr-copy p{font-size:clamp(16px,2vw,18px);color:#475569;margin-bottom:14px}
         .corr-copy p.p2{margin-bottom:26px}
         .ladder{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
         .ladder .pill{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:.4px;padding:6px 12px;border-radius:6px;white-space:nowrap}
@@ -1057,19 +1057,19 @@ class KygoCorrelationsOverview extends HTMLElement {
           .ladder .pill{font-size:10.5px;letter-spacing:.2px;padding:5px 7px}
           .ladder .arrow{font-size:11px}
         }
-        .pill.developing{color:#94A3B8;background:rgba(255,255,255,.07)}
-        .pill.emerging{color:#CBD5E1;background:rgba(255,255,255,.14)}
-        .pill.likely{color:#22C55E;background:rgba(34,197,94,.16)}
-        .wcard{background:#fff;border:2px solid #E2E8F0;border-radius:20px;padding:22px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
-        .wcard:hover{border-color:#22C55E;box-shadow:0 16px 36px rgba(0,0,0,.28);transform:translateY(-4px)}
+        .pill.developing{color:#475569;background:#E2E8F0}
+        .pill.emerging{color:#0F172A;background:#CBD5E1}
+        .pill.likely{color:#14532D;background:#BBF7D0}
+        .wcard{background:#fff;border:2px solid #E2E8F0;border-radius:20px;padding:22px 18px;box-shadow:0 20px 40px -24px rgba(15,23,42,.28);transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+        .wcard:hover{border-color:#22C55E;box-shadow:0 16px 36px -12px rgba(15,23,42,.2);transform:translateY(-4px)}
         .wcard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
-        .wcard-eyebrow{font-size:11px;font-weight:700;letter-spacing:.6px;color:#94A3B8;margin-bottom:4px}
+        .wcard-eyebrow{font-size:11px;font-weight:700;letter-spacing:.6px;color:#475569;margin-bottom:4px}
         .wcard-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(19px,4.5vw,22px);color:#0F172A;line-height:1.2}
-        .delta{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:#EF4444;background:#FEF2F2;padding:6px 12px;border-radius:999px;white-space:nowrap}
-        .compare{display:flex;flex-direction:column;gap:12px;background:#F5F7FA;border-radius:14px;padding:16px}
+        .delta{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:#B91C1C;background:#FEF2F2;padding:6px 12px;border-radius:999px;white-space:nowrap}
+        .compare{display:flex;flex-direction:column;gap:12px;background:#F1F5F9;border-radius:14px;padding:16px}
         .crow{display:flex;align-items:center;gap:12px}
         .crow-label{width:104px;flex-shrink:0;font-size:12.5px;color:#475569}
-        .crow-label .days{color:#94A3B8}
+        .crow-label .days{color:#475569}
         .crow-track{flex:1;min-width:40px;height:9px;background:#E2E8F0;border-radius:99px;overflow:hidden}
         .crow-fill{display:block;height:100%;border-radius:99px}
         .crow-val{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#0F172A;width:44px;text-align:right}
@@ -1078,7 +1078,7 @@ class KygoCorrelationsOverview extends HTMLElement {
         .panel-inner{overflow:hidden;min-height:0}
         .panel-pad{padding-top:20px}
         .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:11px}
-        .panel-head .lbl{font-size:11px;font-weight:700;letter-spacing:.6px;color:#94A3B8}
+        .panel-head .lbl{font-size:11px;font-weight:700;letter-spacing:.6px;color:#475569}
         .panel-head .total{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:#0F172A}
         .seg{display:flex;gap:3px;height:14px;border-radius:99px;overflow:hidden;margin-bottom:14px}
         .seg span{border-radius:99px}
@@ -1086,10 +1086,10 @@ class KygoCorrelationsOverview extends HTMLElement {
         .legend .item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
         .legend .dot{width:8px;height:8px;border-radius:99px;flex-shrink:0}
         .legend .name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#0F172A}
-        .legend .pct{font-size:12.5px;color:#64748B}
+        .legend .pct{font-size:12.5px;color:#475569}
         .chips{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid #F1F5F9}
         .chip{display:inline-flex;align-items:center;font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:999px;white-space:nowrap;background:#F1F5F9;color:#475569}
-        .chip.real{gap:6px;background:#ECFDF5;color:#16A34A;font-weight:700}
+        .chip.real{gap:6px;background:#ECFDF5;color:#15803D;font-weight:700}
         .chip.real svg{width:13px;height:13px}
         @media(max-width:480px){.chips{gap:7px}.chip{font-size:12px;padding:5px 10px}.chip.real{gap:5px}.chip.real svg{width:12px;height:12px}}
         @media(max-width:339px){.chips{flex-wrap:wrap}}
@@ -1254,7 +1254,7 @@ class KygoFeaturesUsersLove extends HTMLElement {
     const cardHtml = cards.map(c => `
             <div class="fcard">
               <div class="fcard-row">
-                <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.svg}</svg></span>
+                <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.svg}</svg></span>
                 <div>
                   <h3>${c.t}</h3>
                   <p>${c.p}</p>
@@ -1263,23 +1263,23 @@ class KygoFeaturesUsersLove extends HTMLElement {
             </div>`).join('');
     this.shadowRoot.innerHTML = `
       <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-        :host{--green:#22C55E;--green-dark:#16A34A;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:#f9fafb;color:#1E293B;line-height:1.6;-webkit-font-smoothing:antialiased}
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+        :host{--green:#22C55E;--green-dark:#16A34A;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;background:#F1F5F9;color:#0F172A;line-height:1.6;-webkit-font-smoothing:antialiased}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         @keyframes hiwUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-        .ful-section{padding:clamp(48px,6vw,80px) 0;background:#f9fafb}
+        .ful-section{padding:clamp(48px,6vw,80px) 0;background:#F1F5F9}
         .container{max-width:1200px;margin:0 auto;padding:0 20px}
         .ful-head{text-align:center;max-width:660px;margin:0 auto 48px}
-        .kicker{font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#16A34A;margin-bottom:12px}
+        .kicker{font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#15803D;margin-bottom:12px}
         .ful-head h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1.08;letter-spacing:-0.03em;color:#0F172A;margin-bottom:14px}
         .ful-head p{font-size:clamp(16px,2.2vw,18px);color:#475569}
         .ful-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
         .fcard{background:#fff;border:2px solid #E2E8F0;border-radius:20px;padding:clamp(24px,3vw,32px) clamp(20px,2.6vw,28px);box-shadow:0 4px 12px rgba(0,0,0,0.04);transition:border-color .3s ease,box-shadow .3s ease,transform .6s ease-out}
         .fcard:hover{border-color:#22C55E;box-shadow:0 12px 32px rgba(0,0,0,0.08);transform:translateY(-4px)}
         .fcard-row{display:flex;align-items:flex-start;gap:14px}
-        .fic{flex-shrink:0;display:flex;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#22C55E,#16A34A);align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(34,197,94,0.25)}
+        .fic{flex-shrink:0;display:flex;width:48px;height:48px;border-radius:12px;background:#22C55E;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(34,197,94,0.25)}
         .fic svg{width:24px;height:24px}
-        .fcard h3{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:600;line-height:1.2;font-size:clamp(18px,4.5vw,20px);color:#1E293B;margin-bottom:4px;transition:color .3s ease}
+        .fcard h3{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:600;line-height:1.2;font-size:clamp(18px,4.5vw,20px);color:#0F172A;margin-bottom:4px;transition:color .3s ease}
         .fcard:hover h3{color:#16A34A}
         .fcard p{color:#475569;font-size:clamp(13px,3.5vw,14px);line-height:1.5}
         .ful-section.reveal .ful-head{animation:hiwUp .6s ease-out both}
@@ -1293,7 +1293,7 @@ class KygoFeaturesUsersLove extends HTMLElement {
         @media(max-width:600px){
           .ful-head{margin-bottom:28px}
           .ful-grid{gap:12px}
-          .fcard{padding:16px 16px;border-radius:16px}
+          .fcard{padding:16px 16px}
           .fcard-row{gap:12px}
           .fic{width:40px;height:40px;border-radius:10px;box-shadow:0 3px 9px rgba(34,197,94,0.22)}
           .fic svg{width:20px;height:20px}
@@ -1357,35 +1357,34 @@ class KygoFounder extends HTMLElement {
   render() {
     const founderName = this.getAttribute('founder-name') || 'Ryan';
     const founderTitle = this.getAttribute('founder-title') || 'Founder, Kygo Health';
-    const logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    const logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
     this.shadowRoot.innerHTML = `
       <style>
-        :host{display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;--dark:#1E293B;--green:#22C55E;--green-dark:#16A34A;--gray-400:#94A3B8;--gray-700:#334155;line-height:1.6;-webkit-font-smoothing:antialiased}
+        :host{display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;--dark:#0F172A;--green:#22C55E;--green-dark:#16A34A;--gray-400:#475569;--gray-700:#334155;line-height:1.6;-webkit-font-smoothing:antialiased}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         h4{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:600;line-height:1.2}
         @keyframes revealUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
         .container{max-width:1200px;margin:0 auto;padding:0 20px}
-        .founder-story{padding:48px 0;background:#0F172A;position:relative;overflow:hidden}
-        .founder-story::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+        .founder-story{padding:48px 0;background:#F1F5F9;position:relative;overflow:hidden}
         .founder-content{max-width:720px;margin:0 auto;position:relative;z-index:1}
-        .founder-note{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:26px 28px}
+        .founder-note{background:#fff;border:1px solid #E2E8F0;box-shadow:0 4px 16px rgba(15,23,42,.05);border-radius:20px;padding:26px 28px}
         .founder-story.reveal .founder-note{animation:revealUp .6s ease-out both}
         @media(prefers-reduced-motion:reduce){.founder-story.reveal .founder-note{animation:none}}
         .founder-note-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
         .founder-avatar{width:46px;height:46px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(34,197,94,0.12);border-radius:50%;padding:9px}
         .founder-avatar img{width:100%;height:100%;object-fit:contain}
-        .founder-eyebrow{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#4ADE80;margin-bottom:3px}
-        .founder-info h4{color:#fff;font-size:15px;font-weight:600;line-height:1.25}
+        .founder-eyebrow{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#15803D;margin-bottom:3px}
+        .founder-info h4{color:#0F172A;font-size:15px;font-weight:600;line-height:1.25}
         .founder-info h4 span{color:var(--gray-400);font-weight:500}
-        .founder-lead{color:#CBD5E1;font-size:15.5px;line-height:1.75}
+        .founder-lead{color:#475569;font-size:15.5px;line-height:1.75}
         .founder-more{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s ease,opacity .35s ease,margin-top .4s ease}
         .founder-note.open .founder-more{max-height:640px;opacity:1;margin-top:18px}
         .founder-quote{background:rgba(34,197,94,0.1);border-left:4px solid var(--green);padding:16px 20px;border-radius:0 12px 12px 0;margin-bottom:16px}
-        .founder-quote p{color:#fff;font-style:italic;font-size:15.5px;line-height:1.6}
+        .founder-quote p{color:#0F172A;font-style:italic;font-size:15.5px;line-height:1.6}
         .founder-more>p{color:var(--gray-400);font-size:15px;line-height:1.75;margin-bottom:14px}
         .founder-more>p:last-child{margin-bottom:0}
-        .founder-toggle{margin-top:16px;background:none;border:none;cursor:pointer;color:#4ADE80;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:0;transition:color .2s ease}
-        .founder-toggle:hover{color:#6EE7A0}
+        .founder-toggle{margin-top:16px;background:none;border:none;cursor:pointer;color:#15803D;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:0;transition:color .2s ease}
+        .founder-toggle:hover{color:#0F172A}
         .founder-toggle .chev{transition:transform .3s ease;display:inline-block;font-size:15px}
         .founder-note.open .founder-toggle .chev{transform:rotate(90deg)}
         @media(prefers-reduced-motion:reduce){.founder-note{animation:none}}
@@ -1474,29 +1473,29 @@ class KygoTestimonials extends HTMLElement {
     const dupes = data.map(([q, a]) => card(q, a, true)).join('\n            ');
     this.shadowRoot.innerHTML = `
       <style>
-        :host{--dark:#1E293B;--green:#22C55E;--green-dark:#16A34A;--gray-50:#f9fafb;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+        :host{--dark:#0F172A;--green:#22C55E;--green-dark:#16A34A;--gray-50:#f9fafb;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         @keyframes tmarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
         @keyframes revealUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-        .testimonials-section{padding:48px 0;background:#fff}
+        .testimonials-section{padding:48px 0;background:#F1F5F9}
         .container{max-width:1200px;margin:0 auto;padding:0 20px}
         .testimonials-section.reveal .t-head{animation:revealUp .6s ease-out both}
         .testimonials-section.reveal .t-marquee{animation:revealUp .6s ease-out .1s both}
         .t-head{text-align:center;margin-bottom:28px;max-width:560px;margin-left:auto;margin-right:auto}
-        .t-eyebrow{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--green-dark);margin-bottom:8px}
+        .t-eyebrow{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:#15803D;margin-bottom:8px}
         .t-head h2{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:600;line-height:1.2;font-size:24px;color:var(--dark);margin-bottom:10px}
-        .t-head p{color:#64748B;font-size:15px;line-height:1.6}
+        .t-head p{color:#475569;font-size:15px;line-height:1.6}
         .t-viewport{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
         .t-track{display:flex;width:max-content;padding:8px 0 12px;animation:tmarquee 48s linear infinite;will-change:transform}
         .t-viewport:hover .t-track{animation-play-state:paused}
-        .t-card{flex:0 0 auto;width:262px;margin-right:14px;background:#fff;border:1px solid var(--gray-200);border-radius:18px;padding:18px 18px;box-shadow:0 4px 16px rgba(15,23,42,0.05);display:flex;flex-direction:column;gap:12px;transition:border-color 0.25s ease,box-shadow 0.25s ease,transform 0.25s ease}
+        .t-card{flex:0 0 auto;width:262px;margin-right:14px;background:#fff;border:1px solid var(--gray-200);border-radius:20px;padding:18px 18px;box-shadow:0 4px 16px rgba(15,23,42,0.05);display:flex;flex-direction:column;gap:12px;transition:border-color 0.25s ease,box-shadow 0.25s ease,transform 0.25s ease}
         .t-card:hover{border-color:var(--green);box-shadow:0 12px 28px rgba(34,197,94,0.12);transform:translateY(-4px)}
         .t-card blockquote{border:0;display:flex;flex-direction:column;gap:12px;flex:1}
         .t-stars{display:flex;gap:3px;color:var(--green)}
         .t-stars svg{width:16px;height:16px}
         .t-card p{color:var(--dark);font-size:13.5px;line-height:1.5;font-weight:500}
         .t-card figcaption{display:flex;align-items:center;gap:11px;padding-top:14px;border-top:1px solid #F1F5F9}
-        .t-avatar{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:rgba(34,197,94,0.12);color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:600;font-size:15px}
+        .t-avatar{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:rgba(34,197,94,0.12);color:#15803D;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:600;font-size:15px}
         .t-meta{display:flex;flex-direction:column;line-height:1.3;min-width:0}
         .t-meta .t-name{color:var(--dark);font-size:13.5px;font-weight:600}
         @media(min-width:768px){
@@ -1600,21 +1599,21 @@ class KygoInlineCta extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = `
       <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-        :host{--green:#22C55E;--green-dark:#16A34A;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:#f9fafb;color:#1E293B;line-height:1.6;-webkit-font-smoothing:antialiased}
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+        :host{--green:#22C55E;--green-dark:#16A34A;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;background:#F1F5F9;color:#0F172A;line-height:1.6;-webkit-font-smoothing:antialiased}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         @keyframes hiwUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-        .band{background:#fff;padding:6px 20px clamp(28px,3.4vw,36px);margin-top:clamp(-40px,-4vw,-20px)}
+        .band{background:#F1F5F9;padding:6px 20px clamp(28px,3.4vw,36px);margin-top:clamp(-40px,-4vw,-20px)}
         .band-row{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,40px);max-width:1160px;margin:0 auto}
         .band-headline{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(19px,2.4vw,24px);line-height:1.25;letter-spacing:-0.02em;color:#0F172A}
-        .band-headline span{color:#16A34A}
-        .band-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:#94A3B8;margin-top:8px}
-        .band-meta .sep{color:#CBD5E1}
+        .band-headline span{color:#15803D}
+        .band-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:#475569;margin-top:8px}
+        .band-meta .sep{color:#94A3B8}
         .band-btns{display:flex;align-items:center;gap:12px;flex-shrink:0}
-        .cta-primary{display:flex;align-items:center;gap:8px;background:#22C55E;color:#fff;font-weight:600;font-size:15px;padding:14px 24px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+        .cta-primary{display:flex;align-items:center;gap:8px;background:#22C55E;color:#0F172A;font-weight:600;font-size:15px;padding:14px 24px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
         .cta-primary:hover{background:#16A34A;transform:translateY(-2px);box-shadow:0 10px 20px rgba(34,197,94,0.3)}
         .cta-primary svg{width:17px;height:17px;flex-shrink:0}
-        .cta-android{display:flex;align-items:center;gap:8px;background:#1E293B;color:#fff;font-weight:600;font-size:15px;padding:14px 24px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+        .cta-android{display:flex;align-items:center;gap:8px;background:#0F172A;color:#fff;font-weight:600;font-size:15px;padding:14px 24px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
         .cta-android:hover{background:#0F172A;transform:translateY(-2px);box-shadow:0 10px 20px rgba(15,23,42,0.22)}
         .cta-android svg{width:18px;height:18px;flex-shrink:0}
         .reveal{animation:hiwUp .6s ease-out both}
@@ -1695,10 +1694,10 @@ class KygoFaq extends HTMLElement {
     }).join('');
     this.shadowRoot.innerHTML = `
       <style>
-        :host{display:block;--dark:#1E293B;--navy:#0F172A;--green:#22C55E;--green-dark:#16A34A;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+        :host{display:block;--dark:#0F172A;--navy:#0F172A;--green:#22C55E;--green-dark:#16A34A;--gray-200:#E2E8F0;--gray-400:#94A3B8;--gray-600:#475569;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         @keyframes hiwUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-        .faq{padding:clamp(56px,7vw,88px) 20px;background:#fff}
+        .faq{padding:clamp(56px,7vw,88px) 20px;background:#F1F5F9}
         .faq.reveal .section-header{animation:hiwUp .6s ease-out both}
         .faq.reveal .faq-item{animation:hiwUp .6s ease-out both}
         .faq.reveal .faq-item:nth-child(1){animation-delay:.08s}
@@ -1710,10 +1709,10 @@ class KygoFaq extends HTMLElement {
         @media(prefers-reduced-motion:reduce){.faq.reveal .section-header,.faq.reveal .faq-item{animation:none}}
         .container{max-width:760px;margin:0 auto}
         .section-header{text-align:center;margin-bottom:36px}
-        .kicker{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--green-dark);margin-bottom:8px}
+        .kicker{font-family:'Space Grotesk',-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:#15803D;margin-bottom:8px}
         .section-header h2{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-0.03em;font-size:clamp(28px,4vw,40px);color:var(--navy);margin-bottom:12px}
         .section-header p{color:var(--gray-600);font-size:clamp(16px,2.2vw,18px)}
-        .section-header p a{color:var(--green-dark);font-weight:600;text-decoration:none}
+        .section-header p a{color:#15803D;font-weight:600;text-decoration:none}
         .section-header p a:hover{text-decoration:underline}
         .faq-list{display:flex;flex-direction:column;gap:12px}
         .faq-item{background:#fff;border:2px solid var(--gray-200);border-radius:20px;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,.04);transition:border-color .25s ease,box-shadow .25s ease}
@@ -1722,11 +1721,11 @@ class KygoFaq extends HTMLElement {
         .faq-chev{flex-shrink:0;width:20px;height:20px;color:var(--gray-400);transition:transform .25s ease,color .25s ease}
         .faq-item[open] .faq-chev{transform:rotate(180deg);color:var(--green)}
         .faq-item[open]{border-color:var(--green);box-shadow:0 4px 20px rgba(34,197,94,.1)}
-        .faq-item[open] summary{color:var(--green-dark)}
+        .faq-item[open] summary{color:#15803D}
         .faq-item:hover{border-color:var(--gray-400)}
         .faq-item[open]:hover{border-color:var(--green)}
         .faq-answer{padding:0 24px 20px;color:var(--gray-600);font-size:15px;line-height:1.7}
-        .faq-answer a{color:var(--green-dark);font-weight:600;text-decoration:none;white-space:nowrap}
+        .faq-answer a{color:#15803D;font-weight:600;text-decoration:none;white-space:nowrap}
         .faq-answer a:hover{text-decoration:underline}
       </style>
       <section class="faq" id="faq">
@@ -1770,34 +1769,34 @@ class KygoFinalCta extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = `
       <style>
-        :host{display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;--green:#22C55E;--green-dark:#16A34A;line-height:1.6;-webkit-font-smoothing:antialiased}
+        :host{display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;--green:#22C55E;--green-dark:#16A34A;line-height:1.6;-webkit-font-smoothing:antialiased}
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
         h2{font-family:'Space Grotesk',-apple-system,sans-serif;font-weight:600;line-height:1.2}
         @keyframes revealUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
         .container{max-width:1200px;margin:0 auto;padding:0 20px}
-        .final-cta{padding:72px 0;background:#F8FAFC}
-        .final-cta-inner{background:#0F172A;border-radius:24px;padding:40px 24px;text-align:center;position:relative;overflow:hidden;color:#fff}
+        .final-cta{padding:72px 0;background:#F1F5F9}
+        .final-cta-inner{background:#fff;border:1px solid #E2E8F0;box-shadow:0 20px 48px -28px rgba(15,23,42,.25);border-radius:20px;padding:40px 24px;text-align:center;position:relative;overflow:hidden;color:#0F172A}
         .final-cta.reveal .final-cta-inner{animation:revealUp .6s ease-out both}
-        .final-cta-inner::before{content:'';position:absolute;top:-160px;right:-160px;width:520px;height:520px;background:radial-gradient(closest-side,rgba(34,197,94,0.30),transparent);pointer-events:none}
+        .final-cta-inner::before{content:'';position:absolute;top:-160px;right:-160px;width:520px;height:520px;background:radial-gradient(closest-side,rgba(34,197,94,0.18),transparent);pointer-events:none}
         .final-cta-inner::after{content:'';position:absolute;bottom:-180px;left:-180px;width:480px;height:480px;background:radial-gradient(closest-side,rgba(34,197,94,0.12),transparent);pointer-events:none}
         .final-cta-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-        .cta-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.16);color:#6EE7A0;padding:6px 14px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;border:1px solid rgba(34,197,94,0.25);margin-bottom:18px}
+        .cta-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.12);color:#15803D;padding:6px 14px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;border:1px solid rgba(34,197,94,0.25);margin-bottom:18px}
         .cta-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-        .final-cta h2{font-size:clamp(26px,4.5vw,42px);line-height:1.05;color:#fff;margin-bottom:14px;max-width:22ch}
-        .final-cta h2 span{color:var(--green)}
-        .final-cta-content>p{color:rgba(255,255,255,0.72);margin-bottom:24px;font-size:clamp(14px,1.6vw,16px);max-width:56ch;line-height:1.6}
+        .final-cta h2{font-size:clamp(26px,4.5vw,42px);line-height:1.05;color:#0F172A;margin-bottom:14px;max-width:22ch}
+        .final-cta h2 span{color:var(--green-dark)}
+        .final-cta-content>p{color:#475569;margin-bottom:24px;font-size:clamp(14px,1.6vw,16px);max-width:56ch;line-height:1.6}
         .cta-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-        .cta-primary,.cta-android{background:var(--green);color:#fff;padding:14px 24px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;cursor:pointer;border:none;font-family:inherit;-webkit-tap-highlight-color:transparent}
+        .cta-primary,.cta-android{background:var(--green);color:#0F172A;padding:14px 24px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;cursor:pointer;border:none;font-family:inherit;-webkit-tap-highlight-color:transparent}
         .cta-primary:hover,.cta-android:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 10px 30px rgba(34,197,94,0.30)}
         .cta-primary:active,.cta-primary:focus,.cta-android:active,.cta-android:focus{outline:none;transform:translateY(0);box-shadow:0 4px 15px rgba(34,197,94,0.20)}
         .cta-primary svg,.cta-android svg{width:18px;height:18px}
-        .cta-works{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:12px;color:rgba(255,255,255,0.6);font-size:13px}
+        .cta-works{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#475569;font-size:13px}
         /* Logo tile + brand label, matching the homepage step-2 chips. Always one line. */
         .cta-badges{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px;row-gap:12px}
         .cta-chip{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
-        .cta-chip-tile{width:40px;height:40px;flex-shrink:0;border-radius:11px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+        .cta-chip-tile{width:40px;height:40px;flex-shrink:0;border-radius:11px;background:#fff;box-shadow:0 0 0 1px #E2E8F0;overflow:hidden;display:flex;align-items:center;justify-content:center}
         .cta-chip-tile img{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block}
-        .cta-chip-label{font-size:10px;font-weight:600;color:rgba(255,255,255,.6);white-space:nowrap}
+        .cta-chip-label{font-size:10px;font-weight:600;color:#475569;white-space:nowrap}
         @media(max-width:449px){.cta-badges{gap:4px}.cta-chip-tile{width:36px;height:36px}.cta-chip-label{font-size:9.5px}}
         @media(max-width:403px){.cta-badges{gap:3px}.cta-chip-tile{width:30px;height:30px}.cta-chip-label{font-size:8px}}
         @media(max-width:360px){.cta-badges{gap:2px}.cta-chip-tile{width:28px;height:28px}.cta-chip-label{font-size:7.5px}}
@@ -1814,7 +1813,7 @@ class KygoFinalCta extends HTMLElement {
               <h2>Your wearable tracks it. <span>Kygo explains it.</span></h2>
               <p>Log meals in seconds and Kygo connects them to your sleep, HRV, and energy, so you finally see what works for you.</p>
               <div class="cta-buttons">
-                <kygo-cta theme="dark" slug="home-final" surface="home" note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
+                <kygo-cta slug="home-final" surface="home" note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
               </div>
               <div class="cta-works">
                 <span>Works with</span>
@@ -1884,20 +1883,20 @@ class KygoWorksEverywhere extends HTMLElement {
 
     this.shadowRoot.innerHTML = `
       <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
         *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        :host{--dark:#1E293B;--light:#F8FAFC;--green:#22C55E;--green-dark:#16A34A;--gray-600:#475569;--border:#E2E8F0;display:block;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--light);color:var(--dark);line-height:1.6}
+        :host{--dark:#0F172A;--light:#F1F5F9;--green:#22C55E;--green-dark:#16A34A;--gray-600:#475569;--border:#E2E8F0;display:block;font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--light);color:var(--dark);line-height:1.6}
         .we{padding:clamp(56px,7vw,88px) 20px}
         .container{max-width:1100px;margin:0 auto}
         .we-head{text-align:center;max-width:640px;margin:0 auto 40px}
-        .we-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.1);color:var(--green-dark);border:1px solid rgba(34,197,94,.25);padding:6px 14px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;margin-bottom:16px}
+        .we-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.1);color:#166534;border:1px solid rgba(34,197,94,.25);padding:6px 14px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;margin-bottom:16px}
         .we-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
         h2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin-bottom:14px}
-        h2 span{color:var(--green)}
+        h2 span{color:var(--green-dark)}
         .we-sub{color:var(--gray-600);font-size:clamp(15px,1.8vw,17px)}
         .we-grid{display:grid;grid-template-columns:1fr;gap:16px}
         @media(min-width:768px){.we-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
-        .we-tile{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px 22px;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease,border-color .2s ease,box-shadow .2s ease}
+        .we-tile{background:#fff;border:1px solid var(--border);border-radius:20px;padding:26px 22px;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease,border-color .2s ease,box-shadow .2s ease}
         .we-tile.reveal{opacity:1;transform:none}
         .we-tile:hover{border-color:rgba(34,197,94,.4);box-shadow:0 12px 28px -18px rgba(15,23,42,.4)}
         .we-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:rgba(34,197,94,.1);color:var(--green-dark);margin-bottom:14px}
@@ -1951,7 +1950,7 @@ class KygoHomeReport extends HTMLElement {
     }
     this.shadowRoot.innerHTML = `
       <style>
-        :host{display:block;background:#fff}
+        :host{display:block;background:#F1F5F9}
         .hr{padding:clamp(24px,4vw,48px) 20px 0}
         .hr-inner{max-width:1100px;margin:0 auto}
         kygo-report-card{display:block}

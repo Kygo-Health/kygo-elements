@@ -243,8 +243,8 @@
            ${this._error ? `<p class="err">${esc(this._error)}</p>` : ''}`;
       this.shadowRoot.innerHTML = `
         <style>
-          @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-          :host { display: block; padding: 24px 0; font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: #0F172A; line-height: 1.5; }
+          @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+          :host { display: block; padding: 24px 0; font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; color: #0F172A; line-height: 1.5; }
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
           a { text-decoration: none; }
           .card { display: grid; gap: 20px; padding: 22px; border-radius: 20px; background: #fff; border: 1.5px solid #E2E8F0; box-shadow: 0 8px 24px rgba(15,23,42,.06); }
@@ -253,13 +253,13 @@
           .title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 4vw, 28px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
           .sub { font-size: 15px; line-height: 1.5; max-width: 42ch; color: #475569; }
           form { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; max-width: 440px; }
-          input { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid #E2E8F0; border-radius: 10px; font: inherit; font-size: 15px; color: #0F172A; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
+          input { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid #E2E8F0; border-radius: 12px; font: inherit; font-size: 15px; color: #0F172A; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
           input:focus { border-color: #22C55E; box-shadow: 0 0 0 4px rgba(34,197,94,.12); }
           input::placeholder { color: #94A3B8; }
-          .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: #22C55E; color: #0F172A; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .2s; }
+          .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: #22C55E; color: #0F172A; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .2s; }
           .btn:hover { background: #4ADE80; }
           .btn[disabled] { opacity: .6; cursor: default; }
-          .fine { font-size: 12px; color: #64748B; }
+          .fine { font-size: 12px; color: #475569; }
           .err { font-size: 13px; color: #DC2626; }
           .ok { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; border-radius: 12px; background: #F0FDF4; border: 1.5px solid #BBF7D0; font-size: 14px; font-weight: 600; color: #14532D; max-width: 440px; }
           .ok svg { width: 20px; height: 20px; fill: none; stroke: #16A34A; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
