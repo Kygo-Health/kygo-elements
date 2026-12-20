@@ -1015,7 +1015,7 @@ class KygoSleepMetrics extends HTMLElement {
       .rt-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10);border-color:#CBD5E1}
       .rt-card:hover::after{opacity:1}
       .rt-card:focus-visible{outline:2px solid var(--kygo-green,#22C55E);outline-offset:3px}
-      .rt-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-raised,#F1F5F9);display:flex;align-items:center;justify-content:center}
+      .rt-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#DDF3E5;display:flex;align-items:center;justify-content:center}
       .rt-panel{display:block;background:var(--bg-canvas,#fff);border:1px solid #EAECEF;border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08);padding:13px 15px;width:78%}
       .rt-cap{display:block;font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color: #475569;margin-bottom:8px}
       .rt-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}

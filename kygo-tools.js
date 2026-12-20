@@ -582,8 +582,11 @@ class KygoToolsPage extends HTMLElement {
       }
 
       /* ===== CATEGORY SECTION HEADER ===== */
-      .cat-section { padding: 28px 0 8px; scroll-margin-top: 24px; }
-      .cat-section + .cat-section { border-top: 1px solid var(--gray-100); margin-top: 16px; }
+      .cat-section { padding: 48px 0 40px; scroll-margin-top: 24px; }
+      /* Full width bands, white and grey in turn, so each category reads as its own section. */
+      .cat-section { --band: #fff; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+      .cat-section:nth-of-type(even) { --band: var(--light); }
+      .sec-tools .kearly-section { margin: 24px auto 48px; }
       .cat-head {
         display: grid; grid-template-columns: auto 1fr; gap: 14px;
         align-items: flex-start; margin-bottom: 18px;
@@ -607,11 +610,11 @@ class KygoToolsPage extends HTMLElement {
         font-family: 'Space Grotesk', sans-serif; font-weight: 600;
         font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase;
         color: #475569;
-        background: var(--gray-100); padding: 4px 10px; border-radius: 9999px;
+        background: #fff; border: 1px solid var(--gray-200); padding: 3px 10px; border-radius: 9999px;
       }
       .cat-head-lede { margin: 4px 0 0; font-size: 13.5px; color: var(--gray-600); line-height: 1.5; max-width: 56ch; }
       @media (min-width: 768px) {
-        .cat-section { padding: 40px 0 8px; }
+        .cat-section { padding: 64px 0 56px; }
         .cat-head-icon { width: 48px; height: 48px; border-radius: 14px; }
         .cat-head-icon svg { width: 26px; height: 26px; }
         .cat-head-lede { font-size: 14.5px; }
@@ -650,7 +653,7 @@ class KygoToolsPage extends HTMLElement {
         border-color: #CBD5E1; cursor: pointer;
       }
       .feat-scene {
-        position: relative; min-height: 300px; background: var(--gray-100);
+        position: relative; min-height: 300px; background: #DDF3E5;
         overflow: hidden; display: flex; align-items: center; justify-content: center;
       }
       .feat-panel {
@@ -739,7 +742,7 @@ class KygoToolsPage extends HTMLElement {
       }
       .card-media {
         position: relative; aspect-ratio: 16 / 10; overflow: hidden;
-        background: var(--gray-100);
+        background: #DDF3E5;
         display: flex; align-items: center; justify-content: center;
       }
       .card-panel {
