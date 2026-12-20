@@ -449,21 +449,38 @@ function __kygoPlatform() {
       window.KygoGet.open({ slug: word(d.slug) || 'blog-embed', surface: 'blog', content: word(d.content) });
     }
   });
+  // A click that comes before kygo-get.js has arrived waits for it (usually a
+  // moment) instead of falling through to the web app; if the file fails to
+  // load, the web app opens in this tab.
+  let waiting = null;
+  let failed = false;
   const s = document.createElement('script');
   s.src = 'https://kygo-health.github.io/kygo-elements/kygo-get.js';
   s.async = true;
+  s.onload = () => { const w = waiting; waiting = null; if (w) w(); };
+  s.onerror = () => { failed = true; const w = waiting; waiting = null; if (w) w(); };
   document.head.appendChild(s);
-  document.addEventListener('click', (e) => {
-    if (!plain(e) || !window.KygoGet) return;
-    const link = popupLink(e);
-    if (!link) return;
+  const openFor = (link) => {
     const root = link.getRootNode();
     const cta = root && root.host && root.host.tagName === 'KYGO-CTA' ? root.host : null;
     const card = root && root.host && root.host.tagName === 'KYGO-APP-CARD';
-    const opened = window.KygoGet.open(cta
+    return window.KygoGet.open(cta
       ? { slug: cta._slug, surface: cta._surface, content: cta._content, webUrl: link.href }
       : { slug: link.getAttribute('data-track-label') || 'site', surface: link.getAttribute('data-track-position') || 'home', content: link.getAttribute('data-track-content') || '', webUrl: link.href, mpSlug: card ? '' : 'nav' });
-    if (opened) e.preventDefault();
+  };
+  document.addEventListener('click', (e) => {
+    if (!plain(e) || failed) return;
+    const link = popupLink(e);
+    if (!link) return;
+    if (window.KygoGet) {
+      if (!openFor(link)) return;
+    } else {
+      waiting = () => { if (window.KygoGet && openFor(link)) return; window.location.href = link.href; };
+    }
+    // Wix's own link handler runs after this one (on window) and opens the
+    // link itself whatever preventDefault says, so the click stops here.
+    e.preventDefault();
+    e.stopPropagation();
   });
 })();
 
