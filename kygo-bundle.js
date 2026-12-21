@@ -126,7 +126,7 @@ class KygoHeroSection extends HTMLElement {
     this.render();
     kygoWelcomeDemo(this.shadowRoot);
     this.setupEvents();
-    __seo(this, 'Kygo Health: See how your food affects your sleep, energy, and recovery. Kygo runs on iOS, Android, and the web at app.kygo.app, with one account and one plan across all three. The free app connects nutrition data with Apple Watch, Oura Ring, Garmin, WHOOP, Polar, Fitbit, and Samsung Galaxy Watch to reveal food-body correlations. AI photo logging identifies meals in seconds from over 5 million foods. Unlike MyFitnessPal or Lose It, Kygo shows how what you eat impacts deep sleep, HRV, resting heart rate, and recovery, not just calorie totals. Correlations appear after 7 days of logging. Try it free for 3 days, then $34.99 a year.');
+    __seo(this, 'Kygo Health: See how your food affects your sleep, energy, and recovery. Kygo runs on iOS, Android, and the web at app.kygo.app, with one account and one plan across all three. The free app connects nutrition data with Apple Watch, Oura Ring, Garmin, WHOOP, Polar, Fitbit, and Samsung Galaxy Watch to reveal food-body correlations. AI photo logging identifies meals in seconds from over 5 million foods. Unlike MyFitnessPal or Lose It, Kygo shows how what you eat impacts deep sleep, HRV, resting heart rate, and recovery, not just calorie totals. Correlations appear after 7 days of logging. Try it free for 7 days, then $49.99 a year.');
     // No structured-data injection here: the homepage Organization + SoftwareApplication
     // JSON-LD is the single source of truth in the Wix head (see docs/wix-global-code.md,
     // Blocks 2 & 3). This component previously injected duplicate, stale copies.
@@ -210,7 +210,7 @@ class KygoHeroSection extends HTMLElement {
               <div class="cta-group-top">
                 <kygo-cta slug="home-hero" surface="home" align="left" note=""></kygo-cta>
               </div>
-              <p class="risk-reversal">Two minute setup&nbsp;&nbsp;•&nbsp;&nbsp;3-day free trial&nbsp;&nbsp;•&nbsp;&nbsp;Cancel anytime</p>
+              <p class="risk-reversal">Two minute setup&nbsp;&nbsp;•&nbsp;&nbsp;7-day free trial&nbsp;&nbsp;•&nbsp;&nbsp;Cancel anytime</p>
             </div>
 
             <!-- Right column: animated phone -->
@@ -1454,7 +1454,7 @@ class KygoFaq extends HTMLElement {
       { q: 'How is Kygo different from MyFitnessPal?', a: 'MyFitnessPal tracks calories for weight loss. Kygo shows you how food affects your sleep, HRV, energy, and recovery by correlating your nutrition with your wearable data. It’s not about dieting, it’s about understanding your body’s unique responses.' },
       { q: 'Which devices do you support?', a: 'We integrate with Oura Ring, Garmin, Fitbit, WHOOP, Polar, Apple Health, and Health Connect. You can connect one device or multiple, we’ll combine the data to fill gaps and give you the most complete picture.' },
       { q: 'How long until I see correlations?', a: 'Basic trends show immediately. Meaningful correlations typically appear after about seven days of consistent logging. The more data you provide, the better and more accurate your insights become.' },
-      { q: 'What does Kygo cost?', a: 'Kygo is free to download and starts with a 3-day free trial, then $34.99/year. That covers photo, voice, barcode and text logging, every wearable, food-body insights, supplement tracking, a daily factor spotlight, and nutrition write-back to Apple Health and Health Connect. Monthly ($9.99) and lifetime ($99.99) options are also available.' }
+      { q: 'What does Kygo cost?', a: 'Kygo is free to download and starts with a 7-day free trial, then $49.99/year. That covers photo, voice, barcode and text logging, every wearable, food-body insights, supplement tracking, a daily factor spotlight, and nutrition write-back to Apple Health and Health Connect. Monthly ($9.99) and lifetime ($99.99) options are also available.' }
     ];
   }
   render() {
@@ -1540,7 +1540,7 @@ class KygoFinalCta extends HTMLElement {
     __ensureKygoCta();
     this.render();
     this._observer = __revealOnScroll(this.shadowRoot.querySelector('.final-cta'));
-    __seo(this, 'Download Kygo Health free on iOS and Android. Connect nutrition with Apple Watch, Oura Ring, Garmin, WHOOP, Polar, Fitbit, or Samsung Galaxy Watch data for personalized health insights. Free to download with a 3-day free trial, then $34.99 a year: AI food logging, wearable sync, and food-body correlation tracking. Setup takes about 2 minutes.');
+    __seo(this, 'Download Kygo Health free on iOS and Android. Connect nutrition with Apple Watch, Oura Ring, Garmin, WHOOP, Polar, Fitbit, or Samsung Galaxy Watch data for personalized health insights. Free to download with a 7-day free trial, then $49.99 a year: AI food logging, wearable sync, and food-body correlation tracking. Setup takes about 2 minutes.');
   }
   disconnectedCallback() {
     if (this._observer) this._observer.disconnect();
@@ -1588,11 +1588,11 @@ class KygoFinalCta extends HTMLElement {
         <div class="container">
           <div class="final-cta-inner">
             <div class="final-cta-content">
-              <div class="cta-pill"><span class="dot"></span> 3-Day Free Trial</div>
+              <div class="cta-pill"><span class="dot"></span> 7-Day Free Trial</div>
               <h2>Your wearable tracks it. <span>Kygo explains it.</span></h2>
               <p>Log meals in seconds and Kygo connects them to your sleep, HRV, and energy, so you finally see what works for you.</p>
               <div class="cta-buttons">
-                <kygo-cta theme="dark" slug="home-final" surface="home" note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
+                <kygo-cta theme="dark" slug="home-final" surface="home" note="7-day free trial, then $49.99/year. Cancel anytime."></kygo-cta>
               </div>
               <div class="cta-works">
                 <span>Works with</span>
@@ -1697,7 +1697,7 @@ class KygoWorksEverywhere extends HTMLElement {
           <div class="we-grid">${tiles}</div>
           <p class="we-note we-reveal"><b>One account and one plan cover all three.</b> Sign up once and iPhone, Android, and the web app are included, so nothing is bought twice and nothing has to be re-entered.</p>
           <div class="we-cta">
-            <kygo-cta slug="home-platforms" surface="home" note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
+            <kygo-cta slug="home-platforms" surface="home" note="7-day free trial, then $49.99/year. Cancel anytime."></kygo-cta>
           </div>
         </div>
       </section>

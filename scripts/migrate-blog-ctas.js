@@ -71,7 +71,7 @@ function campaign(slug) {
 function ctaElement(slug, hook) {
   return '<kygo-cta theme="dark" slug="' + campaign(slug) + '" surface="blog" hook="' +
     hook.replace(/"/g, '&quot;') +
-    '" note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>';
+    '" note="7-day free trial, then $49.99/year. Cancel anytime."></kygo-cta>';
 }
 
 function fail(msg) {

@@ -1080,7 +1080,7 @@ class KygoToolsPage extends HTMLElement {
                 </div>
                 <div class="kband-actions">
                   <kygo-cta compact slug="tools-mid" surface="tool"
-                    note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
+                    note="7-day free trial, then $49.99/year. Cancel anytime."></kygo-cta>
                 </div>
               </div>
             </div>
@@ -1105,7 +1105,7 @@ class KygoToolsPage extends HTMLElement {
                 <p>Connect your wearable. Log your meals. See how food affects your sleep, HRV, energy, and recovery.</p>
                 <div class="promo-buttons">
                   <kygo-cta theme="dark" slug="tools-footer" surface="tool"
-                    note="3-day free trial, then $34.99/year. Cancel anytime."></kygo-cta>
+                    note="7-day free trial, then $49.99/year. Cancel anytime."></kygo-cta>
                 </div>
                 <div class="works-with">
                   <span class="works-label">Works with</span>

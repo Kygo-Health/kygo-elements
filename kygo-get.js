@@ -179,7 +179,7 @@
             <div class="qr">${qrSvg(scanUrl({ slug }))}</div>
             <div class="or">or</div>
             <a class="web" data-destination="web" target="_blank" rel="noopener">Continue on the web</a>
-            <p class="note">3-day free trial. Cancel anytime.</p>
+            <p class="note">7-day free trial. Cancel anytime.</p>
           </div>
         </dialog>`;
       const dlg = this.shadowRoot.querySelector('dialog');
