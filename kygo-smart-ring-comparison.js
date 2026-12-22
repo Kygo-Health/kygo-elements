@@ -536,7 +536,7 @@ class KygoSmartRingComparison extends HTMLElement {
         motif: { motif: 'versus', caption: 'Depth vs value', versusA: 'Oura', versusB: 'RingConn', versus: [{ a: 92, b: 58 }, { a: 55, b: 90 }, { a: 60, b: 88 }] }
       },
       {
-        title: 'Oura Ring 5 vs 4 vs 3',
+        title: 'Oura Ring Comparison: All Generations',
         blurb: 'Every spec across three Oura generations, peer-reviewed accuracy, and the real 3-year cost.',
         url: 'https://www.kygo.app/tools/oura-ring-comparison-tool',
         meta: 'Wearables · 3 generations',

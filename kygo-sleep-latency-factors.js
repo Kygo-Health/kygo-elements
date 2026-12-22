@@ -1112,7 +1112,7 @@ class KygoSleepLatencyFactors extends HTMLElement {
       },
       {
         title: 'Sleep Metrics Comparison',
-        blurb: 'Compare 38 sleep metrics tracked by Oura, Fitbit, Apple Watch and Garmin across 10 categories.',
+        blurb: 'Compare 34 sleep metrics tracked by Oura, Fitbit, Apple Watch and Garmin across 9 categories.',
         url: 'https://www.kygo.app/tools/sleep-metrics',
         meta: 'Sleep · 29 sources',
         motif: { motif: 'dots', caption: 'Metrics tracked', dots: [{ label: 'Oura', n: 9 }, { label: 'Garmin', n: 7 }, { label: 'Apple', n: 6 }, { label: 'Fitbit', n: 5 }] }

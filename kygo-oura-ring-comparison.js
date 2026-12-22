@@ -90,7 +90,7 @@ class KygoOuraRingComparison extends HTMLElement {
     this._bindEvents();
     this._setupAnimations();
     this._setupAffiliateBanner();
-    __seo(this, 'Oura Ring 5 vs 4 vs 3 Comparison (2026), updated June 2026. Includes a dedicated Oura Ring 3 vs 5 breakdown and the three-way Oura Ring 3 vs 4 vs 5 verdict, plus a size and dimensions comparison (width, thickness, weight). Oura Ring 5 vs Ring 4 vs Gen 3 Comparison Tool by Kygo Health. Compare Oura Ring Gen 3, Ring 4, and Ring 5 specs side by side with peer-reviewed accuracy data and the real 3-year cost of ownership including the Oura Membership. Ring 5 announced May 28, 2026, ships June 4, starting at $399 (Silver/Black) up to $499 for premium finishes. Ring 5 is 40% smaller than Ring 4, 2 to 2.6 g, 6.09 mm wide, 2.28 mm thick, with 6 to 9 day battery and an optional $99 charging case. Two regressions matter: size range shrinks from Ring 4 sizes 4 to 15 down to Ring 5 sizes 6 to 13, and signal pathways drop from up to 18 on Ring 4 to 12 on Ring 5. Ring 4 launched October 2024 at $349. Gen 3 launched November 2021 and is now discontinued, resale only. All rings require the $5.99/mo or $69.99/yr Oura Membership for full features. Ring 5 3-year total cost of ownership is roughly $609 base or $709 premium; Ring 4 is roughly $559. Peer-reviewed validation supports Gen 3 and Ring 4 as the most accurate consumer sleep tracker vs polysomnography (Khan 2025 meta-analysis, Robbins 2024, Svensson 2024) and the strongest agreement vs ECG for nocturnal HRV and resting heart rate (Dial 2025: Ring 4 CCC 0.98 RHR, 0.99 HRV). Ring 5 has zero independent peer-reviewed validation as of today. The Ring 5 store page "99% HR accuracy" footnote traces to Kinnunen 2020, authored by Oura employees on pre-Gen 3 hardware, and reports an r-squared correlation strength, not an error rate. Subscription-free competitors include RingConn Gen 2 ($299) and Ultrahuman Ring Air ($349). Kygo connects to Oura, Apple Health, Fitbit, Garmin, WHOOP, and Samsung Galaxy Watch.');
+    __seo(this, 'Oura Ring Comparison (2026): every generation side by side, Gen 3 vs Ring 4 vs Ring 5, updated December 2026. Compare all current Oura ring models. Includes a dedicated Oura Ring 3 vs 5 breakdown and the three-way Oura Ring 3 vs 4 vs 5 verdict, plus a size and dimensions comparison (width, thickness, weight). Oura Ring 5 vs Ring 4 vs Gen 3 Comparison Tool by Kygo Health. Compare Oura Ring Gen 3, Ring 4, and Ring 5 specs side by side with peer-reviewed accuracy data and the real 3-year cost of ownership including the Oura Membership. Ring 5 launched May 28, 2026 and is in stock, starting at $399 (Silver/Black) up to $499 for premium finishes. Ring 5 is 40% smaller than Ring 4, 2 to 2.6 g, 6.09 mm wide, 2.28 mm thick, with 6 to 9 day battery and an optional $99 charging case. Two regressions matter: size range shrinks from Ring 4 sizes 4 to 15 down to Ring 5 sizes 6 to 13, and signal pathways drop from up to 18 on Ring 4 to 12 on Ring 5. Ring 4 launched October 2024 at $349. Gen 3 launched November 2021 and is now discontinued, resale only. All rings require the $5.99/mo or $69.99/yr Oura Membership for full features. Ring 5 3-year total cost of ownership is roughly $609 base or $709 premium; Ring 4 is roughly $559. Peer-reviewed validation supports Gen 3 and Ring 4 as the most accurate consumer sleep tracker vs polysomnography (Khan 2025 meta-analysis, Robbins 2024, Svensson 2024) and the strongest agreement vs ECG for nocturnal HRV and resting heart rate (Dial 2025: Ring 4 CCC 0.98 RHR, 0.99 HRV). No independent peer-reviewed validation of Ring 5 was found as of December 22, 2026. The Ring 5 store page "99% HR accuracy" footnote traces to Kinnunen 2020, authored by Oura employees on pre-Gen 3 hardware, and reports an r-squared correlation strength, not an error rate. Subscription-free competitors include RingConn Gen 2 ($299) and Ultrahuman Ring Air ($349, not sold to US addresses). Kygo connects to Oura, Apple Health, Fitbit, Garmin, WHOOP, and Samsung Galaxy Watch.');
     this._injectStructuredData();
   }
 
@@ -203,15 +203,15 @@ class KygoOuraRingComparison extends HTMLElement {
     const num = (t, win) => `<span class="num${win ? ' y' : ''}">${t}</span>`;
     return {
       Overview: [
-        { name: 'Released', gen3: 'Nov 2021', ring4: 'Oct 2024', ring5: 'May 28, 2026 (ships June 4)' },
-        { name: 'Status', info: 'Availability today', gen3: n('Discontinued · resale only'), ring4: 'Current', ring5: 'Pre-order' },
-        { name: 'Launch price', info: 'Before membership', gen3: '$299–399', ring4: '$349+', ring5: '$399–499' },
-        { name: 'Sizes', info: 'US ring size range', gen3: '6–13', ring4: y('4–15'), ring5: '6–13 (launch press)' },
+        { name: 'Released', gen3: 'Nov 2021', ring4: 'Oct 2024', ring5: 'May 28, 2026' },
+        { name: 'Status', info: 'Availability today', gen3: n('Discontinued · resale only'), ring4: 'Current, in stock', ring5: 'Current, in stock' },
+        { name: 'Launch price', info: 'Before membership', gen3: '$299–399', ring4: '$349+', ring5: '$399 (Black, Silver) · $499 (4 other finishes)' },
+        { name: 'Sizes', info: 'US ring size range', gen3: '6–13', ring4: y('4–15'), ring5: '6–13' },
         { name: 'Width', info: 'Band width', gen3: '7.9 mm (no taper)', ring4: '7.90 mm', ring5: y('6.09 mm') },
         { name: 'Thickness', info: 'At thinnest point', gen3: '2.6 mm (Heritage) · 3.2 mm (Horizon)', ring4: '2.88 mm', ring5: y('2.28 mm') },
         { name: 'Weight', info: 'Varies by size', gen3: '3–5 g (Heritage) · 4–6 g (Horizon)', ring4: '3.3–5.2 g', ring5: y('2–2.6 g') },
         { name: 'Shell', info: 'Outer casing + finish coating', gen3: 'Titanium · DLC (black/stealth) / PVD (other finishes)', ring4: 'Titanium · DLC / PVD', ring5: 'Titanium · PVD' },
-        { name: 'Battery (claimed)', gen3: 'Up to 7 days', ring4: 'Up to 8 days (~6 observed)', ring5: y('6–9 days') },
+        { name: 'Battery (claimed)', gen3: 'Up to 7 days', ring4: '5–8 days', ring5: y('6–9 days') },
         { name: 'Charging case', info: 'Extends time between wall charges', gen3: n('None'), ring4: n('None'), ring5: y('Optional · $99 · ~1 month total') },
         { name: 'Water resistance', gen3: '100 m', ring4: '100 m', ring5: '100 m / IP68' },
         { name: 'Membership required', info: 'For full features', gen3: n('Yes'), ring4: n('Yes'), ring5: n('Yes') },
@@ -237,12 +237,12 @@ class KygoOuraRingComparison extends HTMLElement {
         { name: 'SpO₂ accuracy', info: 'Overnight blood oxygen', gen3: 'Baseline', ring4: n('+30% vs Gen 3 (Oura internal, not independent)'), ring5: n('Not tested on Ring 5') },
       ],
       'Cost & Plans': [
-        { name: 'Hardware price', gen3: num('$299–399 (resale)'), ring4: num('$349'), ring5: num('$399–499') },
+        { name: 'Hardware price', gen3: num('$299–399 (resale)'), ring4: num('$349–399'), ring5: num('$399–499') },
         { name: 'Membership', info: 'Required for full features', gen3: '$5.99/mo · $69.99/yr', ring4: '$5.99/mo · $69.99/yr', ring5: '$5.99/mo · $69.99/yr' },
         { name: 'Free without membership', info: 'What still works', gen3: 'Sleep/Readiness/Activity scores only', ring4: 'Same', ring5: 'Same' },
         { name: '3-yr membership', gen3: num('$209.97'), ring4: num('$209.97'), ring5: num('$209.97') },
         { name: '3-yr total cost', info: 'Hardware + membership', gen3: num('~$509 (resale)'), ring4: num('~$559', true), ring5: num('~$609–709') },
-        { name: 'Sub-free alternative', info: 'Same category, no membership', gen3: 'RingConn Gen 2 $299 · Ultrahuman $349', ring4: 'RingConn Gen 2 $299 · Ultrahuman $349', ring5: 'RingConn Gen 2 $299 · Ultrahuman $349' },
+        { name: 'Sub-free alternative', info: 'Same category, no membership', gen3: 'RingConn Gen 2 $299 · Ultrahuman $349 (not US)', ring4: 'RingConn Gen 2 $299 · Ultrahuman $349 (not US)', ring5: 'RingConn Gen 2 $299 · Ultrahuman $349 (not US)' },
       ],
       Software: [
         { name: 'Health Radar', info: 'New in 2026 · all rings', gen3: 'Via membership', ring4: 'Via membership', ring5: 'Via membership' },
@@ -259,9 +259,9 @@ class KygoOuraRingComparison extends HTMLElement {
   get _bestFor() {
     return [
       { icon: 'shield', label: 'For proven accuracy', pick: 'Oura Ring 4', reason: 'The only ring with an independent head-to-head study (Dial 2025): CCC 0.98 RHR and 0.99 HRV vs ECG, beating Gen 3, WHOOP 4.0, Garmin, and Polar. Ring 5 has zero peer-reviewed validation yet.', price: '$349', yrly: '· ~$559 / 3 yrs' },
-      { icon: 'moon', label: 'For the smallest ring', pick: 'Oura Ring 5', reason: '40% smaller than Ring 4 at 2–2.6 g and 2.28 mm thick, the world\'s smallest smart ring. 6–9 day battery and an optional $99 charging case for ~1 month between wall charges.', price: '$399', yrly: '· ships June 4' },
+      { icon: 'moon', label: 'For the smallest ring', pick: 'Oura Ring 5', reason: '40% smaller than Ring 4 at 2–2.6 g and 2.28 mm thick, the world\'s smallest smart ring. 6–9 day battery and an optional $99 charging case for ~1 month between wall charges.', price: '$399', yrly: '· in stock' },
       { icon: 'wallet', label: 'For the value buyer', pick: 'Oura Ring 4', reason: 'Cheapest current ring at $349 (~$559 over 3 years vs ~$609 for Ring 5), fully validated, and it keeps the wider 4–15 size range. Every Ring 5 software feature rolls back to it with membership.', price: '$349', yrly: '· no Ring 5 lock-in' },
-      { icon: 'ruler', label: 'For small or large fingers', pick: 'Oura Ring 4', reason: 'Ring 5 shrinks the size range to 6–13. Ring 4 still spans sizes 4–15, so very small and very large fingers keep an Oura option that Ring 5 drops at launch.', price: '$349', yrly: '· sizes 4–15' },
+      { icon: 'ruler', label: 'For small or large fingers', pick: 'Oura Ring 4', reason: 'Ring 5 shrinks the size range to 6–13. Ring 4 still spans sizes 4–15, so very small and very large fingers keep an Oura option that Ring 5 does not offer.', price: '$349', yrly: '· sizes 4–15' },
     ];
   }
 
@@ -270,7 +270,7 @@ class KygoOuraRingComparison extends HTMLElement {
       { q: 'Is the Ring 5\'s "99% HR accuracy" claim real?', a: 'It needs context. The "99%" footnote on the Ring 5 store page traces back to Kinnunen 2020, a paper authored by Oura employees (including Chief Scientist Hannu Kinnunen), tested on pre-Gen 3 hardware in 49 adults, not Ring 5. The 0.996 figure is an r² correlation strength, not an error percentage. The independent equivalent is Cao 2022 (University of Turku + UC Irvine), which reported a Pearson r of 0.99968 for nightly heart rate: still very strong, but properly attributed. Treat the store-page number as an inherited, Oura-influenced claim, not independent Ring 5 validation.' },
       { q: 'Is the "95% sleep staging accuracy" number accurate?', a: 'It\'s misleading as usually quoted. The ~94–95% figure is the 2-stage sleep/wake sensitivity from Svensson 2024 (which tested Gen 3 and had 3 of 5 authors disclose Oura funding). Full 4-stage classification (REM, deep, light, wake) was 75.5–90.6% by stage in Svensson and 76.3% overall in Robbins 2024. Since PSG inter-rater reliability is only ~80%, mid-70s is near the practical ceiling. The right number depends on which claim is being made.' },
       { q: 'Should I upgrade from Ring 4 to Ring 5?', a: 'For most Ring 4 owners, not yet. Ring 5 is a form-factor and signal-quality refinement, not a new-metric leap: it\'s smaller, lighter, and has slightly longer battery, plus Oura\'s internal study claims 12% better overnight HRV and 24% better workout HR. But all the new software features roll back to Ring 4 with an active membership, Ring 5 has no independent validation yet, the size range shrinks to 6–13, and signal pathways drop from 18 to 12. If your Ring 4 fits and works, there\'s little evidence-based reason to pay again.' },
-      { q: 'Do I still need the Oura Membership?', a: 'For almost everything useful, yes. Without an active membership ($5.99/mo or $69.99/yr) the app shows only Sleep, Readiness, and Activity scores plus battery and Explore content. Trends, HRV detail, temperature deviations, period prediction, Advisor AI, Health Radar, Blood Pressure Signals, and GLP-1 tools are all gated. That\'s why the real 3-year cost of a Ring 5 is roughly $609, not $399. Subscription-free rivals like RingConn Gen 2 ($299) and Ultrahuman Ring Air ($349) are genuine alternatives if you only want sleep and HRV.' },
+      { q: 'Do I still need the Oura Membership?', a: 'For almost everything useful, yes. Without an active membership ($5.99/mo or $69.99/yr) the app shows only Sleep, Readiness, and Activity scores plus battery and Explore content. Trends, HRV detail, temperature deviations, period prediction, Advisor AI, Health Radar, Blood Pressure Signals, and GLP-1 tools are all gated. That\'s why the real 3-year cost of a Ring 5 is roughly $609, not $399. Subscription-free rivals like RingConn Gen 2 ($299) and Ultrahuman Ring Air ($349, not sold to US addresses) are genuine alternatives if you only want sleep and HRV.' },
       { q: 'Why did the signal pathway count drop from 18 to 12?', a: 'Because the ring got smaller. Oura\'s engineering blog confirms Ring 5 shrank the battery, PCB, and structural components, so fewer total signal pathways fit in the smaller footprint. Oura frames the 12 pathways as individually "stronger": LEDs were rotated 180° for shorter optical paths and the photodiode was enlarged to compensate. Whether stronger-but-fewer beats Ring 4\'s 18-pathway Smart Sensing in real-world gap reduction is exactly the kind of claim that has no independent validation yet.' },
       { q: 'Does Kygo work with Oura?', a: 'Yes: Kygo connects to Oura, plus Apple Health, Fitbit, Garmin, WHOOP, and Samsung Galaxy Watch. Whichever ring (or watch) you wear, Kygo cross-checks your sleep, HRV, and recovery data against what you actually eat and train, so you can see which metrics are genuinely predictive for your body.' },
     ];
@@ -737,9 +737,9 @@ class KygoOuraRingComparison extends HTMLElement {
         <div class="hero-light-inner">
           <div class="hero-grid">
             <div class="hero-copy">
-              <div class="hero-pill"><span class="dot"></span> UPDATED JUNE 2026</div>
-              <h1>Oura Ring 5 vs 4 vs 3 Comparison <span class="hl">(2026)</span></h1>
-              <p class="hero-lede"><strong>Is the upgrade worth it?</strong> Ring 5 is smaller, lighter, and longer-lasting, but it has <strong>zero independent validation</strong>, a shrunken size range, and a membership that makes the real 3-year cost ~$609. Compare every spec across Gen 3 (Ring 3), Ring 4, and Ring 5, plus the peer-reviewed accuracy data and your true cost.</p>
+              <div class="hero-pill"><span class="dot"></span> UPDATED DECEMBER 2026</div>
+              <h1>Oura Ring Comparison: <span class="hl">Gen 3 vs 4 vs 5 (2026)</span></h1>
+              <p class="hero-lede"><strong>Every Oura ring generation, side by side.</strong> Ring 5 is smaller, lighter, and longer-lasting, but it has <strong>zero independent validation</strong>, a shrunken size range, and a membership that makes the real 3-year cost ~$609. Compare every spec across Gen 3 (Ring 3), Ring 4, and Ring 5, plus the peer-reviewed accuracy data and your true cost.</p>
             </div>
             <div class="hero-vis" aria-hidden="true">
               <div class="hero-vis-head">
@@ -817,7 +817,7 @@ class KygoOuraRingComparison extends HTMLElement {
         <div class="section-inner">
           <div class="section-head animate-on-scroll">
             <div class="kicker">The quick answer</div>
-            <h2>Oura Ring 5 vs 4 vs 3, <span class="hl">in plain English.</span></h2>
+            <h2>Which Oura ring to buy, <span class="hl">in plain English.</span></h2>
             <p class="lede">The full interactive comparison is below. If you just want the verdict for each matchup, start here.</p>
           </div>
           <div class="tldr animate-on-scroll">${this._renderTLDR()}</div>
@@ -846,7 +846,7 @@ class KygoOuraRingComparison extends HTMLElement {
           <div class="section-head animate-on-scroll">
             <div class="kicker">Side by side</div>
             <h2>Every spec, <span class="hl">organized.</span></h2>
-            <p class="lede">Five categories across three generations. Gen 3 is discontinued (resale only); Ring 4 is current; Ring 5 is pre-order. Green marks the generation that wins each row.</p>
+            <p class="lede">Five categories across three generations. Gen 3 is discontinued (resale only); both Ring 4 and Ring 5 are in stock at Oura. Green marks the generation that wins each row.</p>
           </div>
           <div class="tbl-wrap">
             <div class="tbl-tabs" data-tabs>${this._renderTabs()}</div>
@@ -957,7 +957,7 @@ class KygoOuraRingComparison extends HTMLElement {
       <footer class="tool-footer" style="background:#fff">
         <div class="container">
           <p class="footer-disclaimer">This content is for informational purposes only and is not medical advice. Always consult a qualified healthcare provider before making decisions based on wearable data. Oura's Blood Pressure Signals and Nighttime Breathing are not FDA-cleared and do not diagnose any condition.</p>
-          <p class="footer-copyright">Data sourced from official Oura specifications, peer-reviewed validation studies (Khan 2025, Robbins 2024, Svensson 2024, Dial 2025, Cao 2022, Kinnunen 2020, Liang 2024), and Ring 5 launch coverage. Last updated June 2026.</p>
+          <p class="footer-copyright">Data sourced from official Oura specifications, peer-reviewed validation studies (Khan 2025, Robbins 2024, Svensson 2024, Dial 2025, Cao 2022, Kinnunen 2020, Liang 2024), and Ring 5 launch coverage. Oura prices, sizes, and availability checked December 22, 2026. Last updated December 2026.</p>
           <p class="footer-copyright footer-affiliate">As an Amazon Associate, Kygo Health earns from qualifying purchases. Product links on this page are affiliate links; we may earn a commission at no extra cost to you.</p>
         </div>
       </footer>
@@ -969,12 +969,12 @@ class KygoOuraRingComparison extends HTMLElement {
   // because the interactive table renders in JS where crawlers may not read it.
   _renderTLDR() {
     return `
-      <p class="tldr-lead">The <strong>Oura Ring 5</strong> (announced May 28, 2026, shipping June 4) is the smallest, lightest Oura yet, but it launches with <strong>no independent validation</strong> and a narrower size range. Here's how the three generations actually stack up.</p>
+      <p class="tldr-lead">The <strong>Oura Ring 5</strong> (released May 28, 2026) is the smallest, lightest Oura yet, but it still has <strong>no independent validation</strong> and a narrower size range. Here's how the three generations actually stack up.</p>
       <div class="cmp-blocks">
         <div class="cmp-block">
           <h3>Oura Ring 5 vs Ring 4</h3>
           <p class="cmp-verdict">Ring 4 still wins for most people.</p>
-          <p>Ring 5 is thinner, lighter, and lasts a day or two longer. But Ring 4 is cheaper ($349 vs $399–499), keeps the wider 4–15 size range, is the only Oura with an independent accuracy study (Dial 2025), and gets every Ring 5 software feature via membership.</p>
+          <p>Ring 5 is thinner, lighter, and lasts a day or two longer. But Ring 4 is cheaper (from $349 vs $399–499), keeps the wider 4–15 size range, is the only Oura with an independent accuracy study (Dial 2025), and gets every Ring 5 software feature via membership.</p>
         </div>
         <div class="cmp-block">
           <h3>Oura Ring 5 vs Gen 3 (Ring 3)</h3>
@@ -1126,7 +1126,7 @@ class KygoOuraRingComparison extends HTMLElement {
             <div class="yrs">${years} <span>${years === 1 ? 'year' : 'years'}</span></div>
           </div>
         </div>
-        <p class="calc-foot">Oura Membership is $5.99/mo or $69.99/yr and is required for trends, HRV detail, Health Radar, and most insights. Rivals shown have no required subscription. Resale Gen 3 pricing not included.</p>
+        <p class="calc-foot">Oura Membership is $5.99/mo or $69.99/yr and is required for trends, HRV detail, Health Radar, and most insights. Rivals shown have no required subscription. Ring 4 starts at $349; some finishes are $399. Ultrahuman does not sell the Ring Air to US addresses. Resale Gen 3 pricing not included.</p>
       </div>
       <div class="calc-result">
         <h4>${years}-year total cost of ownership</h4>
@@ -1326,20 +1326,20 @@ class KygoOuraRingComparison extends HTMLElement {
       const ld = {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
-        'name': 'Oura Ring 5 vs 4 vs 3 Comparison Tool (2026)',
-        'description': 'Compare Oura Ring 5, Ring 4, and Gen 3 (Ring 3) side by side. Includes an Oura Ring 3 vs 5 breakdown, the three-way Oura Ring 3 vs 4 vs 5 verdict, a size and dimensions comparison, peer-reviewed accuracy data, and the real 3-year cost with subscription math included.',
+        'name': 'Oura Ring Comparison Tool (2026): Gen 3 vs 4 vs 5',
+        'description': 'Compare every Oura ring generation side by side: Gen 3 (Ring 3), Ring 4, and Ring 5. Includes an Oura Ring 3 vs 5 breakdown, the three-way Oura Ring 3 vs 4 vs 5 verdict, a size and dimensions comparison, peer-reviewed accuracy data, and the real 3-year cost with subscription math included.',
         'url': 'https://www.kygo.app/tools/oura-ring-comparison-tool',
         'applicationCategory': 'HealthApplication',
         'operatingSystem': 'Web',
         'inLanguage': 'en',
         'isAccessibleForFree': true,
         'datePublished': '2026-05-28',
-        'dateModified': '2026-10-25',
+        'dateModified': '2026-12-22',
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
         'author': { '@type': 'Organization', 'name': 'Kygo Health', 'url': 'https://www.kygo.app' },
         'publisher': { '@type': 'Organization', 'name': 'Kygo Health', 'url': 'https://www.kygo.app', 'logo': 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png' },
         'featureList': '40-spec side-by-side comparison across three Oura generations, peer-reviewed accuracy breakdown, interactive 3-year cost calculator with subscription math, sensor hardware changes, mobile-first responsive design',
-        'keywords': 'oura ring 5 vs ring 4, oura ring 5 vs gen 3, oura ring comparison, oura ring 5 specs, oura ring 5 accuracy, oura ring 5 price, oura membership cost, oura ring 4 vs ring 5, smart ring comparison 2026, oura ring validation studies'
+        'keywords': 'oura ring comparison, compare oura rings, oura ring generations, oura ring 3 vs 4 vs 5, oura ring 5 vs gen 3, oura ring 5 specs, oura ring 5 accuracy, oura ring 5 price, oura membership cost, smart ring comparison 2026, oura ring validation studies'
       };
       const s = document.createElement('script');
       s.type = 'application/ld+json';

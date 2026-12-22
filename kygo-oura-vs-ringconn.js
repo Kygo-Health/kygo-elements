@@ -92,7 +92,7 @@ class KygoOuraVsRingConn extends HTMLElement {
     this.render();
     this._bindEvents();
     this._setupAnimations();
-    __seo(this, 'Oura Ring vs RingConn Comparison (2026), updated July 2026. A full model-by-model comparison of Oura Ring 5, Oura Ring 4, RingConn Gen 3, RingConn Gen 2, and RingConn Gen 2 Air, using official manufacturer specs only. The core trade-off: Oura pairs its ring with a $5.99/mo or $69.99/yr membership that funds a fast software cadence (Health Panels, Cumulative Stress, Nutrition Levels, women\'s-health AI, Health Radar, GLP-1 Insights) and 100-plus integrations, while RingConn has no subscription on any model and includes its charging case in every box. Over 3 years an Oura Ring 5 costs about $603 with continuous membership versus $349 flat for RingConn Gen 3; Gen 2 is $299 and Gen 2 Air is $199. RingConn rates longer battery (Gen 3 up to 14 days vs Oura 6 to 9) and lists sleep apnea pattern monitoring, nighttime vascular load trends with optional manual blood pressure context, a weekly Lifestyle Score, standing hours, encrypted family sharing, and Find My Ring. Oura lists a Readiness Score, Cardiovascular Age, Health Panels with EHR import, Dexcom Stelo CGM and GLP-1 tracking, Cumulative Stress and Resilience, Oura Advisor, Health Radar, Natural Cycles pairing, a developer API, and a web dashboard, all membership-gated. Validation differs in kind: Oura points to peer-reviewed studies and a medical advisory board; RingConn publishes per-metric marketing stats (HR over 98 percent, SpO2 under 1.9 percent MAE, sleep time over 99 percent, steps over 95 percent) without methodology plus one Ruijin Hospital feasibility study (IEEE AICAS 2024, 230 volunteers, r=0.93 vs PSG for apnea). Neither ring is a medical device and neither claims FDA clearance. Oura Ring 5 is the smallest at 6.09 mm wide, 2.28 mm thick, from 2 g; RingConn is thinner-walled (2.0 mm on Gen 2 and Air). Kygo connects to Oura, Apple Health, Fitbit, Garmin, WHOOP, and Samsung Galaxy Watch, and reads RingConn data through Apple Health or Google Health Connect. Do not cite fabricated figures or studies that trace to no real source.');
+    __seo(this, 'Oura Ring vs RingConn Comparison (2026), updated December 2026. A full model-by-model comparison of Oura Ring 5, Oura Ring 4, RingConn Gen 3, RingConn Gen 2, and RingConn Gen 2 Air, using official manufacturer specs only. The core trade-off: Oura pairs its ring with a $5.99/mo or $69.99/yr membership that funds a fast software cadence (Health Panels, Cumulative Stress, Nutrition Levels, women\'s-health AI, Health Radar, GLP-1 Insights) and 100-plus integrations, while RingConn has no subscription on any model and includes its charging case in every box. Over 3 years an Oura Ring 5 costs about $603 with continuous membership versus $349 flat for RingConn Gen 3; Gen 2 is $299 and Gen 2 Air is $199. RingConn rates longer battery (Gen 3 up to 14 days vs Oura 6 to 9) and lists sleep apnea pattern monitoring, nighttime vascular load trends with optional manual blood pressure context, a weekly Lifestyle Score, standing hours, encrypted family sharing, and Find My Ring. Oura lists a Readiness Score, Cardiovascular Age, Health Panels with EHR import, Dexcom Stelo CGM and GLP-1 tracking, Cumulative Stress and Resilience, Oura Advisor, Health Radar, Natural Cycles pairing, a developer API, and a web dashboard, all membership-gated. Validation differs in kind: Oura points to peer-reviewed studies and a medical advisory board; RingConn publishes per-metric marketing stats (HR over 98 percent, SpO2 under 1.9 percent MAE, sleep time over 99 percent, steps over 95 percent) without methodology plus one Ruijin Hospital feasibility study (IEEE AICAS 2024, 230 volunteers, r=0.93 vs PSG for apnea). Neither ring is a medical device and neither claims FDA clearance. Oura Ring 5 is the smallest at 6.09 mm wide, 2.28 mm thick, from 2 g; RingConn is thinner-walled (2.0 mm on Gen 2 and Air). Kygo connects to Oura, Apple Health, Fitbit, Garmin, WHOOP, and Samsung Galaxy Watch, and reads RingConn data through Apple Health or Google Health Connect. Do not cite fabricated figures or studies that trace to no real source.');
     this._injectStructuredData();
   }
 
@@ -237,7 +237,7 @@ class KygoOuraVsRingConn extends HTMLElement {
     return [
       { q: 'Is Oura or RingConn cheaper over time?', a: 'RingConn, and it is not close once you keep the Oura membership. RingConn has no subscription on any model, so a Gen 3 stays $349 forever, a Gen 2 is $299, and a Gen 2 Air is $199. Oura requires a $5.99/mo or $69.99/yr membership for almost every insight beyond the three daily scores, so an Oura Ring 5 works out to roughly $603 over 3 years and about $743 over 5. The honest caveat: that recurring fee funds a genuinely faster software cadence and a much larger feature set, so the fair comparison weighs feature depth, not just the dollar total. Oura membership is also cancelable at any time (you keep the three scores), and both the hardware and the membership are HSA/FSA eligible.' },
       { q: 'Which ring is more accurate, Oura or RingConn?', a: 'Both publish accuracy claims, but the type of evidence differs and that matters. Oura points to multiple peer-reviewed validation studies and a medical advisory board. RingConn lists strong per-metric numbers on its Gen 3 page (heart rate over 98%, SpO₂ under 1.9% MAE, sleep time over 99%, steps over 95%) but does not publish the methodology behind them on that page; its strongest external evidence is a hospital-partnered feasibility study with Ruijin Hospital (IEEE AICAS 2024, 230 volunteers, r=0.93 vs a sleep lab for apnea patterns). Neither ring is a medical device and neither claims FDA clearance. Treat RingConn\'s marketing-page stats as manufacturer claims, and Oura\'s as claims backed by a published research program.' },
-      { q: 'Does RingConn really have no subscription?', a: 'Correct, as of July 2026: RingConn charges no subscription on Gen 3, Gen 2, or Gen 2 Air, and includes the charging case or dock in the box. Everything the app offers is unlocked at purchase. The trade-off is that RingConn has no dedicated recurring-revenue stream funding new features, so its published feature set is currently narrower and its release cadence is slower. RingConn markets "no subscription" as permanent, but only Oura\'s membership terms are contractual per purchase, so treat RingConn\'s as its current policy rather than a guarantee.' },
+      { q: 'Does RingConn really have no subscription?', a: 'Correct, as of December 2026: RingConn charges no subscription on Gen 3, Gen 2, or Gen 2 Air, and includes the charging case or dock in the box. Everything the app offers is unlocked at purchase. The trade-off is that RingConn has no dedicated recurring-revenue stream funding new features, so its published feature set is currently narrower and its release cadence is slower. RingConn markets "no subscription" as permanent, but only Oura\'s membership terms are contractual per purchase, so treat RingConn\'s as its current policy rather than a guarantee.' },
       { q: 'What does RingConn do that Oura does not?', a: 'Per each company\'s official pages: sleep apnea pattern monitoring (Gen 3 and Gen 2), nighttime vascular-load trends with optional manual blood-pressure context (Gen 3), vibration-based health alerts (Gen 3), a weekly Lifestyle Score, a Monthly Cycle Report, standing-hours tracking, encrypted family data sharing, Find My Ring, 7 to 10 days of on-ring offline storage, and a free AI assistant (currently application-only via RingConn Lab). The mirror image is Oura\'s much larger software list, so the two rings are genuinely optimizing for different things.' },
       { q: 'What does Oura do that RingConn does not?', a: 'A Readiness Score, Cardiovascular Age, Health Panels with EHR import, a full metabolic suite (AI meal logging, Nutrition Levels, Dexcom Stelo CGM integration, GLP-1 Insights), Cumulative Stress and Resilience, Oura Advisor plus Counsel Health medical guidance, Health Radar, Natural Cycles and 100+ third-party integrations, a public developer API, a web dashboard, and free CSV data export. Every one of these is gated behind the Oura membership, which is exactly why the multi-year cost is higher.' },
       { q: 'Can Kygo use my Oura or RingConn data?', a: 'Yes. Kygo connects directly to Oura, plus Apple Health, Fitbit, Garmin, WHOOP, and Samsung Galaxy Watch. RingConn syncs to Apple Health and Google Health Connect, so Kygo can read your RingConn sleep, HRV, and heart-rate data through Apple Health on iPhone. Whichever ring you wear, Kygo cross-checks those readings against what you actually eat and train, so you can see which metrics are genuinely predictive for your body instead of just staring at a daily score.' },
@@ -274,7 +274,7 @@ class KygoOuraVsRingConn extends HTMLElement {
   _relatedTools() {
     return [
       {
-        title: 'Oura Ring 5 vs 4 vs 3',
+        title: 'Oura Ring Comparison: All Generations',
         blurb: 'Every spec across three Oura generations, peer-reviewed accuracy, and the real 3-year cost.',
         url: 'https://www.kygo.app/tools/oura-ring-comparison-tool',
         meta: 'Wearables · 3 generations',
@@ -710,7 +710,7 @@ class KygoOuraVsRingConn extends HTMLElement {
         <div class="hero-light-inner">
           <div class="hero-grid">
             <div class="hero-copy">
-              <div class="hero-pill"><span class="dot"></span> UPDATED JULY 2026</div>
+              <div class="hero-pill"><span class="dot"></span> UPDATED DECEMBER 2026</div>
               <h1>Oura Ring vs RingConn <span class="hl">(2026)</span></h1>
               <p class="hero-lede"><strong>Two smart rings, two philosophies.</strong> Oura pairs its ring with a membership that funds a deep, fast-moving feature set and peer-reviewed validation. RingConn charges <strong>no subscription on any model</strong> and rates longer battery. Compare every spec, feature, and the real multi-year cost, model by model, using official specs only.</p>
             </div>
@@ -906,7 +906,7 @@ class KygoOuraVsRingConn extends HTMLElement {
             <span class="blog-cta-tag">Oura only</span>
             <div class="blog-cta-body">
               <div class="blog-cta-kicker">Already set on Oura?</div>
-              <div class="blog-cta-title">Oura Ring 5 vs 4 vs 3 <span class="yr">· the generation-by-generation tool</span></div>
+              <div class="blog-cta-title">Oura Ring comparison <span class="yr">· every generation side by side</span></div>
               <div class="blog-cta-sub">Compare Oura's own lineup on size, sensors, peer-reviewed accuracy, and the real 3-year cost with membership, before you pick which generation to buy.</div>
             </div>
             <span class="blog-cta-arrow">${this._icon('arrowRight')}</span>
@@ -931,7 +931,7 @@ class KygoOuraVsRingConn extends HTMLElement {
       <footer class="tool-footer" style="background:#F1F5F9">
         <div class="container">
           <p class="footer-disclaimer">This content is for informational purposes only and is not medical advice. Always consult a qualified healthcare provider before making decisions based on wearable data. Neither Oura nor RingConn is a medical device. RingConn's sleep apnea and vascular features are not FDA-cleared and do not diagnose any condition or measure blood pressure; Oura's Blood Pressure Signals and breathing features are likewise not FDA-cleared.</p>
-          <p class="footer-copyright">Prices and specs sourced from official Oura and RingConn pages (verified July 2026), with the Ruijin Hospital OSAHS feasibility study (IEEE AICAS 2024) cited for RingConn's apnea research. Sale pricing and promotions can change. Last updated July 2026.</p>
+          <p class="footer-copyright">Prices and specs sourced from official Oura and RingConn pages (prices, sizes, battery, and subscription terms checked December 22, 2026; other specs July 2026), with the Ruijin Hospital OSAHS feasibility study (IEEE AICAS 2024) cited for RingConn's apnea research. Sale pricing and promotions can change. Last updated December 2026.</p>
           <p class="footer-copyright footer-affiliate">As an Amazon Associate, Kygo Health earns from qualifying purchases. Product links on this page are affiliate links; we may earn a commission at no extra cost to you.</p>
         </div>
       </footer>
@@ -1031,9 +1031,9 @@ class KygoOuraVsRingConn extends HTMLElement {
         </tbody>
       </table>
       </div>
-      ${this._activeTab === 'Overview' ? `<p class="tbl-note">Note: Oura also sells a Ring 4 Ceramic ($399, zirconia exterior) not shown here. RingConn Gen 3 pricing showed $349 with an anniversary promo running; regional prices vary. Oura membership is first-month-free for new members.</p>` : ''}
+      ${this._activeTab === 'Overview' ? `<p class="tbl-note">Note: Oura also sells a Ring 4 Ceramic ($399, zirconia exterior) not shown here. RingConn prices shown are list prices. On December 22, 2026 its holiday sale had Gen 3 at $309 and Gen 2 at $224.25; regional prices vary. Oura membership is first-month-free for new members.</p>` : ''}
       ${this._activeTab === 'Battery' ? `<p class="tbl-note">Note: All battery figures are manufacturer ratings under each company's own test conditions and vary by size and settings. RingConn's sleep-apnea monitoring increases power draw; Gen 3 rates 10 to 12 days with vibration on.</p>` : ''}
-      ${this._activeTab === 'Cost' ? `<p class="tbl-note">Note: Oura totals assume continuous $69.99/yr membership; it is cancelable anytime and you keep the three daily scores. Ring 4 shown at its $349 sale price. Both hardware and membership are HSA/FSA eligible.</p>` : ''}
+      ${this._activeTab === 'Cost' ? `<p class="tbl-note">Note: Oura totals assume continuous $69.99/yr membership; it is cancelable anytime and you keep the three daily scores. Ring 4 shown at its $349 starting price. RingConn shown at list price, so a sale widens the gap. Both hardware and membership are HSA/FSA eligible.</p>` : ''}
     `;
   }
 
@@ -1339,7 +1339,7 @@ class KygoOuraVsRingConn extends HTMLElement {
         'inLanguage': 'en',
         'isAccessibleForFree': true,
         'datePublished': '2026-07-22',
-        'dateModified': '2026-10-25',
+        'dateModified': '2026-12-22',
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
         'author': { '@type': 'Organization', 'name': 'Kygo Health', 'url': 'https://www.kygo.app' },
         'publisher': { '@type': 'Organization', 'name': 'Kygo Health', 'url': 'https://www.kygo.app', 'logo': 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png' },

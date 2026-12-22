@@ -88,7 +88,7 @@ class KygoSleepMetrics extends HTMLElement {
     this._setupEventDelegation();
     this._setupAnimations();
     this._injectStructuredData();
-    __seo(this, 'Sleep Metrics Comparison Tool by Kygo Health. Compare every sleep metric tracked by Oura Ring, Fitbit, Apple Watch, and Garmin. 38 metrics across 10 categories: Composite Scores, Sleep Duration and Timing, Sleep Stages, Sleep Quality, Heart and Vitals, Temperature, Breathing and Apnea, Naps and Coaching, Monthly Profile Analytics, Stress and Recovery. Oura Ring tracks 22 metrics including Sleep Onset Latency, Sleep Efficiency, Circadian Alignment, Readiness Score, Recovery Index, and HRV Balance. Fitbit tracks 21 metrics including Sleep Profile with 10 monthly metrics, Sleep Animal Archetype, Sleep Schedule Variability, and Snoring Detection. Apple Watch tracks 20 metrics including FDA-authorized Sleep Apnea Notifications, Breathing Disturbances Detection, Nighttime Awakenings count, Interruptions Score, and Bedtime Consistency Score. Garmin tracks 21 metrics including Training Readiness, Body Battery Recharge, Stress Level During Sleep, Sleep Coach with Personalized Sleep Need, HRV Status, and Breathing Variations Classification. All four devices track sleep stages (Light/Core, Deep, REM, Awake), Heart Rate, HRV, SpO2, Respiratory Rate, Skin Temperature, and Nap Tracking. Data sourced from official manufacturer documentation.');
+    __seo(this, 'Sleep Metrics Comparison Tool by Kygo Health, updated December 2026. Compare every sleep metric tracked by Oura Ring, Fitbit, Apple Watch, and Garmin. 34 metrics across 9 categories: Composite Scores, Sleep Duration and Timing, Sleep Stages, Sleep Quality, Heart and Vitals, Temperature, Breathing and Apnea, Naps and Coaching, Stress and Recovery. Oura Ring tracks 23 metrics including Sleep Onset Latency, Sleep Efficiency, Circadian Alignment, Readiness Score, Recovery Index, and HRV Balance. Fitbit tracks 21 metrics in the Google Health app, including Time to Sound Sleep, Sound Sleep, Full Awakenings, Sleep Efficiency, and a Readiness Score. Google removed Sleep Profile, monthly sleep animals, Estimated Oxygen Variation, and Snore Detection when it redesigned the app. Apple Watch tracks 21 metrics including a Readiness score (Series 12 and Ultra 4 only), FDA-authorized Sleep Apnea Notifications, Breathing Disturbances Detection, Nighttime Awakenings count, Interruptions Score, and Bedtime Consistency Score. Garmin tracks 21 metrics including Training Readiness, Body Battery Recharge, Stress Level During Sleep, Sleep Coach with Personalized Sleep Need, HRV Status, and Breathing Variations Classification. All four devices track sleep stages (Light/Core, Deep, REM, Awake), Heart Rate, HRV, SpO2, Respiratory Rate, Skin Temperature, and Nap Tracking. Data sourced from official manufacturer documentation.');
   }
 
   disconnectedCallback() {
@@ -104,13 +104,10 @@ class KygoSleepMetrics extends HTMLElement {
         short: 'Oura',
         color: '#C4A97D',
         imageUrl: 'https://static.wixstatic.com/media/273a63_722e50e1a554453eb4c71a2e7a58925d~mv2.png',
-        totalMetrics: 22,
+        totalMetrics: 23,
         affiliateUrl: 'https://www.amazon.com/s?k=Oura%20Ring&tag=kygohealthapp-20', trackLabel: 'oura-ring-search',
         exclusive: [
-          { metric: 'Sleep Onset Latency', desc: 'Time from lying down to first detected sleep; flags sleep issues' },
-          { metric: 'Sleep Efficiency', desc: 'Percentage of time in bed actually spent asleep' },
           { metric: 'Circadian Alignment', desc: 'Scores how well your sleep midpoint aligns to your circadian rhythm' },
-          { metric: 'Readiness Score', desc: 'Combines HR, HRV, temp, recovery, and activity balance' },
           { metric: 'Recovery Index', desc: 'Hours of sleep after HR stabilizes at nightly low' },
           { metric: 'HRV Balance', desc: '14-day avg compared against 3-month avg, recent days weighted more' }
         ]
@@ -123,11 +120,8 @@ class KygoSleepMetrics extends HTMLElement {
         totalMetrics: 21,
         affiliateUrl: 'https://www.amazon.com/s?k=Fitbit%3A&rh=p_123%3A213215&tag=kygohealthapp-20', trackLabel: 'fitbit-search',
         exclusive: [
-          { metric: 'Sleep Profile (10 Metrics)', desc: '10 metrics analyzed monthly, compared by age and gender (Premium)' },
-          { metric: 'Sleep Animal Archetype', desc: '6 animal types assigned from 10-metric clustering (Premium)' },
-          { metric: 'Sleep Schedule Variability', desc: 'Standard deviation of bed and wake times monthly (Premium)' },
-          { metric: 'Snoring & Noise Detection', desc: 'On-device mic classifies snoring by dBA level' },
-          { metric: 'Disrupted Sleep', desc: 'Monthly frequency of significant mid-sleep awakenings (Premium)' }
+          { metric: 'Time to Sound Sleep', desc: 'How long until sleep turns deep, REM, or steady light; feeds the Sleep Score' },
+          { metric: 'Sound Sleep', desc: 'Total steady, undisturbed sleep across deep, REM, and calm light sleep' }
         ]
       },
       appleWatch: {
@@ -135,12 +129,10 @@ class KygoSleepMetrics extends HTMLElement {
         short: 'Apple Watch',
         color: '#A2AAAD',
         imageUrl: 'https://static.wixstatic.com/media/273a63_68b4900c356b4d0c8982e5ecd10f04fe~mv2.png',
-        totalMetrics: 20,
+        totalMetrics: 21,
         affiliateUrl: 'https://www.amazon.com/s?k=Apple%20Watch&rh=p_123%3A110955&tag=kygohealthapp-20', trackLabel: 'apple-watch-search',
         exclusive: [
           { metric: 'Sleep Apnea Notifications', desc: 'FDA-authorized, 30-day evaluation, accelerometer-based' },
-          { metric: 'Breathing Disturbances', desc: 'ML-classified wrist micro-movements detect respiratory effort' },
-          { metric: 'Nighttime Awakenings', desc: 'Count of wake epochs, feeds Interruptions sub-score' },
           { metric: 'Interruptions Score', desc: 'Sub-score based on number and duration of awake periods' },
           { metric: 'Bedtime Consistency Score', desc: 'Compares sleep onset times across last 13 nights' }
         ]
@@ -192,7 +184,6 @@ class KygoSleepMetrics extends HTMLElement {
       temperature: { name: 'Temperature', icon: 'thermometer' },
       breathingApnea: { name: 'Breathing & Apnea', icon: 'wind' },
       napsCoaching: { name: 'Naps & Coaching', icon: 'sun' },
-      monthlyAnalytics: { name: 'Monthly Analytics', icon: 'calendar' },
       stressRecovery: { name: 'Stress & Recovery', icon: 'battery' }
     };
   }
@@ -203,14 +194,14 @@ class KygoSleepMetrics extends HTMLElement {
         {
           key: 'sleepScore', name: 'Sleep Score (0–100)',
           oura: { has: true, desc: '7 contributors, weighting proprietary' },
-          fitbit: { has: true, desc: '50pt duration, 25pt stages, 25pt restoration' },
+          fitbit: { has: true, desc: '6 metrics: duration, time to sound sleep, sound sleep, restlessness, awakenings, interruptions' },
           appleWatch: { has: true, desc: '50pt duration, 30pt consistency, 20pt interruptions' },
           garmin: { has: true, desc: '3 pillars via Firstbeat, weighting proprietary' }
         },
         {
           key: 'readinessScore', name: 'Readiness Score',
           oura: { has: true, desc: 'Combines HR, HRV, temp, recovery, and activity balance' },
-          fitbit: { has: false }, appleWatch: { has: false }, garmin: { has: false }
+          fitbit: { has: true, desc: 'HRV, resting HR, and sleep over the past week, scored 0-100' }, appleWatch: { has: true, desc: 'Series 12 and Ultra 4 only: activity, vitals, and sleep' }, garmin: { has: false }
         },
         {
           key: 'trainingReadiness', name: 'Training Readiness',
@@ -242,7 +233,7 @@ class KygoSleepMetrics extends HTMLElement {
         {
           key: 'sleepOnsetLatency', name: 'Sleep Onset Latency',
           oura: { has: true, desc: 'Time from lying down to first detected sleep' },
-          fitbit: { has: false }, appleWatch: { has: false }, garmin: { has: false }
+          fitbit: { has: true, desc: "Called 'Time to sound sleep', until sleep turns steady" }, appleWatch: { has: false }, garmin: { has: false }
         },
         {
           key: 'sleepOnsetTime', name: 'Sleep Onset Time',
@@ -266,7 +257,7 @@ class KygoSleepMetrics extends HTMLElement {
         {
           key: 'sleepEfficiency', name: 'Sleep Efficiency',
           oura: { has: true, desc: 'Time asleep divided by time in bed' },
-          fitbit: { has: false }, appleWatch: { has: false }, garmin: { has: false }
+          fitbit: { has: true, desc: 'Shown in the Google Health Sleep tab' }, appleWatch: { has: false }, garmin: { has: false }
         }
       ],
       sleepStages: [
@@ -303,22 +294,22 @@ class KygoSleepMetrics extends HTMLElement {
         {
           key: 'restfulness', name: 'Restfulness / Restlessness',
           oura: { has: true, desc: "Called 'Restfulness', wake-ups and tossing events" },
-          fitbit: { has: true, desc: "Called 'Restoration', combines HR and tossing" },
+          fitbit: { has: true, desc: "Called 'Restlessness', brief stirs during sleep" },
           appleWatch: { has: false },
           garmin: { has: true, desc: "Called 'Restlessness', tossing and turning count" }
         },
         {
-          key: 'nightAwakenings', name: 'Nighttime Awakenings (count)',
+          key: 'soundSleep', name: 'Sound Sleep',
           oura: { has: false },
-          fitbit: { has: false },
-          appleWatch: { has: true, desc: 'Count of wake epochs, feeds Interruptions sub-score' },
-          garmin: { has: false }
+          fitbit: { has: true, desc: 'Total steady sleep: deep, REM, and calm light sleep' },
+          appleWatch: { has: false }, garmin: { has: false }
         },
         {
-          key: 'disruptedSleep', name: 'Disrupted Sleep',
+          key: 'nightAwakenings', name: 'Nighttime Awakenings (count)',
           oura: { has: false },
-          fitbit: { has: true, desc: 'Monthly mid-sleep awakening frequency (Premium)' },
-          appleWatch: { has: false }, garmin: { has: false }
+          fitbit: { has: true, desc: "Called 'Full awakenings', feeds the Sleep Score" },
+          appleWatch: { has: true, desc: 'Count of wake epochs, feeds Interruptions sub-score' },
+          garmin: { has: false }
         },
         {
           key: 'interruptionsScore', name: 'Interruptions Score',
@@ -375,7 +366,7 @@ class KygoSleepMetrics extends HTMLElement {
       breathingApnea: [
         {
           key: 'breathingDisturbances', name: 'Breathing Disturbances Detection',
-          oura: { has: false }, fitbit: { has: false },
+          oura: { has: true, desc: 'From overnight SpO2 patterns, not an apnea diagnosis' }, fitbit: { has: false },
           appleWatch: { has: true, desc: 'Accelerometer wrist micro-movements, ML-classified' },
           garmin: { has: false }
         },
@@ -389,19 +380,13 @@ class KygoSleepMetrics extends HTMLElement {
           oura: { has: false }, fitbit: { has: false },
           appleWatch: { has: true, desc: '30-day evaluation, FDA-cleared, accelerometer-based' },
           garmin: { has: false }
-        },
-        {
-          key: 'snoringDetection', name: 'Snoring & Noise Detection',
-          oura: { has: false },
-          fitbit: { has: true, desc: 'On-device mic classifies snoring by dBA (Sense/Versa 3)' },
-          appleWatch: { has: false }, garmin: { has: false }
         }
       ],
       napsCoaching: [
         {
           key: 'napTracking', name: 'Nap Tracking',
           oura: { has: true, desc: 'Auto-detects 15 min to 3 hrs with full stage data' },
-          fitbit: { has: true, desc: 'Monthly count and duration via Sleep Profile' },
+          fitbit: { has: true, desc: 'Auto-detects naps of 20 min or longer' },
           appleWatch: { has: true, desc: 'Auto-detects since watchOS 11, no stage data' },
           garmin: { has: true, desc: 'Auto-detects under 3 hrs, no stage classification' }
         },
@@ -409,26 +394,6 @@ class KygoSleepMetrics extends HTMLElement {
           key: 'sleepCoach', name: 'Sleep Coach / Personalized Sleep Need',
           oura: { has: false }, fitbit: { has: false }, appleWatch: { has: false },
           garmin: { has: true, desc: 'Estimates need from activity, sleep history, and HRV' }
-        }
-      ],
-      monthlyAnalytics: [
-        {
-          key: 'sleepProfile', name: 'Sleep Profile (10 Monthly Metrics)',
-          oura: { has: false },
-          fitbit: { has: true, desc: '10 metrics monthly compared by age and gender (Premium)' },
-          appleWatch: { has: false }, garmin: { has: false }
-        },
-        {
-          key: 'sleepAnimal', name: 'Sleep Animal Archetype',
-          oura: { has: false },
-          fitbit: { has: true, desc: '6 animal types from 10-metric clustering (Premium)' },
-          appleWatch: { has: false }, garmin: { has: false }
-        },
-        {
-          key: 'scheduleVariability', name: 'Sleep Schedule Variability',
-          oura: { has: false },
-          fitbit: { has: true, desc: 'Std deviation of bed and wake times monthly (Premium)' },
-          appleWatch: { has: false }, garmin: { has: false }
         }
       ],
       stressRecovery: [
@@ -462,10 +427,8 @@ class KygoSleepMetrics extends HTMLElement {
     return [
       { icon: 'layers', label: 'Sleep Stage Breakdown', devices: ['oura', 'fitbit', 'appleWatch', 'garmin'], note: 'All 4 track Light, Deep, REM, and Awake' },
       { icon: 'shield', label: 'Sleep Apnea Screening', devices: ['appleWatch'], note: 'Only FDA-authorized sleep apnea notifications' },
-      { icon: 'battery', label: 'Recovery & Readiness', devices: ['oura'], note: 'Readiness Score + Recovery Index + HRV Balance' },
+      { icon: 'battery', label: 'Recovery & Readiness', devices: ['oura', 'fitbit'], note: 'Both score readiness; Oura adds Recovery Index + HRV Balance' },
       { icon: 'dumbbell', label: 'Athlete / Training Recovery', devices: ['garmin'], note: 'Training Readiness + Body Battery + Stress during sleep' },
-      { icon: 'calendar', label: 'Long-Term Sleep Trends', devices: ['fitbit'], note: '10-metric monthly Sleep Profile + Sleep Animals' },
-      { icon: 'mic', label: 'Snoring Detection', devices: ['fitbit'], note: 'Only device with on-device mic for snoring' },
       { icon: 'brain', label: 'Sleep Coaching', devices: ['garmin'], note: 'Personalized sleep need estimation from HRV and activity' },
       { icon: 'moon', label: 'Nap Tracking (with Stages)', devices: ['oura'], note: 'Only device providing full stage data for naps' },
       { icon: 'heart', label: 'Heart & Vitals Coverage', devices: ['oura', 'fitbit', 'appleWatch', 'garmin'], note: 'All track HR, HRV, SpO2, Respiratory Rate, Temp' },
@@ -487,14 +450,12 @@ class KygoSleepMetrics extends HTMLElement {
         { label: 'ScienceDirect: Oura OSSA 2.0 Validation', url: 'https://www.sciencedirect.com/science/article/pii/S1389945724000200' }
       ],
       fitbit: [
-        { label: 'Google Support: Sleep Score', url: 'https://support.google.com/fitbit/answer/14236513?hl=en' },
+        { label: 'Google Support: Sleep Score', url: 'https://support.google.com/googlehealth/answer/14236513?hl=en' },
         { label: 'Google Support: Sleep Stages', url: 'https://support.google.com/fitbit/answer/14236712?hl=en' },
-        { label: 'Google Support: Sleep Profile', url: 'https://support.google.com/fitbit/answer/14236407?hl=en' },
-        { label: 'Google Blog: Sleep Profile', url: 'https://blog.google/products/fitbit/sleep-profile/' },
+        { label: 'Google Support: Track Sleep with Google Health', url: 'https://support.google.com/googlehealth/answer/14236407?hl=en' },
+        { label: 'Google Support: Changes in the Google Health App', url: 'https://support.google.com/googlehealth/answer/17068213?hl=en' },
+        { label: 'Google Support: Readiness Score', url: 'https://support.google.com/fitbit/answer/14236710?hl=en' },
         { label: 'Fitbit: Sleep Technology', url: 'https://www.fitbit.com/global/us/technology/sleep' },
-        { label: 'Android Police: Sleep Score Calculation', url: 'https://www.androidpolice.com/fitbit-sleep-score-calculation-explainer/' },
-        { label: "Tom's Guide: Snore Detection", url: 'https://www.tomsguide.com/news/fitbit-is-rolling-out-snore-and-noise-detection' },
-        { label: 'My Healthy Apple: Snoring Features', url: 'https://www.myhealthyapple.com/how-to-setup-and-use-fitbit-snoring-detection-features/' }
       ],
       appleWatch: [
         { label: 'Apple Support: Sleep Score', url: 'https://support.apple.com/guide/watch/view-your-sleep-score-apded441a669/watchos' },
@@ -1045,7 +1006,7 @@ class KygoSleepMetrics extends HTMLElement {
       slug: 'sleep-metrics',
       hook: `See which of your sleep metrics actually moved, and what moved it.`,
       headline: `Your wearable records it. <span>Kygo explains it.</span>`,
-      sub: `Tracking 38 metrics is not the same as knowing which one moved. Kygo connects your sleep data to your nutrition and training.`
+      sub: `Tracking 34 metrics is not the same as knowing which one moved. Kygo connects your sleep data to your nutrition and training.`
     };
   }
 
@@ -1178,7 +1139,7 @@ class KygoSleepMetrics extends HTMLElement {
               <div class="hv-body">
                 <div class="hv-big">${hs.bestN}<span class="unit">/${hs.metrics}</span></div>
                 <div class="hv-text">
-                  <p>metrics tracked by <strong>${hs.bestName}</strong>, the widest coverage of any device here, and still barely half the list.</p>
+                  <p>metrics tracked by <strong>${hs.bestName}</strong>, the widest coverage of any device here, and still about two thirds of the list.</p>
                   <span class="hv-src">Counted from each brand's own documentation</span>
                 </div>
               </div>
@@ -1250,7 +1211,7 @@ class KygoSleepMetrics extends HTMLElement {
 
       <footer class="tool-footer" style="background:#F1F5F9">
         <div class="container">
-          <p class="footer-copyright">Data sourced from official manufacturer documentation. Last updated February 2025.</p>
+          <p class="footer-copyright">Data sourced from official manufacturer documentation. Google Health and Apple sleep features checked December 2026. Last updated December 2026.</p>
           <p class="footer-copyright footer-affiliate">As an Amazon Associate, Kygo Health earns from qualifying purchases. Product links on this page are affiliate links; we may earn a commission at no extra cost to you.</p>
         </div>
       </footer>
@@ -1625,12 +1586,12 @@ class KygoSleepMetrics extends HTMLElement {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       'name': 'Sleep Metrics Comparison Tool',
-      'description': 'Compare every sleep metric tracked by Oura Ring, Fitbit, Apple Watch, and Garmin. 38 metrics across 10 categories including sleep stages, HRV, SpO2, respiratory rate, sleep apnea detection, and more. See what each device tracks, exclusive features, and how they measure each metric.',
+      'description': 'Compare every sleep metric tracked by Oura Ring, Fitbit, Apple Watch, and Garmin. 34 metrics across 9 categories including sleep stages, HRV, SpO2, respiratory rate, sleep apnea detection, and more. See what each device tracks, exclusive features, and how they measure each metric.',
       'applicationCategory': 'HealthApplication',
       'operatingSystem': 'Web',
       'url': 'https://www.kygo.app/tools/sleep-metrics',
       'datePublished': '2026-02-01',
-      'dateModified': '2026-03-18',
+      'dateModified': '2026-12-22',
       'softwareVersion': '1.0',
       'inLanguage': 'en',
       'isAccessibleForFree': true,
@@ -1638,7 +1599,7 @@ class KygoSleepMetrics extends HTMLElement {
       'author': { '@type': 'Organization', 'name': 'Kygo Health', 'url': 'https://www.kygo.app', 'logo': 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png' },
       'publisher': { '@type': 'Organization', 'name': 'Kygo Health', 'url': 'https://www.kygo.app' },
       'alternateName': 'Kygo Sleep Metrics Comparison Tool',
-      'featureList': 'Compare 4 wearable brands, 38 sleep metrics, 10 metric categories, exclusive feature identification, sensor technology details',
+      'featureList': 'Compare 4 wearable brands, 34 sleep metrics, 9 metric categories, exclusive feature identification, sensor technology details',
       'keywords': 'sleep metrics comparison, Oura Ring sleep tracking, Apple Watch sleep tracking, Fitbit sleep tracking, Garmin sleep tracking, wearable sleep features, sleep stage tracking, sleep apnea detection, HRV tracking, best wearable for sleep'
     };
     const script = document.createElement('script');

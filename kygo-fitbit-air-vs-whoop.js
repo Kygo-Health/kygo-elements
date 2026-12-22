@@ -89,7 +89,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
     this.render();
     this._bindEvents();
     this._setupAnimations();
-    __seo(this, 'Google Fitbit Air vs WHOOP: Accuracy, Specs & Cost Compared (2026), updated June 2026. Accuracy: for heart rate and HRV WHOOP wins (resting HR CCC 0.91 / 3.0% MAPE vs ECG, ~99% sleep HRV agreement, 1-second storage and bicep/apparel pods near chest-strap), while Google Fitbit Air uses Pixel Watch-class wrist PPG (workout HR ~73.6% within range). Sleep is closely matched: Fitbit 4-stage agreement kappa 0.42-0.55, WHOOP best-of-six deep-sleep detection 69.6%, REM 62.0%; both ~85-90% sleep/wake. Calories are weak on both: Fitbit ~65.6% accurate, WHOOP no validated figure, expect plus or minus 20-30% in mixed exercise. Neither Google Fitbit Air (May 2026) nor WHOOP 5.0/MG (April 2025) has device-specific independent validation yet; figures come from inherited Fitbit/Pixel and WHOOP 4.0 platforms. Compare Google Fitbit Air, WHOOP 5.0, and WHOOP MG specs side by side. Filter by sensors, battery, price, health metrics, and 3-year cost of ownership. Google Fitbit Air released May 26, 2026 at $99.99 with optional $9.99/mo Premium AI coach. WHOOP 5.0 and MG released April 2025 with required subscriptions: WHOOP One $199/yr, Peak $239/yr, Life $359/yr (MG hardware required for Life). HR sampling: Google Fitbit Air every 2 seconds vs WHOOP every 1 second (2x more frequent). Pod weight: Google Fitbit Air 5.2g vs WHOOP ~10g. Water resistance: Google Fitbit Air 50m vs WHOOP 10m IP68. Battery: Google Fitbit Air 7 days vs WHOOP 14 days. WHOOP MG only device with FDA-cleared ECG and Blood Pressure Insights. WHOOP supports bicep, calf, and apparel pods. Google Fitbit Air wrist-only at launch. 3-year total cost of ownership: Google Fitbit Air $100 core, $396 with AI; WHOOP One $597, WHOOP Life with MG $1,077. Google Fitbit Air does not require subscription for core function. WHOOP devices are bricked without active subscription. Both work with Android and iOS. Both use phone GPS. Both have SpO2, skin temperature, sleep stages, VO2 Max, and cycle health.');
+    __seo(this, 'Google Fitbit Air vs WHOOP: Accuracy, Specs & Cost Compared (2026), updated December 2026. Accuracy: for heart rate and HRV WHOOP wins (resting HR CCC 0.91 / 3.0% MAPE vs ECG, ~99% sleep HRV agreement, 1-second storage and bicep/apparel pods near chest-strap), while Google Fitbit Air uses Pixel Watch-class wrist PPG (workout HR ~73.6% within range). Sleep is closely matched: Fitbit 4-stage agreement kappa 0.42-0.55, WHOOP best-of-six deep-sleep detection 69.6%, REM 62.0%; both ~85-90% sleep/wake. Calories are weak on both: Fitbit ~65.6% accurate, WHOOP no validated figure, expect plus or minus 20-30% in mixed exercise. Neither Google Fitbit Air (May 2026) nor WHOOP 5.0/MG (April 2025) has device-specific independent validation yet; figures come from inherited Fitbit/Pixel and WHOOP 4.0 platforms. Compare Google Fitbit Air, WHOOP 5.0, and WHOOP MG specs side by side. Filter by sensors, battery, price, health metrics, and 3-year cost of ownership. Google Fitbit Air released May 26, 2026 at $99.99 with optional $9.99/mo Premium AI coach. WHOOP 5.0 and MG released April 2025 with required subscriptions: WHOOP One $199/yr, Peak $239/yr, Life $359/yr (MG hardware required for Life). HR sampling: Google Fitbit Air every 2 seconds vs WHOOP every 1 second (2x more frequent). Pod weight: Google Fitbit Air 5.2g vs WHOOP ~10g. Water resistance: Google Fitbit Air 50m vs WHOOP 10m IP68. Battery: Google Fitbit Air 7 days vs WHOOP 14 days. WHOOP MG is the only one with an FDA-cleared ECG; its Blood Pressure Insights are not FDA-cleared. WHOOP supports bicep, calf, and apparel pods. Google Fitbit Air is wrist-only. 3-year total cost of ownership: Google Fitbit Air $100 core, $396 with AI; WHOOP One $597, WHOOP Life with MG $1,077. Google Fitbit Air does not require subscription for core function. WHOOP devices stop collecting data once the membership ends. Both work with Android and iOS. Both use phone GPS. Both have SpO2, skin temperature, sleep stages, VO2 Max, and cycle health.');
     this._injectStructuredData();
   }
 
@@ -124,7 +124,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
         { name: 'Strength training', info: 'Resistance load detection', air: 'Basic', whoop5: 'Better axes; manual log recommended', whoopMG: 'Same as 5.0', winner: 'whoop' },
         { name: 'Wear locations', info: 'Where the sensor can sit', air: 'Wrist only', whoop5: y('Wrist · bicep · calf · apparel pods'), whoopMG: y('Wrist · bicep · calf · apparel pods'), winner: 'whoop' },
         { name: 'Sleep stages', info: 'REM/Deep/Light scoring', air: 'Yes + Smart Wake alarm', whoop5: 'Yes + Sleep Coach (exact bedtime)', whoopMG: 'Same', winner: 'tie' },
-        { name: 'VO₂ Max', info: 'Aerobic fitness estimate', air: y('Pixel Watch 4 algos'), whoop5: 'Yes', whoopMG: 'Yes', winner: 'tie' },
+        { name: 'VO₂ Max', info: 'Aerobic fitness estimate', air: 'Outdoor runs with phone GPS only', whoop5: 'Yes', whoopMG: 'Yes', winner: 'tie' },
       ],
       'Form & Battery': [
         { name: 'Pod weight', info: 'The sensor module alone', air: y('5.2 g'), whoop5: '~10 g', whoopMG: '~10 g', winner: 'air' },
@@ -158,19 +158,19 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
     return [
       { icon: 'wallet', label: 'For the budget', pick: 'Fitbit Air', reason: '~$100 (or ~$396 with AI Coach over 3 yrs) vs $597–1,077 for WHOOP. No subscription required for core tracking.', price: '$99.99', yrly: '· no required sub' },
       { icon: 'athlete', label: 'For the athlete', pick: 'WHOOP 5.0', reason: '2× more frequent HR data storage (1-sec vs 2-sec, per official specs). Bicep & apparel pods rival chest-strap accuracy. 145+ activities vs 40+.', price: '$199/yr', yrly: '· One tier' },
-      { icon: 'stethoscope', label: 'For medical-grade', pick: 'WHOOP MG', reason: 'Only device with FDA-cleared ECG, ECG-confirmed AFib detection, and daily Blood Pressure Insights (cuff calibration).', price: '$359/yr', yrly: '· Life tier' },
+      { icon: 'stethoscope', label: 'For medical-grade', pick: 'WHOOP MG', reason: 'Only one here with an FDA-cleared ECG and ECG-confirmed AFib detection. It adds daily Blood Pressure Insights (cuff calibration, not FDA-cleared).', price: '$359/yr', yrly: '· Life tier' },
       { icon: 'moon', label: 'For casual / sleep', pick: 'Fitbit Air', reason: 'Pixel Watch 4–class sleep & VO₂ Max algorithms in a 5.2g pod (12g with band). Smart Wake alarm. 7-day battery, 5-min top-up = 1 day.', price: '$99.99', yrly: '· 3-mo Premium trial' },
     ];
   }
 
   get _faqs() {
     return [
-      { q: 'Is Google Fitbit Air or WHOOP more accurate?', a: 'For heart rate and HRV, WHOOP is more accurate: it stores HR data every second, samples at 26 Hz, and (on the bicep or an apparel pod) approaches chest-strap accuracy, with resting HR validated at CCC 0.91 / 3.0% MAPE vs ECG and ~99% HRV agreement during sleep. For sleep staging the two are closely matched: Fitbit edges overall 4-stage agreement (κ 0.42–0.55) in independent testing, while WHOOP is the best of six devices at detecting deep sleep (69.6%). For calories, neither is reliable: Fitbit lands around 65% accuracy and WHOOP has no independently validated figure. Important caveat: Google Fitbit Air (2026) and WHOOP 5.0/MG (2025) are too new for device-specific studies, so these numbers come from the Fitbit/Pixel and WHOOP 4.0 platforms they inherit.' },
+      { q: 'Is Google Fitbit Air or WHOOP more accurate?', a: 'For heart rate and HRV, WHOOP is more accurate: it stores HR data every second, samples at 26 Hz, and (on the bicep or an apparel pod) approaches chest-strap accuracy, with resting HR validated at CCC 0.91 / 3.0% MAPE vs ECG and ~99% HRV agreement during sleep. For sleep staging the two are closely matched: Fitbit edges overall 4-stage agreement (κ 0.42–0.55) in independent testing, while WHOOP is the best of six devices at detecting deep sleep (69.6%). For calories, neither is reliable: Fitbit lands around 65% accuracy and WHOOP has no independently validated figure. Important caveat: Google Fitbit Air (2026) and WHOOP 5.0/MG (2025) still have no device-specific independent study we could find, so these numbers come from the Fitbit/Pixel and WHOOP 4.0 platforms they inherit.' },
       { q: 'How accurate is the Google Fitbit Air?', a: 'Google Fitbit Air hasn\'t been independently validated yet, but it runs Pixel Watch 4–class algorithms on a wrist PPG sensor. Based on the recent Fitbit/Pixel lineage, expect strong resting and overnight heart-rate accuracy, solid sleep/wake detection (~85–90% 2-stage agreement) and moderate 4-stage sleep staging (κ around 0.42–0.55), workout heart rate around 73% within range (wrist PPG struggles with rapid intensity changes), and weak calorie estimation (~65%, like most wearables). It records HR every 2 seconds vs WHOOP\'s every 1 second.' },
       { q: 'Is Google Fitbit Air actually a WHOOP killer?', a: 'They\'re aimed at different buyers and different budgets. Google Fitbit Air is $99.99 once, with no required subscription for core tracking. WHOOP is $0 hardware but $199–359/yr forever, and the device stops working if you cancel. For most people the price gap is the headline story; WHOOP MG\'s FDA-cleared ECG and bicep/apparel pods justify the cost for a smaller, more specific audience.' },
       { q: 'Does 2-sec vs 1-sec HR storage actually matter for me?', a: 'For sleep, resting heart rate, and daily steps: basically nothing. Both devices produce solid scores. For high-intensity workouts or anyone who wants a more granular timeline of their HR, WHOOP\'s tighter 1-second storage shows more data points per minute but you are paying a lot more for this difference.' },
       { q: 'Can I use both?', a: 'Yes: WHOOP on the bicep for workouts, Fitbit Air at night for sleep + recovery. Kygo can pull data from both and treat them as a single signal, automatically picking the more reliable source per metric.' },
-      { q: 'What happens to a WHOOP if I cancel my subscription?', a: 'The device stops working. WHOOP\'s entire value is in the membership; the hardware is free but disabled without an active sub. Fitbit Air is the opposite: you own the hardware outright and Premium ($9.99/mo) is purely additive (mainly the AI Coach).' },
+      { q: 'What happens to a WHOOP if I cancel my subscription?', a: 'It keeps working until your paid term ends, then stops collecting and analyzing data. WHOOP\'s entire value is in the membership; the hardware is free but disabled without an active sub. Fitbit Air is the opposite: you own the hardware outright and Premium ($9.99/mo) is purely additive (mainly the AI Coach).' },
       { q: 'Does Kygo work with both?', a: 'Yes. Kygo connects to Fitbit, WHOOP, Oura, Apple Health, Garmin, and Samsung Galaxy Watch. Pick whichever wearable suits you; Kygo handles the cross-source correlations to your nutrition.' },
     ];
   }
@@ -635,7 +635,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
         <div class="hero-light-inner">
           <div class="hero-grid">
             <div class="hero-copy">
-              <div class="hero-pill"><span class="dot"></span> UPDATED JUNE 2026</div>
+              <div class="hero-pill"><span class="dot"></span> UPDATED DECEMBER 2026</div>
               <h1>Google Fitbit Air vs WHOOP: Accuracy, Specs &amp; Cost <span class="hl">Compared (2026)</span></h1>
               <p class="hero-lede">Same screenless silhouette. Two completely different bets. Compare every sensor, see the <strong>real accuracy numbers</strong> for heart rate, sleep, and calories, and calculate your true 3-year cost.</p>
               <div class="hero-devices">
@@ -730,7 +730,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
           <div class="acc-grid animate-on-scroll">${this._renderAccuracy()}</div>
           <div class="acc-note animate-on-scroll">
             <span class="acc-note-ico">${this._icon('stethoscope')}</span>
-            <p><strong>A note on validation.</strong> Both Fitbit Air (May 2026) and WHOOP 5.0/MG (April 2025) are too new for published device-specific independent studies. The figures above come from the sensor platforms they inherit (recent Fitbit and Pixel Watch models, and WHOOP 4.0), tested against gold standards. Treat them as the best available evidence, not a measurement of these exact units.</p>
+            <p><strong>A note on validation.</strong> Fitbit Air (May 2026) and WHOOP 5.0/MG (April 2025) are both still without a published device-specific independent study that we could find as of December 2026. The figures above come from the sensor platforms they inherit (recent Fitbit and Pixel Watch models, and WHOOP 4.0), tested against gold standards. Treat them as the best available evidence, not a measurement of these exact units.</p>
           </div>
         </div>
       </section>
@@ -769,7 +769,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
               <h4>Three technical gaps</h4>
               <ul>
                 <li><span class="num-tag">1</span><span><strong>HR data resolution.</strong> WHOOP stores HR data every 1 sec; Fitbit Air every 2 sec (Google's official spec). 2× the granularity in your HR timeline.</span></li>
-                <li><span class="num-tag">2</span><span><strong>Wear flexibility.</strong> WHOOP supports bicep, calf, and apparel pods (sleeves, shorts, sports bras). Fitbit Air is wrist-only at launch.</span></li>
+                <li><span class="num-tag">2</span><span><strong>Wear flexibility.</strong> WHOOP supports bicep, calf, and apparel pods (sleeves, shorts, sports bras). Fitbit Air is wrist-only.</span></li>
                 <li><span class="num-tag">3</span><span><strong>Medical-grade sensors.</strong> Only WHOOP MG has FDA-cleared ECG and daily Blood Pressure Insights from cuff calibration.</span></li>
               </ul>
             </div>
@@ -777,7 +777,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
               <h4>Three commercial gaps</h4>
               <ul>
                 <li><span class="num-tag">1</span><span><strong>Hardware cost.</strong> Fitbit Air is $99.99 once. WHOOP hardware is free, but with a mandatory annual subscription.</span></li>
-                <li><span class="num-tag">2</span><span><strong>Subscription model.</strong> Fitbit Air's is optional ($9.99/mo for AI Coach). WHOOP devices are bricked without an active membership.</span></li>
+                <li><span class="num-tag">2</span><span><strong>Subscription model.</strong> Fitbit Air's is optional ($9.99/mo for AI Coach). WHOOP devices stop collecting data once the membership ends.</span></li>
                 <li><span class="num-tag">3</span><span><strong>3-year TCO.</strong> Fitbit Air ~$100 (core) or ~$460 (with AI). WHOOP $597 (One) to $1,077 (Life with MG).</span></li>
               </ul>
             </div>
@@ -805,7 +805,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
       <footer class="tool-footer" style="background:#fff">
         <div class="container">
           <p class="footer-disclaimer">This content is for informational purposes only and is not medical advice. Always consult a qualified healthcare provider before starting any supplement, exercise program, or lifestyle change.</p>
-          <p class="footer-copyright">Data sourced from official manufacturer specifications, peer-reviewed validation studies (Dial 2025, Schyvens/Antwerp 2025, Robbins 2024), and independent meta-analyses. Last updated June 2026.</p>
+          <p class="footer-copyright">Data sourced from official manufacturer specifications, peer-reviewed validation studies (Dial 2025, Schyvens/Antwerp 2025, Robbins 2024), and independent meta-analyses. Google specs and prices checked December 22, 2026. Last updated December 2026.</p>
           <p class="footer-copyright footer-affiliate">As an Amazon Associate, Kygo Health earns from qualifying purchases. Product links on this page are affiliate links; we may earn a commission at no extra cost to you.</p>
         </div>
       </footer>
@@ -817,7 +817,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
   // read it, so the verdict is restated here as plain text.
   _renderTLDR() {
     return `
-      <p class="tldr-lead"><strong>Fitbit Air</strong> ($99.99, May 2026) and <strong>WHOOP 5.0 / MG</strong> ($199–359/yr, April 2025) are both screenless trackers, but opposite bets. Fitbit Air is buy-once with no required subscription; WHOOP is subscription-only and bricks if you cancel. Here's who each is for.</p>
+      <p class="tldr-lead"><strong>Fitbit Air</strong> ($99.99, May 2026) and <strong>WHOOP 5.0 / MG</strong> ($199–359/yr, April 2025) are both screenless trackers, but opposite bets. Fitbit Air is buy-once with no required subscription; WHOOP is subscription-only and stops collecting data once the membership ends. Here's who each is for.</p>
       <div class="cmp-blocks">
         <div class="cmp-block">
           <h3>Pick Fitbit Air if…</h3>
@@ -1107,7 +1107,7 @@ class KygoFitbitAirVsWhoop extends HTMLElement {
         'inLanguage': 'en',
         'isAccessibleForFree': true,
         'datePublished': '2026-05-08',
-        'dateModified': '2026-06-12',
+        'dateModified': '2026-12-22',
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
         'author': { '@type': 'Organization', 'name': 'Kygo Health', 'url': 'https://www.kygo.app' },
         'publisher': { '@type': 'Organization', 'name': 'Kygo Health', 'url': 'https://www.kygo.app', 'logo': 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png' },

@@ -99,7 +99,7 @@ class KygoOura5vs4 extends HTMLElement {
   // winner: 'ring5' | 'ring4' | null (tie / not a "win")
   get _diffRows() {
     return [
-      { feature: 'Released', ring4: 'Oct 2024', ring5: 'May 28, 2026 (ships June 4)', winner: null },
+      { feature: 'Released', ring4: 'Oct 2024', ring5: 'May 28, 2026', winner: null },
       { feature: 'Launch price (hardware)', info: 'Before membership', ring4: '$349', ring5: '$399–499', winner: 'ring4' },
       { feature: 'Weight', info: 'Varies by size', ring4: '3.3–5.2 g', ring5: '2–2.6 g', winner: 'ring5' },
       { feature: 'Thickness', info: 'At thinnest point', ring4: '2.88 mm', ring5: '2.28 mm', winner: 'ring5' },
@@ -391,7 +391,7 @@ class KygoOura5vs4 extends HTMLElement {
   _relatedTools() {
     return [
       {
-        title: 'Oura Ring 5 vs 4 vs 3',
+        title: 'Oura Ring Comparison: All Generations',
         blurb: 'Every spec across three Oura generations, peer-reviewed accuracy, and the real 3-year cost.',
         url: 'https://www.kygo.app/tools/oura-ring-comparison-tool',
         meta: 'Wearables · 3 generations',
@@ -953,7 +953,7 @@ class KygoOura5vs4 extends HTMLElement {
             <span class="blog-cta-tag">All 3 gens</span>
             <div class="blog-cta-body">
               <div class="blog-cta-kicker">Own a Gen 3, or weighing all three?</div>
-              <div class="blog-cta-title">Compare all three generations <span class="yr">(Ring 5 vs 4 vs 3)</span></div>
+              <div class="blog-cta-title">Oura Ring comparison <span class="yr">(all three generations)</span></div>
               <div class="blog-cta-sub">Full spec table, peer-reviewed accuracy, and a 3-year cost calculator across every current Oura generation.</div>
             </div>
             <span class="blog-cta-arrow">${this._icon('arrowRight')}</span>

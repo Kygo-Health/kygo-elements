@@ -1069,13 +1069,13 @@ class KygoSensorComparison extends HTMLElement {
       },
       {
         title: 'Sleep Metrics Comparison',
-        blurb: 'Compare 38 sleep metrics tracked by Oura, Fitbit, Apple Watch and Garmin across 10 categories.',
+        blurb: 'Compare 34 sleep metrics tracked by Oura, Fitbit, Apple Watch and Garmin across 9 categories.',
         url: 'https://www.kygo.app/tools/sleep-metrics',
         meta: 'Sleep · 29 sources',
         motif: { motif: 'dots', caption: 'Metrics tracked', dots: [{ label: 'Oura', n: 9 }, { label: 'Garmin', n: 7 }, { label: 'Apple', n: 6 }, { label: 'Fitbit', n: 5 }] }
       },
       {
-        title: 'Oura Ring 5 vs 4 vs 3',
+        title: 'Oura Ring Comparison: All Generations',
         blurb: 'Every spec across three Oura generations, peer-reviewed accuracy, and the real 3-year cost.',
         url: 'https://www.kygo.app/tools/oura-ring-comparison-tool',
         meta: 'Wearables · 3 generations',
