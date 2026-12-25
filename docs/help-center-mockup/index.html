@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kygo website help mockup</title>
-<meta name="claude:search" content="Clickable mockup of a help center and FAQ for the Kygo website. Two tabs share one search: Using Kygo has topics, answers and picture guides, About Kygo has questions people ask before they start. White cards on light gray with green buttons.">
+<meta name="claude:search" content="Clickable mockup of a help center and FAQ for the Kygo website. Two tabs share one search: About Kygo opens first with questions people ask before they start, Using Kygo has topics, answers and picture guides. White cards on light gray with green buttons.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--page:#f1f5f9;--green:#22c55e;--gtext:#15803d}
@@ -83,13 +83,13 @@ footer .new{color:#4ade80!important;font-weight:600!important}
 }
 </style></head><body>
 <div class="note"><div class="wrap">Mockup. This page would be <b id="url"></b></div></div>
-<header><div class="wrap"><a class="logo" href="#home"><img src="img/logo.png" alt="">Kygo</a><nav><a>How It Works</a><a class="on" href="#about">FAQ</a><a>Blog</a><a>Tools</a><a>Contact</a></nav><span><a class="btn">Start free trial</a><i class="menu" aria-hidden="true"></i></span></div></header>
+<header><div class="wrap"><a class="logo" href="#about"><img src="img/logo.png" alt="">Kygo</a><nav><a>How It Works</a><a class="on" href="#about">FAQ</a><a>Blog</a><a>Tools</a><a>Contact</a></nav><span><a class="btn">Start free trial</a><i class="menu" aria-hidden="true"></i></span></div></header>
 <div class="hero"><div class="wrap"><h1 id="h">How can we help?</h1>
 <div class="search"><i class="i" data-i="search-outline"></i><input id="s" type="search" placeholder="Search help" aria-label="Search help" autocomplete="off"><button id="x" aria-label="Clear search" hidden><i class="i" data-i="close-circle"></i></button></div>
-<div class="tabs"><a href="#home" id="t1">Using Kygo</a><a href="#about" id="t2">About Kygo</a></div></div></div>
+<div class="tabs"><a href="#about" id="t2">About Kygo</a><a href="#home" id="t1">Using Kygo</a></div></div></div>
 <main class="wrap" id="m" aria-live="polite"></main>
 <div class="cta" id="cta" hidden><div class="wrap"><h2>See what moves you.</h2><a class="btn">Start your free trial</a></div></div>
-<footer><div class="wrap"><div><a class="logo" href="#home"><img src="img/logo.png" alt="">Kygo</a></div><div><h4>Product</h4><a>How It Works</a><a href="#about">FAQ</a><a>Web app</a></div><div><h4>Resources</h4><a class="new" href="#home">Help center (new)</a><a>Blog</a><a>Tools</a><a>Contact</a></div></div></footer>
+<footer><div class="wrap"><div><a class="logo" href="#about"><img src="img/logo.png" alt="">Kygo</a></div><div><h4>Product</h4><a>How It Works</a><a href="#about">FAQ</a><a>Web app</a></div><div><h4>Resources</h4><a class="new" href="#home">Help center (new)</a><a>Blog</a><a>Tools</a><a>Contact</a></div></div></footer>
 <script src="data.js"></script>
 <script>{
 const $=i=>document.getElementById(i),m=$('m'),s=$('s');
@@ -122,10 +122,10 @@ const about=()=>`<div class="cols"><div class="side">${ABOUT.map(o=>`<a href="#$
 function hits(v){const ws=v.toLowerCase().split(/\s+/).filter(Boolean).map(w=>w.length>4?w.replace(/s$/,''):w);
  return Object.values(find).map(q=>{const name=((q.title||'')+' '+q.question+' '+(q.search||'')).toLowerCase(),all=q.plain.toLowerCase();return ws.every(w=>all.includes(w))?[ws.filter(w=>name.includes(w)).length,q]:null}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(r=>r[1])}
 function results(v){const r=hits(v),part=(k,n)=>{const l=r.filter(q=>topicOf[q.id].side===k);return l.length?`<h2 class="lab">${n}</h2><div class="card">${l.map(q=>row(q,topicOf[q.id].title)).join('')}</div>`:''};
- return `<h2 class="title">${r.length?`${r.length} answer${r.length>1?'s':''}`:`No answers for “${esc(v)}”`}</h2>${r.length?part('help','Using Kygo')+part('about','About Kygo'):'<p>Try fewer words, or ask us.</p>'}${ask}`}
+ return `<h2 class="title">${r.length?`${r.length} answer${r.length>1?'s':''}`:`No answers for “${esc(v)}”`}</h2>${r.length?part('about','About Kygo')+part('help','Using Kygo'):'<p>Try fewer words, or ask us.</p>'}${ask}`}
 function open(id,on=true){const e=$(id);if(!e)return;const b=e.querySelector('button'),a=$('a-'+id);if(on&&!a.innerHTML)a.innerHTML=answer(find[id]);a.hidden=!on;b.setAttribute('aria-expanded',on);e.toggleAttribute('data-open',on)}
 let view='';
-function show(){const h=location.hash.slice(1)||'home',q=find[h],t=q?topicOf[h]:[...HELP,...ABOUT].find(o=>o.id===h),side=h==='about'||t?.side==='about'?'about':'help',v=side==='about'?'about':t?t.id:'home';
+function show(){const h=location.hash.slice(1)||'about',q=find[h],t=q?topicOf[h]:[...HELP,...ABOUT].find(o=>o.id===h),side=h==='about'||t?.side==='about'?'about':'help',v=side==='about'?'about':t?t.id:'home';
  s.value='';$('x').hidden=true;
  if(v!==view){m.innerHTML=v==='home'?home():v==='about'?about():topic(t);view=v}
  $('t1').className=side==='help'?'on':'';$('t2').className=side==='about'?'on':'';$('cta').hidden=side!=='about';
