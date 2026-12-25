@@ -56,7 +56,8 @@ Every content component implements `_injectStructuredData()`, called once from
 | `kygo-sensor-comparison.js` | `data-kygo-sensor-comparison-ld` | WebApplication, FAQPage, BreadcrumbList, Offer, Organization |
 | `kygo-oura-ring-comparison.js` | `data-kygo-oura-ld` | WebApplication, FAQPage, BreadcrumbList, Offer, Organization |
 | `kygo-fitbit-air-vs-whoop.js` | `data-kygo-fitbitair-whoop-ld` | WebApplication, FAQPage, BreadcrumbList, Offer, Organization |
-| `kygo-faq-section.js` | — | **none** (FAQPage intentionally site-level; empty `_injectStructuredData()`). Site-level source of truth: `FAQ-Rewrite-2026-09-11.jsonld.json`, which carries the web-version and phone-app questions added 2026-09-14. |
+| `kygo-help-center.js` (`kygo-faq-section`, /faq) | — | **none** (FAQPage intentionally site-level). Source of truth: `seo/faq-page-jsonld.json`, written by `scripts/sync-help.mjs`: one block per line, 23 questions in 2 blocks. `FAQ-Rewrite-2026-09-11.*` is the old version. |
+| `kygo-help-center.js` (`kygo-help-center`, /help) | `data-kygo-help-ld` | WebPage, BreadcrumbList *(no FAQPage: that type belongs to /faq)* |
 | `kygo-cta.js` | — | **none** (shared CTA element; the homepage `SoftwareApplication` + `WebApplication` graph in the Wix head covers the platforms) |
 | `kygo-blog-post.js` | — | **none** (5 post-page widget sub-components; post `BlogPosting`/`FAQPage` handled site-level) |
 
@@ -138,7 +139,7 @@ serves from Wix**. So:
   in Wix — untested (re-verified 2026-10-14).
   stress-factors and oura-vs-ringconn keep an older, oversized Wix FAQ that predates the cap and
   can't be rewritten via the API without dropping it (content matches the component).
-- `/faq` deliberately splits its 14 questions across two Wix FAQPage blocks for the same reason.
+- `/faq` deliberately splits its questions across two Wix FAQPage blocks for the same reason.
 
 ## Schema notes & intentional omissions
 
@@ -146,7 +147,7 @@ Some pages **deliberately** skip a schema type to avoid injecting duplicate sche
 components render on the same Wix page. These are **not bugs** — each carries an explicit comment
 (`… managed via Wix site-level LD+JSON to avoid duplicate schema errors`):
 
-1. **`kygo-faq-section.js`** — empty `_injectStructuredData() {}`; FAQPage is handled at the Wix
+1. **`kygo-faq-section`** (in `kygo-help-center.js`) — empty `_injectStructuredData() {}`; FAQPage is handled at the Wix
    site level.
 2. **`kygo-deep-sleep-factors.js`** (and `kygo-rem-sleep.js`) — inject FAQPage + BreadcrumbList
    only. **Gap:** Wix does *not* serve WebApplication on either page (re-verified live

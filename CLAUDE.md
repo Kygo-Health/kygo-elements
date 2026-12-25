@@ -138,6 +138,15 @@ model depends on these being plain, directly-servable scripts.
 Because there's no test/CI gate, correctness is verified by **previewing in a browser**
 (see "Previewing" below). Be conservative: a broken file ships to production as-is.
 
+## Help center and FAQ (`kygo-help-center.js`)
+
+`/help` ("Using Kygo") and `/faq` ("About Kygo") are one component file with shared search and tabs;
+`kygo-faq-section.js` only loads it. FAQ answers are written by hand in its `ABOUT` list. The help
+answers, picture guides and icons come from the app: never edit them here, run
+`node scripts/sync-help.mjs` after the app's `faqData.js` or `helpGuides.js` changes (it also checks
+links and copy rules, and rewrites `seo/faq-page-jsonld.json` for the Wix SEO panel of `/faq`). Run it after an FAQ edit
+too. Preview both pages with `test-help.html`.
+
 ## Crawler markup (`seo/*.html`) — generated, never hand-edited
 
 AI crawlers (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot) don't run JavaScript, so a

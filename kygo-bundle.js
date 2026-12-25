@@ -401,7 +401,7 @@ class KygoProblemSection extends HTMLElement {
       'Logging takes so long you quit by week two'
     ];
     const kygoWay = [
-      'Answers start showing up in 7 days',
+      'Answers start showing up in 4 days',
       'See what moved your HRV, and by how much',
       "Stop cutting foods that don't affect you",
       'Photo, voice or chat, all under 10 seconds a meal'
@@ -619,7 +619,7 @@ class KygoInsightsSteps extends HTMLElement {
           <div class="section-header">
             <div class="kicker">How it works</div>
             <h2>From first meal to real answers</h2>
-            <p class="section-subtitle">Three steps. About a week of logging. Patterns you can actually act on.</p>
+            <p class="section-subtitle">Three steps. Your first patterns on day 4. Findings you can actually act on.</p>
           </div>
           <div class="steps-container">
             <div class="step-card" data-step="1">
@@ -1334,7 +1334,7 @@ class KygoInlineCta extends HTMLElement {
     this._parseWixAttributes();
     this.render();
     this._setupReveal();
-    __seo(this, 'Your patterns are already in your data. Go find them. Start Kygo on the web at app.kygo.app, or on iPhone and Android. 2-minute setup, every wearable connected (Oura, WHOOP, Polar, Apple Watch, Garmin, Fitbit), and first correlations in about 7 days. One account and one plan cover iOS, Android, and web.');
+    __seo(this, 'Your patterns are already in your data. Go find them. Start Kygo on the web at app.kygo.app, or on iPhone and Android. 2-minute setup, every wearable connected (Oura, WHOOP, Polar, Apple Watch, Garmin, Fitbit), and first patterns in 4 days. One account and one plan cover iOS, Android, and web.');
   }
   disconnectedCallback() {
     if (this._observer) this._observer.disconnect();
@@ -1412,7 +1412,7 @@ class KygoInlineCta extends HTMLElement {
           <div>
             <div class="band-headline">Your patterns are already in your data. <span>Go find them.</span></div>
             <div class="band-meta">
-              <span>2-min setup</span><span class="sep">&#8226;</span><span>Every wearable connected</span><span class="sep">&#8226;</span><span>First correlations in 7 days</span>
+              <span>2-min setup</span><span class="sep">&#8226;</span><span>Every wearable connected</span><span class="sep">&#8226;</span><span>First patterns in 4 days</span>
             </div>
           </div>
           <div class="band-btns">
@@ -1441,7 +1441,7 @@ class KygoFaq extends HTMLElement {
   connectedCallback() {
     this.render();
     this._observer = __revealOnScroll(this.shadowRoot.querySelector('.faq'));
-    __seo(this, 'Frequently asked questions about Kygo Health: nutrition tracking, wearable integration, AI-powered food logging, and personalized health insights. What is Kygo? Most apps show you a sleep or HRV score and stop there. Kygo, available on iPhone and Android, connects your wearable data to your food and supplements so you can see why your numbers move, not just what they are. Logging is effortless: snap a photo, use your voice, type it, or scan, with no manual database searching. Connect Garmin, Fitbit, Oura, Apple Health, and Health Connect to pull the most accurate metrics from each device, and Kygo correlates them with your sleep, HRV, energy, and recovery to reveal what actually works for you. Other common questions include how Kygo differs from calorie-only trackers (it shows food-body correlations), which wearables are supported (Oura Ring, Garmin, Fitbit, WHOOP, Polar, Apple Health, and Health Connect), how the AI food scanner works (photo recognition with over 5 million foods), and how long it takes to see correlations (about seven days of consistent logging).');
+    __seo(this, 'Frequently asked questions about Kygo Health: nutrition tracking, wearable integration, AI-powered food logging, and personalized health insights. What is Kygo? Most apps show you a sleep or HRV score and stop there. Kygo, available on iPhone and Android, connects your wearable data to your food and supplements so you can see why your numbers move, not just what they are. Logging is effortless: snap a photo, use your voice, type it, or scan, with no manual database searching. Connect Garmin, Fitbit, Oura, Apple Health, and Health Connect to pull the most accurate metrics from each device, and Kygo correlates them with your sleep, HRV, energy, and recovery to reveal what actually works for you. Other common questions include how Kygo differs from calorie-only trackers (it shows food-body correlations), which wearables are supported (Oura Ring, Garmin, Fitbit, WHOOP, Polar, Apple Health, and Health Connect), how the AI food scanner works (photo recognition with over 5 million foods), and how long it takes to see correlations (first patterns on day 4 of logging).');
   }
   _faqData() {
     return [
@@ -1453,7 +1453,7 @@ class KygoFaq extends HTMLElement {
       { q: 'What is Kygo?', a: 'Most apps show you a sleep or HRV score and stop there. Kygo, available on iPhone and Android, connects your wearable data to your food and supplements so you can see why your numbers move, not just what they are. Logging is effortless: snap a photo, use your voice, type it, or scan, with no manual database searching. Connect Garmin, Fitbit, Oura, Apple Health, and Health Connect to pull the most accurate metrics from each device.' },
       { q: 'How is Kygo different from MyFitnessPal?', a: 'MyFitnessPal tracks calories for weight loss. Kygo shows you how food affects your sleep, HRV, energy, and recovery by correlating your nutrition with your wearable data. It’s not about dieting, it’s about understanding your body’s unique responses.' },
       { q: 'Which devices do you support?', a: 'We integrate with Oura Ring, Garmin, Fitbit, WHOOP, Polar, Apple Health, and Health Connect. You can connect one device or multiple, we’ll combine the data to fill gaps and give you the most complete picture.' },
-      { q: 'How long until I see correlations?', a: 'Basic trends show immediately. Meaningful correlations typically appear after about seven days of consistent logging. The more data you provide, the better and more accurate your insights become.' },
+      { q: 'How long until I see correlations?', a: 'Basic trends show right away. Your first patterns appear on day 4 of logging. Vitamins, minerals and meal timing join in on day 7, and more of your wearable\'s metrics on day 15. Patterns get stronger as they keep holding up.' },
       { q: 'What does Kygo cost?', a: 'Kygo is free to download and starts with a 7-day free trial, then $49.99/year. That covers photo, voice, barcode and text logging, every wearable, food-body insights, supplement tracking, a daily factor spotlight, and nutrition write-back to Apple Health and Health Connect. Monthly ($9.99) and lifetime ($99.99) options are also available.' }
     ];
   }

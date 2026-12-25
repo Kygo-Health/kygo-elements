@@ -51,7 +51,7 @@ class KygoHiw extends HTMLElement {
     this._parseWixAttributes();
     this.render();
     this._setupFeatureReveal();
-    __seo(this, 'How Kygo Health works. Kygo connects your wearables with nutrition tracking to reveal personalized correlations between what you eat and how your body performs: sleep, HRV, resting heart rate, energy, and recovery. Step 1: log your food in seconds with photo AI, chat, barcode, voice, search, or saved meals, or import nutrition automatically from Apple Health and Health Connect. Step 2: connect a wearable in a tap (Oura Ring, Garmin, Fitbit, WHOOP, Polar, Apple Health, Google Health, or Health Connect) and Kygo pulls in sleep, HRV, resting heart rate, recovery, and activity on its own, picking the most accurate source for each metric. Step 3: after about seven days, Kygo grades every food and supplement against your metrics and shows what helps and what hurts, with evidence strength and same-day and next-day lag checks. Setup takes about two minutes. Kygo includes food-body insights, supplement tracking, unlimited photo logging, a daily factor spotlight, and nutrition write-back to Apple Health and Health Connect. It is free to download with a 7-day free trial, then $49.99 a year; monthly ($9.99) and lifetime ($99.99) options are also available. Your data is protected end to end: all traffic is encrypted with modern TLS, data is encrypted at rest with AES-256, accounts use bcrypt hashing and token-based authentication, every request is scoped so only you can reach your own data, and Kygo never sells your data. Wearable connections use official OAuth you can revoke anytime, and deleting your account permanently purges your data.');
+    __seo(this, 'How Kygo Health works. Kygo connects your wearables with nutrition tracking to reveal personalized correlations between what you eat and how your body performs: sleep, HRV, resting heart rate, energy, and recovery. Step 1: log your food in seconds with photo AI, chat, barcode, voice, search, or saved meals, or import nutrition automatically from Apple Health and Health Connect. Step 2: connect a wearable in a tap (Oura Ring, Garmin, Fitbit, WHOOP, Polar, Apple Health, Google Health, or Health Connect) and Kygo pulls in sleep, HRV, resting heart rate, recovery, and activity on its own, picking the most accurate source for each metric. Step 3: from day 4, Kygo grades every food and supplement against your metrics and shows what helps and what hurts, with evidence strength and same-day and next-day lag checks. Setup takes about two minutes. Kygo includes food-body insights, supplement tracking, unlimited photo logging, a daily factor spotlight, and nutrition write-back to Apple Health and Health Connect. It is free to download with a 7-day free trial, then $49.99 a year; monthly ($9.99) and lifetime ($99.99) options are also available. Your data is protected end to end: all traffic is encrypted with modern TLS, data is encrypted at rest with AES-256, accounts use bcrypt hashing and token-based authentication, every request is scoped so only you can reach your own data, and Kygo never sells your data. Wearable connections use official OAuth you can revoke anytime, and deleting your account permanently purges your data.');
     this._injectStructuredData();
   }
 
@@ -136,7 +136,7 @@ class KygoHiw extends HTMLElement {
         { q: 'What is Kygo?', a: 'Most apps show you a sleep or HRV score and stop there. Kygo, available on iPhone and Android, connects your wearable data to your food and supplements so you can see why your numbers move, not just what they are. Logging is effortless: snap a photo, use your voice, type it, or scan, with no manual database searching. Connect Garmin, Fitbit, Oura, Apple Health, and Health Connect to pull the most accurate metrics from each device.' },
         { q: 'How is Kygo different from MyFitnessPal?', a: 'MyFitnessPal tracks calories for weight loss. Kygo shows you how food affects your sleep, HRV, energy, and recovery by correlating your nutrition with your wearable data. It’s not about dieting, it’s about understanding your body’s unique responses.' },
         { q: 'Which devices do you support?', a: 'We integrate with Oura Ring, Garmin, Fitbit, WHOOP, Polar, Apple Health, and Health Connect. You can connect one device or multiple, we’ll combine the data to fill gaps and give you the most complete picture.' },
-        { q: 'How long until I see correlations?', a: 'Basic trends show immediately. Meaningful correlations typically appear after about seven days of consistent logging. The more data you provide, the better and more accurate your insights become.' },
+        { q: 'How long until I see correlations?', a: 'Basic trends show right away. Your first patterns appear on day 4 of logging. Vitamins, minerals and meal timing join in on day 7, and more of your wearable\'s metrics on day 15. Patterns get stronger as they keep holding up.' },
         { q: 'What does Kygo cost?', a: 'Kygo is free to download and starts with a 7-day free trial, then $49.99/year. That covers photo, voice, barcode and text logging, every wearable, food-body insights, supplement tracking, a daily factor spotlight, and nutrition write-back to Apple Health and Health Connect. Monthly ($9.99) and lifetime ($99.99) options are also available.' }
       ],
       showTimeline: this._getFlag('show-timeline', true),
@@ -241,15 +241,15 @@ class KygoHiw extends HTMLElement {
             <div class="hiw-tl-node">
               <div class="hiw-tl-dot hiw-tl-dot-b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:20px;height:20px;"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z"/></svg></div>
               <div class="hiw-tl-text">
-                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#15803D;margin-bottom:4px;">Day 7</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#15803D;margin-bottom:4px;">Day 4</div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px;">Patterns emerge</div>
-                <p style="font-size:14px;color:#475569;">Your first correlations unlock. Kygo Advisor starts calling out what helps and hurts.</p>
+                <p style="font-size:14px;color:#475569;">Your first patterns appear. Kygo Advisor starts calling out what helps and hurts.</p>
               </div>
             </div>
             <div class="hiw-tl-node">
               <div class="hiw-tl-dot hiw-tl-dot-c"><svg viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" style="width:20px;height:20px;"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div>
               <div class="hiw-tl-text">
-                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#15803D;margin-bottom:4px;">Day 14</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#15803D;margin-bottom:4px;">Day 15</div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px;">The full picture</div>
                 <p style="font-size:14px;color:#475569;">More metrics dial in. Pin experiments and watch the evidence grow stronger.</p>
               </div>
@@ -577,13 +577,13 @@ class KygoHiw extends HTMLElement {
               <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:76px;line-height:1;color:rgba(255,255,255,.09);animation:hiwUp .6s ease-out both;">03</div>
               <div style="font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#22C55E;margin:8px 0 12px;animation:hiwUp .6s ease-out .04s both;">Step 03 · Discover your patterns</div>
               <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-0.03em;margin-bottom:14px;color:#fff;animation:hiwUp .6s ease-out .08s both;">See what helps. See what hurts.</h2>
-              <p style="font-size:clamp(16px,2.2vw,18px);color:#94A3B8;max-width:440px;margin-bottom:0;animation:hiwUp .6s ease-out .12s both;">After about seven days, Kygo grades every food against your metrics and shows the ones that actually move the needle.</p>
+              <p style="font-size:clamp(16px,2.2vw,18px);color:#94A3B8;max-width:440px;margin-bottom:0;animation:hiwUp .6s ease-out .12s both;">From day 4, Kygo grades every food against your metrics and shows the ones that actually move the needle.</p>
             </div>
             <div class="hiw-s3-cta" style="margin-top:28px;">
               <div class="hiw-btnrow" style="margin-bottom:16px;animation:hiwUp .6s ease-out .18s both;">
                 <kygo-cta theme="dark" slug="how-it-works-step3" surface="home" align="left" note=""></kygo-cta>
               </div>
-              <p style="font-size:14px;color:#94A3B8;font-weight:500;max-width:440px;animation:hiwUp .6s ease-out .24s both;">Correlations unlock after about seven days of logging. Included with Pro.</p>
+              <p style="font-size:14px;color:#94A3B8;font-weight:500;max-width:440px;animation:hiwUp .6s ease-out .24s both;">Your first patterns appear on day 4 of logging. Included with Pro.</p>
             </div>
           </div>
         </div>
@@ -675,7 +675,7 @@ class KygoHiw extends HTMLElement {
         'step': [
           { '@type': 'HowToStep', 'position': 1, 'name': 'Log your food', 'text': 'Log a meal in seconds with photo AI, chat, barcode scanning, voice, search, or saved meals. Kygo does the macro and micronutrient math, and can import nutrition automatically from Apple Health and Health Connect.' },
           { '@type': 'HowToStep', 'position': 2, 'name': 'Connect your wearable', 'text': 'Link a wearable in a tap: Oura Ring, Garmin, Fitbit, WHOOP, Polar, Apple Health, or Health Connect. Kygo pulls in sleep, HRV, resting heart rate, recovery, and activity automatically, and picks the most accurate source for each metric.' },
-          { '@type': 'HowToStep', 'position': 3, 'name': 'Discover your patterns', 'text': 'After about seven days, Kygo grades every food and supplement against your metrics and shows what helps and what hurts by evidence strength, checking same-day and next-day lags. For example, "Dinner before 7pm raises deep sleep 23 minutes" or "Caffeine after 3pm lowers HRV 8 ms."' }
+          { '@type': 'HowToStep', 'position': 3, 'name': 'Discover your patterns', 'text': 'From day 4, Kygo grades every food and supplement against your metrics and shows what helps and what hurts by evidence strength, checking same-day and next-day lags. For example, "Dinner before 7pm raises deep sleep 23 minutes" or "Caffeine after 3pm lowers HRV 8 ms."' }
         ]
       };
       const s = document.createElement('script');

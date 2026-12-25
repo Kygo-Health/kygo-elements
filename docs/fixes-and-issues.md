@@ -610,3 +610,28 @@ paths, GA4 ID `G-P2224N75KY`, and GA tracking of both download CTAs (via `href` 
   supplements-by-metric, wearable-stress, wearable-accuracy. `calories-in-anything`
   is a third, separate pattern. Relevant to any cross-page UI (see the related-tools rollout).
   *(Severity P3 / architectural note.)*
+
+## Open — 2026-12-25 (help center, day 4 wording, privacy policy)
+
+- **#21 — Privacy policy page is behind the app's policy (Ryan edits it in Wix). *(Severity P1.)*** Source:
+  `mobile/src/components/auth/PrivacyPolicyContent.js` in the app repo (commit e6255042). Compared
+  with the live page 2026-12-25; section numbers 3.2 and 4.1 match.
+  1. "Last Updated" becomes **December 24, 2026**, at the top and in the closing line (live: November 26, 2026).
+     The effective date stays September 30, 2025.
+  2. Add to section 3.2: "Typed and spoken meals. When you type or say what you ate, the text of that
+     message is sent to Google Vertex AI to work out the foods and amounts."
+  3. The Google Cloud item in 4.1 becomes: "Photo recognition, supplement label reading, reading the
+     meals you type or say, and insight generation inside our own private Google Cloud project, as
+     described in section 3.2. This data is not used to train AI models and is not shared with any other party."
+
+  Other differences found. **Do not paste the whole app file over the live page**, it would undo these:
+  - Section 3.3 says opposite things. Live: "We do not pool your health, nutrition, or wearable data
+    with other users' data to train" any model. App: "We also build statistical models on nutrition
+    and health data across our users". Ryan has to say which is true.
+  - Only on the app: Polar (what it sends, the Polar Electro Oy sharing item, how to disconnect).
+    Missing from the live page although Polar is a live connection.
+  - Only on the live page: website email sign-ups (what is kept, how long, unsubscribing), the longer
+    ad measurement text naming Meta and TikTok, and section 12 on Washington and Nevada health data.
+- **#22 — Old "day 7" timing lives on in Wix.** First patterns appear on **day 4** (Ryan, 2026-12-25). Fixed
+  in the components. Still in Wix: the "GEO Static" Custom Code texts for About, FAQ, HIW and Directory
+  (served on every page) and the FAQPage JSON-LD in the `/faq` SEO panel.

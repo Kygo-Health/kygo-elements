@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Kygo help and FAQ · Live Preview</title><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#F1F5F9}</style></head>
+<body>
+<!-- Both pages in one preview: /faq and /help swap on the address, as the two Wix pages would. -->
+<script>
+const v='?v='+Date.now();
+function swap(){const faq=/^#?(about.*)?$/.test(location.hash),tag=faq?'kygo-faq-section':'kygo-help-center';
+  if(document.querySelector(tag))return;
+  document.querySelectorAll('kygo-faq-section,kygo-help-center').forEach(e=>e.remove());
+  const el=document.createElement(tag);el.setAttribute('faq-url','#about');el.setAttribute('help-url','#topics');el.setAttribute('asset-base','assets/help/');document.body.appendChild(el);scrollTo(0,0)}
+addEventListener('hashchange',swap);swap();
+['kygo-cta.js','kygo-faq-section.js'].forEach(f=>{const s=document.createElement('script');s.src=f+v;document.body.appendChild(s)});
+</script></body></html>

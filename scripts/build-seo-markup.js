@@ -35,7 +35,8 @@ const OUT = path.join(ROOT, 'seo');
 const TOOLS = {
   'kygo-home':                    { file: 'kygo-bundle.js',                    path: '/' },
   'kygo-hiw':                     { file: 'kygo-hiw-bundle.js',                path: '/how-it-works' },
-  'kygo-faq-section':             { file: 'kygo-faq-section.js',               path: '/faq' },
+  'kygo-faq-section':             { file: 'kygo-help-center.js',               path: '/faq' },
+  'kygo-help-center':             { file: 'kygo-help-center.js',               path: '/help' },
   'kygo-tools-page':              { file: 'kygo-tools.js',                     path: '/tools' },
   'kygo-contact-section':         { file: 'kygo-contact.js',                   path: '/contact' },
   'kygo-accuracy-factors':        { file: 'kygo-accuracy-factors.js',          path: '/tools/accuracy-factors' },

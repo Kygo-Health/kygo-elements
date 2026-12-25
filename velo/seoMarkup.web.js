@@ -13,6 +13,7 @@ const PAGES = {
   "/": "kygo-home",
   "/how-it-works": "kygo-hiw",
   "/faq": "kygo-faq-section",
+  "/help": "kygo-help-center",
   "/tools": "kygo-tools-page",
   "/contact": "kygo-contact-section",
   "/tools/accuracy-factors": "kygo-accuracy-factors",

@@ -12,7 +12,7 @@ This is the canonical list of every live URL on kygo.app. Tool descriptions and 
 
 ---
 
-## Site Pages (9)
+## Site Pages (10)
 
 | Page | URL |
 |------|-----|
@@ -20,7 +20,8 @@ This is the canonical list of every live URL on kygo.app. Tool descriptions and 
 | How It Works | https://www.kygo.app/how-it-works |
 | Tools (index) | https://www.kygo.app/tools |
 | Blog (index) | https://www.kygo.app/blog |
-| FAQ | https://www.kygo.app/faq |
+| FAQ (`kygo-faq-section`, "About Kygo") | https://www.kygo.app/faq |
+| Help center (`kygo-help-center`, "Using Kygo") | https://www.kygo.app/help (page not created yet, 2026-12-25) |
 | Contact | https://www.kygo.app/contact |
 | Privacy Policy | https://www.kygo.app/privacy-policy |
 | Terms & Conditions | https://www.kygo.app/terms-conditions |
