@@ -646,3 +646,7 @@ paths, GA4 ID `G-P2224N75KY`, and GA tracking of both download CTAs (via `href` 
 - **#23 — Fixed element height in Wix.** Wix gives a custom element the height it had in the editor as a
   minimum, and the section too. `kygo-help-center.js` clears both (`:host` min-height and `connectedCallback`),
   so the footer follows the text. In the editor, a new tag name only saves once the script URL loads.
+- **#25 — After an FAQ edit, publish the search data last.** The FAQPage tags on `/faq` (Wix page `k09dx`) are set
+  through the Item SEO Tags API with `publish: true`. A full site publish straight after left the live page on the
+  old questions, though the API showed the new ones as saved (2026-12-26). So: push, update the static FAQ embed,
+  publish the site, then set the tags last. Check the live page as Googlebot, because the API only reads the draft.
