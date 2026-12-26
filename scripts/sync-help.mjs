@@ -87,7 +87,8 @@ const stamp = old.includes(body) ? old.match(/UPDATED = '(.*?)'/)[1] : new Date(
 fs.writeFileSync(file, src.replace(old, () => `/* HELP:START (written by scripts/sync-help.mjs) */\n  const UPDATED = '${stamp}';\n\n  ${body}`));
 
 // ── FAQPage JSON-LD for Wix, split because Wix caps a script tag at 4,096 bytes ──
-const text = a => a.replace(/\[(.+?)\]\((.+?)\)/g, '$1 ($2)').replace(/\*\*/g, '').replace(/\n+(- )?/g, ' ');
+const text = a => a.replace(/\[(.+?)\]\((.+?)\)/g, '$1 ($2)').replace(/\*\*/g, '').replace(/^- /, '')
+  .replace(/([^.!?:])\n+(- )?/g, '$1. ').replace(/\n+(- )?/g, ' ');
 const page = qs => JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs });
 const blocks = [[]];
 ABOUT.flatMap(t => t.questions).forEach(q => {
