@@ -19,32 +19,34 @@
   const ABOUT = [
     { id: 'about-kygo', icon: 'information-circle-outline', title: 'What Kygo is', questions: [
       { id: 'about-what', question: 'What is Kygo?', answer: "Kygo is the food tracker for people who wear a tracker. You log what you eat, Kygo brings in your sleep, heart rate and recovery from your wearable, and it shows you which foods and habits help or hurt them.\n\nIt works on iPhone, Android and the web, with one account." },
-      { id: 'about-different', question: "How is it different from MyFitnessPal, Cronometer or my wearable's app?", answer: "Food trackers stop at what you ate. Wearable apps stop at what your body did. Kygo puts the two side by side and looks for patterns that are yours, such as late caffeine pushing back when you fall asleep." },
-      { id: 'about-need-wearable', question: 'Do I need a wearable?', answer: "No. Logging food, targets, vitamins and minerals, water and weight all work without one.\n\nYou need one to see how food lines up with your sleep, heart rate and recovery. Still choosing? Compare them with our free [wearable accuracy tool](https://www.kygo.app/tools/wearable-accuracy)." },
-      { id: 'about-wearables', question: 'Which wearables and apps work with Kygo?', more: 'connect-a-device', answer: "**Oura**, **Garmin**, **WHOOP**, **Polar**, **Google Health** (Fitbit), **Apple Health** on iPhone and **Health Connect** on Android. Apple Watch comes in through Apple Health, and Samsung Health through Health Connect.\n\nYou can connect more than one. Kygo uses one source for each number, so nothing is counted twice." },
-      { id: 'about-platforms', question: 'Does it work on iPhone, Android and a computer?', more: 'other-phones-and-web', answer: "Yes, all three. Sign in with the same account and everything stays in step.\n\nA few things need the phone app: Apple Health, Health Connect, reminders and widgets." },
+      { id: 'about-different', question: "How is Kygo different from MyFitnessPal, Cronometer or my wearable's app?", answer: "Food trackers stop at what you ate. Wearable apps stop at what your body did. Kygo puts the two side by side and looks for patterns that are yours, such as late caffeine pushing back when you fall asleep." },
+      { id: 'about-need-wearable', question: 'Do I need a wearable to use Kygo?', answer: "No. Logging food, targets, vitamins and minerals, water and weight all work without one.\n\nYou need one to see how food lines up with your sleep, heart rate and recovery. Still choosing? Compare them with our free [wearable accuracy tool](https://www.kygo.app/tools/wearable-accuracy)." },
+      { id: 'about-wearables', question: 'Which wearables and apps work with Kygo?', more: 'connect-a-device', answer: "**Oura**, **Garmin**, **WHOOP**, **Polar**, **Google Health** (Fitbit), **Apple Health** on iPhone and **Health Connect** on Android. Apple Watch comes in through Apple Health, and Samsung Health through Health Connect." },
+      { id: 'about-oura-food', question: 'Can I track food with my Oura Ring, WHOOP or Garmin?', more: 'connect-a-device', answer: "Yes. Connect your Oura Ring, WHOOP or Garmin to Kygo and log your food in Kygo. It shows how what you eat lines up with your sleep, HRV and recovery." },
+      { id: 'about-several', question: 'Can I connect more than one wearable to Kygo?', more: 'several-devices', answer: "Yes. Kygo works with several at once and uses one source for each number, so nothing is counted twice." },
+      { id: 'about-platforms', question: 'Does Kygo work on iPhone, Android and a computer?', more: 'other-phones-and-web', answer: "Yes, Kygo works on iPhone, Android and the web. Sign in with the same account and everything stays in step.\n\nA few things need the phone app: Apple Health, Health Connect, reminders and widgets." },
       { id: 'about-medical', question: 'Is Kygo a medical device?', answer: "No. Kygo is for general wellness. It doesn't diagnose, treat or prevent any disease, and it doesn't replace advice from your doctor." },
       { id: 'about-who', question: 'Who makes Kygo?', answer: "Kygo Health LLC, a one-person company in the New York area. The founder wanted to know why his own sleep and HRV moved, and no app could tell him. Read [why I built Kygo](https://www.kygo.app/post/why-i-built-kygo-health-app)." } ] },
     { id: 'about-logging', icon: 'restaurant-outline', title: 'Logging food', questions: [
       { id: 'about-quit', question: "I've quit food logging before. Why would this be different?", answer: "Most people quit because logging is slow and all they get is a number they already knew.\n\nIn Kygo you can say it, snap it, scan it or tap a saved meal. What you get back is something you didn't know about your own body." },
-      { id: 'about-how-log', question: 'How do I log food?', more: 'log-a-meal', answer: "Type it, say it, take a photo, scan a barcode, search, or tap a food or meal you saved. You check the foods and amounts, then log them." },
-      { id: 'about-accuracy', question: 'How accurate are the numbers?', more: 'set-the-amount', answer: "Most foods come from Nutritionix, a database checked by dietitians. Kygo compares it with Edamam, USDA and Open Food Facts, and uses USDA to fill in missing vitamins and minerals.\n\nYou see every food and amount before you log it, and you can change either one." },
-      { id: 'about-miss', question: 'What if I miss days?', more: 'how-often-to-log', answer: "That's fine. Kygo works with the days you have, and a rough guess is better than an empty day. More days mean clearer patterns." } ] },
+      { id: 'about-how-log', question: 'How do I log food in Kygo?', more: 'log-a-meal', answer: "Type it, say it, take a photo, scan a barcode, search, or tap a food or meal you saved. You check the foods and amounts, then log them." },
+      { id: 'about-accuracy', question: 'How accurate are the calories and nutrients in Kygo?', more: 'set-the-amount', answer: "Most foods come from Nutritionix, a database checked by dietitians. Kygo compares it with Edamam, USDA and Open Food Facts, and uses USDA to fill in missing vitamins and minerals.\n\nYou see every food and amount before you log it, and you can change either one." },
+      { id: 'about-miss', question: 'What if I miss days of food logging?', more: 'how-often-to-log', answer: "That's fine. Kygo works with the days you have, and a rough guess is better than an empty day. More days mean clearer patterns." } ] },
     { id: 'about-insights', icon: 'analytics-outline', title: "What you'll see", questions: [
-      { id: 'about-finding', question: 'What does a finding look like?', more: 'read-a-finding', answer: "A short sentence about you, such as \"you sleep deeper on nights you get enough magnesium\".\n\nTap it to see the foods behind it, how sure Kygo is, and something to try." },
-      { id: 'about-how-long', question: 'How long until I see something?', more: 'when-findings-appear', answer: "- **Day 1**: your food, nutrients and wearable data in one place\n- **Day 4**: your first patterns\n- **Day 7**: vitamins, minerals and meal timing join in\n- **Day 15**: more of your wearable's metrics\n\nEarly patterns are hints. They get stronger as they keep holding up." },
+      { id: 'about-finding', question: 'What does a finding look like in Kygo?', more: 'read-a-finding', answer: "A short sentence about you, such as \"you sleep deeper on nights you get enough magnesium\".\n\nTap it to see the foods behind it, how sure Kygo is, and something to try." },
+      { id: 'about-how-long', question: 'How long until Kygo finds patterns?', more: 'when-findings-appear', answer: "- **Day 1**: your food, nutrients and wearable data in one place\n- **Day 4**: your first patterns\n- **Day 7**: vitamins, minerals and meal timing join in\n- **Day 15**: more of your wearable's metrics\n\nEarly patterns are hints. They get stronger as they keep holding up." },
       { id: 'about-patterns', question: 'What kinds of patterns can Kygo find?', answer: "Links between what you log (foods, nutrients, caffeine, alcohol, meal timing, supplements) and what your wearable measures (sleep, HRV, resting heart rate, recovery). It checks the same day, the next day and later.\n\nCurious what studies say? See our free [HRV](https://www.kygo.app/tools/hrv-factors) and [deep sleep](https://www.kygo.app/tools/deep-sleep-factors) tools." },
-      { id: 'about-real', question: 'How do I know a pattern is real?', more: 'read-a-finding', answer: "Each finding has a part called **How sure is this**. It shows how well the pattern holds up in your own days and what studies say.\n\nThe best way to check one is to test it with an experiment." },
-      { id: 'about-experiments', question: 'What are experiments?', more: 'run-an-experiment', answer: "One small change to try, like a 10 minute walk after lunch. Most run 4 days. Kygo then shows what it did for you." },
-      { id: 'about-change', question: 'Do my findings change over time?', answer: "Yes. Kygo checks again as new days come in, so a new training plan, travel or a busy month can change what matters most." } ] },
+      { id: 'about-real', question: 'How do I know a pattern in Kygo is real?', more: 'read-a-finding', answer: "Each finding has a part called **How sure is this**. It shows how well the pattern holds up in your own days and what studies say.\n\nThe best way to check one is to test it with an experiment." },
+      { id: 'about-experiments', question: 'What are experiments in Kygo?', more: 'run-an-experiment', answer: "One small change to try, like a 10 minute walk after lunch. Most run 4 days. Kygo then shows what it did for you." },
+      { id: 'about-change', question: 'Do my Kygo findings change over time?', answer: "Yes. Kygo checks again as new days come in, so a new training plan, travel or a busy month can change what matters most." } ] },
     { id: 'about-price', icon: 'card-outline', title: 'Price and free trial', questions: [
       { id: 'about-cost', question: 'What does Kygo cost?', answer: "Kygo is free to download. The annual plan starts with a 7-day free trial, then costs $49.99 a year. There is also a monthly plan, and a lifetime plan you pay for once.\n\nEvery plan has everything: all the ways to log, all wearable connections, correlations and experiments." },
-      { id: 'about-trial', question: 'Is there a free trial?', answer: "Yes, 7 days on the annual plan for new customers. Cancel before it ends and you won't be charged. The monthly plan has no trial." },
-      { id: 'about-cancel', question: 'Can I cancel anytime?', more: 'billing', answer: "Yes. Cancel in the App Store, in Google Play or on the web, wherever you subscribed. You keep Pro until the end of the time you paid for." } ] },
+      { id: 'about-trial', question: 'Does Kygo have a free trial?', answer: "Yes, 7 days on the annual plan for new customers. Cancel before it ends and you won't be charged. The monthly plan has no trial." },
+      { id: 'about-cancel', question: 'Can I cancel Kygo anytime?', more: 'billing', answer: "Yes. Cancel in the App Store, in Google Play or on the web, wherever you subscribed. You keep Pro until the end of the time you paid for." } ] },
     { id: 'about-privacy', icon: 'shield-checkmark-outline', title: 'Privacy', questions: [
-      { id: 'about-sell', question: 'Do you sell my health data?', more: 'your-privacy', answer: "No. We never sell your data, and your health, food and wearable data never goes to advertisers. You choose what each device shares and can disconnect it any time." },
-      { id: 'about-sees', question: 'Who can see my data?', answer: "Some services help us run the app. The [Privacy Policy](https://www.kygo.app/privacy-policy) lists each one and what it gets." },
-      { id: 'about-export', question: 'Can I export or delete my data?', more: 'export-your-data', answer: "Yes to both. Save a PDF health report in the app, or ask us for a full export of your account.\n\nDelete your account in Settings and we remove all your data within 30 days." } ] },
+      { id: 'about-sell', question: 'Does Kygo sell my health data?', more: 'your-privacy', answer: "No. We never sell your data, and your health, food and wearable data never goes to advertisers. You choose what each device shares and can disconnect it any time." },
+      { id: 'about-sees', question: 'Who can see my data in Kygo?', answer: "Some services help us run the app. The [Privacy Policy](https://www.kygo.app/privacy-policy) lists each one and what it gets." },
+      { id: 'about-export', question: 'Can I export or delete my Kygo data?', more: 'export-your-data', answer: "Yes to both. Save a PDF health report in the app, or ask us for a full export of your account.\n\nDelete your account in Settings and we remove all your data within 30 days." } ] },
   ];
 
   /* HELP:START (written by scripts/sync-help.mjs) */
@@ -70,8 +72,8 @@
        },
        {
         "title": "Connect what you wear",
-        "text": "Tap the gear on Today, then pick your watch, ring or health app under Devices.",
-        "image": "first-steps-2.jpg"
+        "text": "Tap the gear on Today, then pick your watch, ring or health app under Device Connections.",
+        "image": "connect-a-device-1.jpg"
        },
        {
         "title": "Keep logging",
@@ -94,11 +96,6 @@
         "icon": "time-outline",
         "title": "Findings take a little while",
         "text": "The more whole days you log, the sooner they show up."
-       },
-       {
-        "icon": "help-circle-outline",
-        "title": "Lost?",
-        "text": "Look for the ? on a screen, or come back to Help from Settings."
        }
       ],
       "next": [
@@ -326,7 +323,7 @@
        },
        {
         "title": "Check the meal and time",
-        "text": "Kygo goes by the clock, or by your words, like “eggs for dinner”. Tap here to change it.",
+        "text": "Kygo goes by the clock. Tap here to change it.",
         "image": "log-a-meal-4.jpg"
        },
        {
@@ -863,7 +860,7 @@
        {
         "icon": "toggle-outline",
         "title": "Turn it on",
-        "text": "In **Settings → Devices**, open Apple Health or Health Connect, then turn on “Bring in food from other apps”."
+        "text": "In **Settings → Device Connections**, open Apple Health or Health Connect, then tap Enable Nutrition Import."
        },
        {
         "icon": "calendar-outline",
@@ -883,7 +880,7 @@
        {
         "icon": "stop-circle-outline",
         "title": "To stop",
-        "text": "Turn the same switch off. What’s already in your log stays."
+        "text": "Tap Disable Nutrition Import on the same page. What’s already in your log stays."
        }
       ],
       "next": [
@@ -1004,7 +1001,7 @@
       "after": [
        {
         "icon": "arrow-undo-outline",
-        "title": "Moved or deleted the wrong one?",
+        "title": "Moved the wrong one?",
         "text": "Tap Undo in the message that shows up. It stays for a few seconds."
        },
        {
@@ -1096,7 +1093,7 @@
        {
         "icon": "chatbubble-outline",
         "title": "Or say the day",
-        "text": "Type or say it with the food: “eggs for dinner yesterday”. Forgot to? Send just “yesterday” or “lunch” and the list moves there."
+        "text": "Send just “yesterday” or “lunch” as its own message, and the list moves there."
        },
        {
         "icon": "image-outline",
@@ -1452,22 +1449,19 @@
         "text": "It’s the one you use there, not your Kygo one. Fitbit uses your Google account."
        }
       ],
-      "cover": "connect-a-device-cover.jpg",
+      "cover": "connect-a-device-1.jpg",
       "steps": [
        {
         "title": "Tap the gear on Today",
-        "text": "It’s at the top right and opens Settings.",
-        "image": "connect-a-device-1.jpg"
+        "text": "It’s at the top right and opens Settings."
        },
        {
-        "title": "Pick yours under Devices",
-        "text": "Fitbit is under Google Health. Apple Watch uses Apple Health, and Samsung uses Health Connect.",
-        "image": "connect-a-device-2.jpg"
+        "title": "Pick yours under Device Connections",
+        "text": "Fitbit is under Google Health. Apple Watch uses Apple Health, and Samsung uses Health Connect."
        },
        {
-        "title": "Tap Connect",
-        "text": "Sign in on the page that opens and leave every box ticked. What you turn off there never reaches Kygo.",
-        "image": "connect-a-device-3.jpg"
+        "title": "Tap the green Connect button",
+        "text": "Sign in on the page that opens and leave every box ticked. What you turn off there never reaches Kygo."
        }
       ],
       "after": [
@@ -1494,7 +1488,7 @@
        {
         "icon": "unlink-outline",
         "title": "To disconnect",
-        "text": "Open the device and tap Disconnect at the bottom. What’s already in Kygo stays."
+        "text": "Open the device and tap the button next to Sync Now. What’s already in Kygo stays."
        }
       ],
       "next": [
@@ -1513,50 +1507,41 @@
       "id": "check-your-sync",
       "title": "Check your sync",
       "summary": "See what came in, and get the latest",
-      "intro": "Every device has its own page in Kygo that shows what came in and when. Look there when a night, a workout or your steps are missing.",
-      "cover": "check-your-sync-cover.jpg",
+      "intro": "Every device has its own page in Kygo that shows the newest data that came in. Look there when a night, a workout or your steps are missing.",
+      "cover": "connect-a-device-1.jpg",
       "steps": [
        {
         "title": "Tap the gear on Today",
-        "text": "It’s at the top right and opens Settings.",
-        "image": "check-your-sync-1.jpg"
+        "text": "It’s at the top right and opens Settings."
        },
        {
         "title": "Tap your device",
-        "text": "They’re under Devices. The small line shows the last thing that came in.",
-        "image": "check-your-sync-2.jpg"
+        "text": "They’re under Device Connections."
        },
        {
-        "title": "Read the two dates",
-        "text": "Last sync is when Kygo last checked. Newest data is the latest thing your device sent.",
-        "image": "check-your-sync-3.jpg"
+        "title": "Look at the date",
+        "text": "Last data is the newest day your device sent. Apple Health and Health Connect show when Kygo last checked."
        },
        {
-        "title": "Tap Sync now",
-        "text": "New data shows under What came in, usually within a minute or two.",
-        "image": "check-your-sync-4.jpg"
+        "title": "Tap Sync Now",
+        "text": "New data usually shows on Trends within a few minutes."
        }
       ],
       "after": [
        {
         "icon": "phone-portrait-outline",
         "title": "Still missing?",
-        "text": "Open your device’s own app and let it sync. If it isn’t there, Kygo can’t get it. Then tap Sync now again."
+        "text": "Open your device’s own app and let it sync. If it isn’t there, Kygo can’t get it. Then tap Sync Now again."
        },
        {
         "icon": "time-outline",
         "title": "When it comes in by itself",
-        "text": "Garmin, Polar and WHOOP send new data soon after they sync. Oura and Google Health come in when you open Kygo and once a day."
+        "text": "Garmin, Polar and WHOOP send new data soon after they sync. Oura and Google Health come in once a day, and when you pull down on **Trends**."
        },
        {
         "icon": "heart-outline",
         "title": "Apple Health and Health Connect",
         "text": "They come in when you open Kygo, and through the day when your phone allows it."
-       },
-       {
-        "icon": "list-outline",
-        "title": "For your own device",
-        "text": "Tap When data comes in on its page to see its times."
        }
       ],
       "next": [
@@ -1585,7 +1570,7 @@
        {
         "icon": "link-outline",
         "title": "Connect it",
-        "text": "Go to **Settings → Devices**, tap Apple Health, then Connect. Turn on every switch on Apple’s page and tap Allow."
+        "text": "Go to **Settings → Device Connections**, tap Apple Health, then the green Connect button. Turn on every switch on Apple’s page and tap Allow."
        },
        {
         "icon": "options-outline",
@@ -1636,12 +1621,12 @@
        {
         "icon": "link-outline",
         "title": "Then connect it",
-        "text": "Go to **Settings → Devices**, tap Health Connect, then Connect. Allow everything on the page that opens."
+        "text": "Go to **Settings → Device Connections**, tap Health Connect, then Connect Health Connect. Allow everything on the page that opens."
        },
        {
         "icon": "options-outline",
         "title": "Change what Kygo reads",
-        "text": "Open Health Connect from **Settings → Devices** and tap Choose what Kygo can read."
+        "text": "In the Health Connect app, open App permissions, then Kygo."
        },
        {
         "icon": "help-circle-outline",
@@ -1702,7 +1687,7 @@
        {
         "icon": "git-compare-outline",
         "title": "A number looks different",
-        "text": "Devices often correct a night or a day later. Open the device in **Settings → Devices** and tap Sync now."
+        "text": "Devices often correct a night or a day later. Open the device in **Settings → Device Connections** and tap Sync Now."
        },
        {
         "icon": "moon-outline",
@@ -1730,23 +1715,20 @@
       "id": "reconnect-a-device",
       "title": "Reconnect a device",
       "summary": "When it signed you out or stopped",
-      "intro": "Sometimes a device signs you out, often after a new password. Its line in Settings turns red. Sign in again and your data comes back.",
-      "cover": "reconnect-a-device-cover.jpg",
+      "intro": "Sometimes a device signs you out, often after a new password. Its page in Settings then says so in red. Sign in again and your data comes back.",
+      "cover": "connect-a-device-1.jpg",
       "steps": [
        {
         "title": "Tap the gear on Today",
-        "text": "It’s at the top right and opens Settings.",
-        "image": "reconnect-a-device-1.jpg"
+        "text": "It’s at the top right and opens Settings."
        },
        {
-        "title": "Tap the one in red",
-        "text": "It’s under Devices and tells you what’s wrong.",
-        "image": "reconnect-a-device-2.jpg"
+        "title": "Tap the device that stopped",
+        "text": "It’s under Device Connections. A message at the top of its page tells you what’s wrong."
        },
        {
         "title": "Tap Reconnect",
-        "text": "Sign in with the account your device uses, and leave every box ticked.",
-        "image": "reconnect-a-device-3.jpg"
+        "text": "Sign in with the account your device uses, and leave every box ticked."
        }
       ],
       "after": [
@@ -1763,11 +1745,11 @@
        {
         "icon": "settings-outline",
         "title": "Asked to finish Google Health setup?",
-        "text": "Tap Set up with Google and use the same Google account. Then come back and tap Sync now."
+        "text": "Tap Set up with Google and use the same Google account. Then come back and tap Sync Now."
        },
        {
         "icon": "battery-half-outline",
-        "title": "Red, but not signed out?",
+        "title": "It says No new data?",
         "text": "Nothing new came in for a while. Charge your device and open its own app so it can sync."
        }
       ],
@@ -1796,7 +1778,7 @@
        {
         "icon": "toggle-outline",
         "title": "Turn it on",
-        "text": "In **Settings → Devices**, open Apple Health or Health Connect. Turn on Send my Kygo food and allow every switch."
+        "text": "In **Settings → Device Connections**, open Apple Health or Health Connect. Tap Enable Write to Apple Health, or to Health Connect, and allow every switch."
        },
        {
         "icon": "today-outline",
@@ -1811,12 +1793,12 @@
        {
         "icon": "alert-circle-outline",
         "title": "Kygo can’t send?",
-        "text": "Food needs its own permission. Tap Check access on the same page and turn on Write for Kygo."
+        "text": "Food needs its own permission. In Apple Health or Health Connect, turn on Write for Kygo, then tap Sync Now on the same page in Kygo."
        },
        {
         "icon": "close-circle-outline",
         "title": "To stop",
-        "text": "Turn the switch off. What was already sent stays until you delete it in Health or Health Connect."
+        "text": "Tap Stop Writing. What was already sent stays until you delete it in Health or Health Connect."
        }
       ],
       "next": [
@@ -3433,49 +3415,40 @@
       "title": "Message us",
       "summary": "Ask a question or report a problem",
       "intro": "Something not working, or an idea for Kygo? Send us a message. A real person reads and answers every one, usually within a few hours.",
-      "cover": "message-us-cover.jpg",
+      "cover": "message-us-1.jpg",
       "steps": [
        {
         "title": "Tap the chat button on Today",
-        "text": "It’s at the top right, next to the gear. It’s in Settings too, as Contact Support.",
-        "image": "message-us-1.jpg"
+        "text": "It’s at the top right, next to the gear. It’s in Settings too, as Contact Support."
+       },
+       {
+        "title": "Pick what it’s about",
+        "text": "Bug, Question, Feature or Other."
        },
        {
         "title": "Write what happened",
-        "text": "Say which screen you were on, what you tapped and what you expected.",
-        "image": "message-us-2.jpg"
+        "text": "Say which screen you were on, what you tapped and what you expected. You can add up to 3 photos, and a screenshot often gets you an answer sooner."
        },
        {
-        "title": "Add a screenshot",
-        "text": "Tap the picture button to add up to 3. It often gets you an answer sooner.",
-        "image": "message-us-3.jpg"
-       },
-       {
-        "title": "Tap the arrow to send",
-        "text": "Your message shows in the chat once it’s sent.",
-        "image": "message-us-4.jpg"
+        "title": "Tap Send Message",
+        "text": "You’ll find it under Your requests on the same page."
        }
       ],
       "after": [
        {
         "icon": "chatbubbles-outline",
         "title": "Find our answer",
-        "text": "It comes back in the same chat. The chat button gets a red dot when there’s something new."
+        "text": "Tap the chat button, then your message under Your requests. The chat button gets a red dot when there’s something new."
        },
        {
         "icon": "notifications-outline",
         "title": "We let you know",
-        "text": "You get a notification when we reply, or an email if it can’t reach you."
+        "text": "You get a notification when we reply, if you allow them for Kygo."
        },
        {
         "icon": "add-outline",
         "title": "Forgot something?",
-        "text": "Send another message in the same chat. You can’t change one you already sent."
-       },
-       {
-        "icon": "save-outline",
-        "title": "Not finished?",
-        "text": "What you typed stays there until you send it."
+        "text": "Open your message and write another one below it."
        }
       ],
       "next": [
@@ -3933,7 +3906,6 @@
    "restaurant-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M57.49 47.74l368.43 368.43a37.28 37.28 0 010 52.72h0a37.29 37.29 0 01-52.72 0l-90-91.55a32 32 0 01-9.2-22.43v-5.53a32 32 0 00-9.52-22.78l-11.62-10.73a32 32 0 00-29.8-7.44h0a48.53 48.53 0 01-46.56-12.63l-85.43-85.44C40.39 159.68 21.74 83.15 57.49 47.74z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M400 32l-77.25 77.25A64 64 0 00304 154.51v14.86a16 16 0 01-4.69 11.32L288 192M320 224l11.31-11.31a16 16 0 0111.32-4.69h14.86a64 64 0 0045.26-18.75L480 112M440 72l-80 80M200 368l-99.72 100.28a40 40 0 01-56.56 0h0a40 40 0 010-56.56L128 328\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>",
    "ribbon-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><circle cx=\"256\" cy=\"160\" r=\"128\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M143.65 227.82L48 400l86.86-.42a16 16 0 0113.82 7.8L192 480l88.33-194.32\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M366.54 224L464 400l-86.86-.42a16 16 0 00-13.82 7.8L320 480l-64-140.8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><circle cx=\"256\" cy=\"160\" r=\"64\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>",
    "rocket-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M461.81 53.81a4.4 4.4 0 00-3.3-3.39c-54.38-13.3-180 34.09-248.13 102.17a294.9 294.9 0 00-33.09 39.08c-21-1.9-42-.3-59.88 7.5-50.49 22.2-65.18 80.18-69.28 105.07a9 9 0 009.8 10.4l81.07-8.9a180.29 180.29 0 001.1 18.3 18.15 18.15 0 005.3 11.09l31.39 31.39a18.15 18.15 0 0011.1 5.3 179.91 179.91 0 0018.19 1.1l-8.89 81a9 9 0 0010.39 9.79c24.9-4 83-18.69 105.07-69.17 7.8-17.9 9.4-38.79 7.6-59.69a293.91 293.91 0 0039.19-33.09c68.38-68 115.47-190.86 102.37-247.95zM298.66 213.67a42.7 42.7 0 1160.38 0 42.65 42.65 0 01-60.38 0z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M109.64 352a45.06 45.06 0 00-26.35 12.84C65.67 382.52 64 448 64 448s65.52-1.67 83.15-19.31A44.73 44.73 0 00160 402.32\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>",
-   "save-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M380.93 57.37A32 32 0 00358.3 48H94.22A46.21 46.21 0 0048 94.22v323.56A46.21 46.21 0 0094.22 464h323.56A46.36 46.36 0 00464 417.78V153.7a32 32 0 00-9.37-22.63zM256 416a64 64 0 1164-64 63.92 63.92 0 01-64 64zm48-224H112a16 16 0 01-16-16v-64a16 16 0 0116-16h192a16 16 0 0116 16v64a16 16 0 01-16 16z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>",
    "scale-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"48\" y=\"48\" width=\"416\" height=\"416\" rx=\"96\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M388.94 151.56c-24.46-22.28-68.72-51.4-132.94-51.4s-108.48 29.12-132.94 51.4a34.66 34.66 0 00-3.06 48.08l33.32 39.21a26.07 26.07 0 0033.6 5.21c15.92-9.83 40.91-21.64 69.1-21.64s53.18 11.81 69.1 21.64a26.07 26.07 0 0033.6-5.21L392 199.64a34.66 34.66 0 00-3.06-48.08z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>",
    "search-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M221.09 64a157.09 157.09 0 10157.09 157.09A157.1 157.1 0 00221.09 64z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"32\" d=\"M338.29 338.29L448 448\"/></svg>",
    "settings-outline": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M262.29 192.31a64 64 0 1057.4 57.4 64.13 64.13 0 00-57.4-57.4zM416.39 256a154.34 154.34 0 01-1.53 20.79l45.21 35.46a10.81 10.81 0 012.45 13.75l-42.77 74a10.81 10.81 0 01-13.14 4.59l-44.9-18.08a16.11 16.11 0 00-15.17 1.75A164.48 164.48 0 01325 400.8a15.94 15.94 0 00-8.82 12.14l-6.73 47.89a11.08 11.08 0 01-10.68 9.17h-85.54a11.11 11.11 0 01-10.69-8.87l-6.72-47.82a16.07 16.07 0 00-9-12.22 155.3 155.3 0 01-21.46-12.57 16 16 0 00-15.11-1.71l-44.89 18.07a10.81 10.81 0 01-13.14-4.58l-42.77-74a10.8 10.8 0 012.45-13.75l38.21-30a16.05 16.05 0 006-14.08c-.36-4.17-.58-8.33-.58-12.5s.21-8.27.58-12.35a16 16 0 00-6.07-13.94l-38.19-30A10.81 10.81 0 0149.48 186l42.77-74a10.81 10.81 0 0113.14-4.59l44.9 18.08a16.11 16.11 0 0015.17-1.75A164.48 164.48 0 01187 111.2a15.94 15.94 0 008.82-12.14l6.73-47.89A11.08 11.08 0 01213.23 42h85.54a11.11 11.11 0 0110.69 8.87l6.72 47.82a16.07 16.07 0 009 12.22 155.3 155.3 0 0121.46 12.57 16 16 0 0015.11 1.71l44.89-18.07a10.81 10.81 0 0113.14 4.58l42.77 74a10.8 10.8 0 01-2.45 13.75l-38.21 30a16.05 16.05 0 00-6.05 14.08c.33 4.14.55 8.3.55 12.47z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>",
@@ -4063,7 +4035,7 @@
     _guide(g) {
       const rows = (list, label) => (list ? `${label ? `<h2 class="sub">${label}</h2>` : ''}<ul>${list.map(r => `<li><span class="ic" aria-hidden="true">${r.icon ? icon(r.icon) : ''}</span><div><strong>${esc(r.title)}</strong>${r.text ? ` <span>${this._words(r.text, g.id)}</span>` : ''}</div></li>`).join('')}</ul>` : '');
       const n = g.steps && g.steps.length;
-      const steps = n ? `<ol class="vsteps">${g.steps.map((x, i) => `<li class="vstep"><img src="${this._img(x.image)}" alt="" loading="lazy" width="780" height="512"><div><span class="n" aria-hidden="true">${i + 1}</span><h2>${esc(x.title)}</h2><p>${this._words(x.text || '', g.id)}</p></div></li>`).join('')}</ol>` : '';
+      const steps = n ? `<ol class="vsteps">${g.steps.map((x, i) => `<li class="vstep${x.image ? '' : ' plain'}">${x.image ? `<img src="${this._img(x.image)}" alt="" loading="lazy" width="780" height="512">` : ''}<div><span class="n" aria-hidden="true">${i + 1}</span><h2>${esc(x.title)}</h2><p>${this._words(x.text || '', g.id)}</p></div></li>`).join('')}</ol>` : '';
       const next = g.next ? `<h2 class="sub">Next</h2><div class="nextc">${g.next.map(id => `<a href="${this._href(id, 'help')}">${esc(nameOf(FIND[id].q))} ${icon('chevron-forward')}</a>`).join('')}</div>` : '';
       return `<p>${this._words(g.intro, g.id)}</p>${rows(g.before, 'Before you start')}${steps}${rows(g.after, n && 'Good to know')}${next}`;
     }
@@ -4249,6 +4221,7 @@
         .art .a .sub{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:40px 0 8px}
         .vsteps{list-style:none;padding:0;margin-top:28px;display:grid;gap:28px}.a .vstep{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:28px;align-items:center;padding:0;border:0}
         .vstep img{display:block;width:100%;height:auto;aspect-ratio:780/512;border-radius:16px;border:1px solid var(--line)}
+        .a .vstep.plain{grid-template-columns:1fr}.vstep.plain>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 16px;align-items:center}.vstep.plain .n{grid-row:1;margin:0}.vstep.plain h2{margin:0}.vstep.plain p{grid-column:2;margin-top:4px}
         .vstep .n{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#dcfce7;color:var(--gtext);font-weight:700;font-size:15px;margin-bottom:12px}
         .vstep h2{font-size:20px;line-height:1.3;margin-bottom:6px}.vstep p{color:var(--mute)}
         .nextc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nextc a{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);line-height:1.3;font-size:15px}.nextc a:hover{border-color:#86efac;text-decoration:none}.nextc .i{width:14px;height:14px;color:#64748b}

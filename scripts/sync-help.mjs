@@ -7,9 +7,11 @@
  *
  * Writes: the HELP:START..HELP:END block (picture guides, icons), assets/help/*.jpg and
  * seo/faq-page-jsonld.json (one FAQPage block per line; paste each into the Wix SEO panel of /faq).
+ * Guides in scripts/help-held.mjs keep the released app's wording until the next update is out.
  * Stops if a link is broken or an answer breaks a copy rule. Needs the network for the icons.
  */
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import HELD from './help-held.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const app = path.join(process.argv[2] || path.join(os.homedir(), 'food-health-tracker'), 'mobile');
@@ -34,8 +36,21 @@ const HELP = await Promise.all(TOPICS.map(async ([, id, icon, title, f]) => ({ i
     ...(g.steps && { steps: g.steps.map(x => ({ ...pick(x, ['title', 'text']), image: image(x.image) })) }),
     ...pick(g, ['after', 'next', 'search', 'was']) })) })));
 
-// ── Checks ──
 const guides = HELP.flatMap(t => t.questions), about = ABOUT.flatMap(t => t.questions), bad = [];
+
+// ── Wording held at the released app (help-held.mjs) ──
+Object.entries(HELD).forEach(([id, h]) => {
+  const g = guides.find(x => x.id === id);
+  if (!g) return bad.push(`help-held.mjs: no guide ${id}`);
+  Object.entries(h).forEach(([k, v]) => {
+    if (typeof v !== 'object' || Array.isArray(v)) { g[k] = v; return; }
+    Object.keys(v).forEach(t => (g[k] || []).some(r => r.title === t) || bad.push(`help-held.mjs: ${id} has no "${t}"`));
+    g[k] = (g[k] || []).flatMap(r => (v[r.title] === null ? [] : [{ ...r, ...v[r.title] }]));
+  });
+});
+const used = new Set(guides.flatMap(g => [g.cover, ...(g.steps || []).map(s => s.image)]).filter(Boolean));
+
+// ── Checks ──
 const ids = new Set([...guides, ...about].map(q => q.id)), topicIds = HELP.map(t => t.id);
 if (!guides.length) bad.push('no guides found: did the shape of src/data/help/index.js change?');
 if (ids.size !== guides.length + about.length) bad.push('two answers share an id');
@@ -53,7 +68,7 @@ if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 // ── Pictures ──
 const dir = path.join(root, 'assets/help');
 fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-new Set(pictures).forEach(p => fs.copyFileSync(path.join(data, p), path.join(dir, path.basename(p))));
+new Set(pictures.filter(p => used.has(path.basename(p)))).forEach(p => fs.copyFileSync(path.join(data, p), path.join(dir, path.basename(p))));
 
 // ── Icons (Ionicons, the app's own set) ──
 const names = [...new Set(['search-outline', 'chevron-forward', 'chevron-down', 'arrow-back', 'close-circle',
@@ -82,4 +97,5 @@ ABOUT.flatMap(t => t.questions).forEach(q => {
 });
 fs.writeFileSync(path.join(root, 'seo/faq-page-jsonld.json'), blocks.map(page).join('\n') + '\n');
 
-console.log(`${guides.length} guides in ${HELP.length} topics, ${new Set(pictures).size} pictures, ${about.length} FAQ answers, ${blocks.length} JSON-LD blocks (${blocks.map(b => Buffer.byteLength(page(b))).join(', ')} bytes)`);
+console.log(`${guides.length} guides in ${HELP.length} topics, ${used.size} pictures, ${about.length} FAQ answers, ${blocks.length} JSON-LD blocks (${blocks.map(b => Buffer.byteLength(page(b))).join(', ')} bytes)`);
+if (Object.keys(HELD).length) console.log(`${Object.keys(HELD).length} guides use the released app's wording (scripts/help-held.mjs): empty it when the app update is out`);
