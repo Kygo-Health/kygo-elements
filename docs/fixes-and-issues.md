@@ -637,6 +637,10 @@ paths, GA4 ID `G-P2224N75KY`, and GA tracking of both download CTAs (via `href` 
   `/faq`, `llms.txt`. Left: three old HTML boxes (`html1`, in an iframe, not visible) on `/`, `/how-it-works`
   and `/faq` still say "7 days" and other old claims. They do nothing for search; delete them in the editor
   (Tools, Layers) once Ryan says yes. The one on `/faq` also leaves a 210px empty strip above the footer.
+- **#24 — /help guides describe the unreleased app.** The 66 guides (branch `help-guides`, 2026-12-26) go live
+  only once the app update is out: they show the support chat, the ? buttons, "eggs for dinner yesterday" and
+  Undo after deleting one food. Before pushing, run `scripts/sync-help.mjs` again. Old `/help#...` links keep
+  working through each guide's `was` list and `OLD` in `kygo-help-center.js`.
 - **#23 — Fixed element height in Wix.** Wix gives a custom element the height it had in the editor as a
   minimum, and the section too. `kygo-help-center.js` clears both (`:host` min-height and `connectedCallback`),
   so the footer follows the text. In the editor, a new tag name only saves once the script URL loads.

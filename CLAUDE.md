@@ -142,8 +142,8 @@ Because there's no test/CI gate, correctness is verified by **previewing in a br
 
 `/help` ("Using Kygo") and `/faq` ("About Kygo") are one component file with shared search and tabs;
 `kygo-faq-section.js` only loads it. FAQ answers are written by hand in its `ABOUT` list. The help
-answers, picture guides and icons come from the app: never edit them here, run
-`node scripts/sync-help.mjs` after the app's `faqData.js` or `helpGuides.js` changes (it also checks
+guides, their pictures and icons come from the app: never edit them here, run
+`node scripts/sync-help.mjs` after the app's `mobile/src/data/help/` changes (it also checks
 links and copy rules, and rewrites `seo/faq-page-jsonld.json` for the Wix SEO panel of `/faq`). Run it after an FAQ edit
 too. Preview both pages with `test-help.html`.
 
