@@ -4012,7 +4012,6 @@
 
     connectedCallback() {
       __ensureKygoCta();
-      this.toggleAttribute('data-help', this._side === 'help');
       if (!this.shadowRoot.childNodes.length) {
         this.render();
         this._bindEvents();
@@ -4237,8 +4236,7 @@
         .side a{display:flex;align-items:center;gap:12px;color:var(--mute);font-weight:500;font-size:15px;line-height:1.3;padding:11px 12px;border-radius:12px}.side a:hover{color:var(--ink);text-decoration:none}.side a:hover{background:#f8fafc}.side a.on{background:var(--page);color:var(--ink);font-weight:600}.side .i{width:20px;height:20px}
         .title{font-size:32px;margin-bottom:22px}
         .lab{font-size:18px;font-weight:600;margin:32px 0 12px}.lab.big{font-size:24px}.title+.lab,.lab.big:first-child{margin-top:0}
-        .askb{background:#fff;border-top:1px solid var(--line);padding-block:40px}.ask{display:flex;align-items:center;justify-content:space-between;gap:24px}
-        :host([data-help]) .askb{background:radial-gradient(420px 300px at 88% 0,rgba(34,197,94,.22),transparent) var(--ink);color:#fff;border:0;padding-block:56px}:host([data-help]) .ask h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;letter-spacing:-.02em}:host([data-help]) .ask p{color:#cbd5e1}:host([data-help]) .ask a:not(.btn){color:#4ade80}:host([data-help]) .ask .btn{background:var(--green);border-color:var(--green);color:var(--ink)}.ask h2{font-size:22px;margin-bottom:4px}.ask p{color:var(--mute)}.ask>span{display:flex;align-items:center;gap:20px;flex:none}
+        .askb{background:#fff;border-top:1px solid var(--line);padding-block:40px}.ask{display:flex;align-items:center;justify-content:space-between;gap:24px}.ask h2{font-size:22px;margin-bottom:4px}.ask p{color:var(--mute)}.ask>span{display:flex;align-items:center;gap:20px;flex:none}
         .tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
         .tile{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;color:var(--ink);font-weight:600;line-height:1.3;box-shadow:0 8px 24px rgba(15,23,42,.05);transition:border-color .15s,transform .15s}.tile:hover{text-decoration:none;border-color:#86efac;transform:translateY(-2px)}
         .tile .t{flex:1}.tile small{display:block;font-weight:400;font-size:14px;line-height:1.45;color:var(--mute);margin-top:4px}.tile .end{width:16px;height:16px;color:#64748b}
@@ -4254,7 +4252,7 @@
         .vstep .n{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#dcfce7;color:var(--gtext);font-weight:700;font-size:15px;margin-bottom:12px}
         .vstep h2{font-size:20px;line-height:1.3;margin-bottom:6px}.vstep p{color:var(--mute)}
         .nextc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nextc a{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);line-height:1.3;font-size:15px}.nextc a:hover{border-color:#86efac;text-decoration:none}.nextc .i{width:14px;height:14px;color:#64748b}
-        .cta{background:var(--ink);color:#fff;padding:56px 0;text-align:center}.cta h2{font-size:clamp(26px,4vw,38px);margin-bottom:22px}
+        .cta{background:radial-gradient(520px 320px at 85% 0,rgba(34,197,94,.22),transparent) var(--ink);color:#fff;padding:56px 0;text-align:center}.cta h2{font-weight:700;letter-spacing:-.02em;font-size:clamp(26px,4vw,38px);margin-bottom:22px}
         @media(max-width:820px){
          .hero{padding-top:36px}.hero h1{margin-bottom:20px}.tabs{margin-top:18px}
          .pad{padding-block:20px 48px}.band{padding-block:44px}.lede{font-size:16px;margin-bottom:20px}
@@ -4283,7 +4281,10 @@
       return `<div class="askb"><div class="wrap ask"><div><h2>Still stuck?</h2><p>A real person replies, usually within a few hours.</p></div><span><a href="mailto:${SUPPORT}">${SUPPORT}</a><a class="btn" href="https://www.kygo.app/contact">${icon('chatbubble-ellipses-outline')}Message us</a></span></div></div>`;
     }
 
-    _after() { return ''; }
+    _cta(slug, note) {
+      return `<div class="cta"><div class="wrap"><h2>See what moves you.</h2><kygo-cta theme="dark" slug="${slug}" surface="faq" note="${note}"></kygo-cta></div></div>`;
+    }
+
     _injectStructuredData() {}
   }
 
@@ -4291,6 +4292,8 @@
 
   class KygoHelpCenter extends KygoHelpBase {
     get _side() { return 'help'; }
+    // No price here: help never states prices or trial length.
+    _after() { return this._cta('help-final', ''); }
     get _lede() { return 'Step by step guides with pictures, for every part of the app.'; }
     get _home() { return 'topics'; }
     get _topics() { return HELP; }
@@ -4352,9 +4355,7 @@
     // One page, so nothing to switch: a plain visit opens the first answer.
     _page(topic) { if (!topic) this._open(this.$('.q'), true); }
 
-    _after() {
-      return `<div class="cta"><div class="wrap"><h2>See what moves you.</h2><kygo-cta theme="dark" slug="faq-final" surface="faq" note="7-day free trial, then $49.99/year. Cancel anytime."></kygo-cta></div></div>`;
-    }
+    _after() { return this._cta('faq-final', '7-day free trial, then $49.99/year. Cancel anytime.'); }
 
     _seoText() {
       return `Kygo FAQ. ${ABOUT.map(t => t.questions.map(q => `${q.question} ${plain(q.answer).replace(/\n+(- )?/g, ' ')}`).join(' ')).join(' ')}`;
