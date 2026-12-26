@@ -4012,6 +4012,7 @@
 
     connectedCallback() {
       __ensureKygoCta();
+      this.toggleAttribute('data-help', this._side === 'help');
       if (!this.shadowRoot.childNodes.length) {
         this.render();
         this._bindEvents();
@@ -4061,10 +4062,10 @@
 
     /** A picture guide: what it is for, what you need, the steps, then what comes after. */
     _guide(g) {
-      const rows = (list, label) => (list ? `${label ? `<p class="sub">${label}</p>` : ''}<ul>${list.map(r => `<li><span class="ic" aria-hidden="true">${r.icon ? icon(r.icon) : ''}</span><div><strong>${esc(r.title)}</strong>${r.text ? ` <span>${this._words(r.text, g.id)}</span>` : ''}</div></li>`).join('')}</ul>` : '');
+      const rows = (list, label) => (list ? `${label ? `<h2 class="sub">${label}</h2>` : ''}<ul>${list.map(r => `<li><span class="ic" aria-hidden="true">${r.icon ? icon(r.icon) : ''}</span><div><strong>${esc(r.title)}</strong>${r.text ? ` <span>${this._words(r.text, g.id)}</span>` : ''}</div></li>`).join('')}</ul>` : '');
       const n = g.steps && g.steps.length;
-      const steps = n ? `<div class="steps" style="--n:${n === 2 || n === 4 ? 2 : 3}" tabindex="0" role="group" aria-label="${esc(g.title)}, ${n} steps">${g.steps.map((s, i) => `<div class="step"><img src="${this._img(s.image)}" alt="" loading="lazy"><p class="st">${i + 1}. ${esc(s.title)}</p><p>${this._words(s.text, g.id)}</p></div>`).join('')}</div>` : '';
-      const next = g.next ? `<p class="sub">Next</p><div class="next">${g.next.map(id => `<a class="more" href="${this._href(id, 'help')}">${esc(nameOf(FIND[id].q))} ${icon('chevron-forward')}</a>`).join('')}</div>` : '';
+      const steps = n ? `<ol class="vsteps">${g.steps.map((x, i) => `<li class="vstep"><img src="${this._img(x.image)}" alt="" loading="lazy" width="780" height="512"><div><span class="n" aria-hidden="true">${i + 1}</span><h2>${esc(x.title)}</h2><p>${this._words(x.text || '', g.id)}</p></div></li>`).join('')}</ol>` : '';
+      const next = g.next ? `<h2 class="sub">Next</h2><div class="nextc">${g.next.map(id => `<a href="${this._href(id, 'help')}">${esc(nameOf(FIND[id].q))} ${icon('chevron-forward')}</a>`).join('')}</div>` : '';
       return `<p>${this._words(g.intro, g.id)}</p>${rows(g.before, 'Before you start')}${steps}${rows(g.after, n && 'Good to know')}${next}`;
     }
 
@@ -4112,7 +4113,7 @@
       }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(r => r[1]);
       const part = (side, label) => {
         const l = hits.filter(f => f.side === side);
-        return l.length ? `<h3 class="lab">${label}</h3><div class="card">${l.map(f => this._row(f.q, 'h4', 'r-', f.topic.title)).join('')}</div>` : '';
+        return l.length ? `<h3 class="lab">${label}</h3><div class="card">${l.map(f => (side === 'help' ? `<a class="row" href="${this._href(f.q.id, side)}"><span class="t">${esc(nameOf(f.q))}<small>${esc(f.q.summary)}</small></span>${icon('chevron-forward', 'end')}</a>` : this._row(f.q, 'h4', 'r-', f.topic.title))).join('')}</div>` : '';
       };
       return `<h2 class="title">${hits.length ? `${hits.length} answer${hits.length > 1 ? 's' : ''}` : `No answers for “${esc(v)}”`}</h2>${hits.length ? part('about', 'About Kygo') + part('help', 'Using Kygo') : '<p>Try fewer words, or ask us.</p>'}`;
     }
@@ -4157,7 +4158,7 @@
 
     _scrollTo(el) {
       const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kygo-nav-h')) || 65;
-      const go = () => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - nav - 16);
+      const go = () => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - nav - (el.matches('.hero') ? 0 : 16));
       cancelAnimationFrame(this._raf);
       this._raf = requestAnimationFrame(go);
     }
@@ -4169,8 +4170,13 @@
       const f = FIND[id] && FIND[id].side === this._side ? FIND[id] : null;
       const topic = f ? f.topic : this._topics.find(t => t.id === id);
       this._clearSearch();
-      this._page(topic);
-      if (f) {
+      this._page(topic, f && f.q);
+      this.toggleAttribute('inner', this._side === 'help' && !!topic);
+      if (this._side === 'help') {
+        this._title = this._title || document.title;
+        document.title = topic ? `${f ? nameOf(f.q) : topic.title} | Kygo Help` : this._title;
+        if (topic || moved) this._scrollTo(this.$('.hero'));
+      } else if (f) {
         const el = this.$(`[data-id="${id}"]`);
         this._open(el, true);
         this._scrollTo(el);
@@ -4192,7 +4198,8 @@
         .i{display:inline-flex;flex:none;width:22px;height:22px}.i svg{width:100%;height:100%;display:block;fill:currentColor}
         .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;color:var(--ink);font-weight:600;font-size:15px}.btn:hover{background:var(--page);text-decoration:none}
         .hero{background:#fff;border-bottom:1px solid var(--line);text-align:center;padding:52px 0 0}
-        .hero h1{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
+        .hero h1{font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin-bottom:14px}.hl{color:#16a34a}.lede{color:var(--mute);font-size:18px;max-width:560px;margin:0 auto 26px}
+        :host([inner]) .intro{display:none}:host([inner]) .hero{padding-top:24px}:host([inner]) .search input{height:50px}:host([inner]) .search>.i{top:14px}:host([inner]) .search button{top:3px}:host([inner]) .tabs{margin-top:12px}
         .search{position:relative;max-width:620px;margin:0 auto}
         .search input{width:100%;height:58px;border:1.5px solid #cbd5e1;border-radius:14px;padding:0 52px;font:inherit;font-size:17px;color:var(--ink);background:#fff;outline:0;-webkit-appearance:none}
         .search input:focus{border-color:var(--ink)}.search input::placeholder{color:#64748b;opacity:1}
@@ -4202,12 +4209,11 @@
         .tabs{display:flex;justify-content:center;gap:32px;margin-top:28px}
         .tabs a{color:var(--mute);font-weight:500;font-size:17px;padding:12px 2px;border-bottom:3px solid transparent}.tabs a:hover{color:var(--ink);text-decoration:none}
         .tabs a.on{color:var(--ink);font-weight:600;border-color:var(--green)}
-        .main{padding-block:44px 64px;min-height:560px}
-        section+section{margin-top:48px}
-        .head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}.head h2{font-size:26px}
+        .main{min-height:560px}.pad{padding-block:36px 72px}.band{padding-block:64px}.band.w{background:#fff}
+                .head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}.head h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;letter-spacing:-.02em}
         .guides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
         .guide{color:inherit;font-weight:400;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:block;width:100%;transition:border-color .15s}.guide:hover{border-color:#94a3b8;text-decoration:none}
-        .guide span{display:block;background:var(--line);padding:16px 16px 0}.guide img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;object-position:top;border-radius:10px 10px 0 0}
+        .guide span{display:block;background:#dcfce7;padding:16px 16px 0}.guide img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;object-position:top;border-radius:10px 10px 0 0}
         .guide b{display:block;font-weight:600;line-height:1.3;padding:14px 16px 2px}.guide small{display:block;font-size:14px;color:var(--mute);padding:0 16px 14px}
         .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:0 22px}
         .two{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
@@ -4218,47 +4224,63 @@
         .q:first-child>.qh>.row,.card>.row:first-child,.two>.row:nth-child(-n+2){border-top:0}
         .qh{font:inherit;letter-spacing:0}.q[data-open]>.qh .end{transform:rotate(180deg)}.q[data-open]>.qh .t{font-weight:600}
         .a{padding:2px 0 26px}.a[hidden]{display:none}
-        .a p{max-width:68ch}.a p+p,.a ul+p,.a .steps+p{margin-top:12px}.a p+ul{margin-top:10px}
+        .a p{max-width:68ch}.a p+p,.a ul+p{margin-top:12px}.a p+ul{margin-top:10px}
         .a ul{list-style:none;padding:0;max-width:72ch}.a li{display:flex;gap:14px;align-items:flex-start;padding:9px 0}.a li+li{border-top:1px solid var(--line)}
         .a li div>strong:first-child{display:block}.a li div{flex:1}.a li div strong+span{color:var(--mute);font-size:15px}
         .num,.ic{flex:none;width:32px;height:32px;border-radius:10px;background:var(--page);display:grid;place-items:center;font-weight:600;font-size:14px}.ic .i{width:18px;height:18px}
-        .a .sub{font-weight:600;font-size:17px;margin:24px 0 4px}.next{display:flex;flex-wrap:wrap;gap:0 28px}.next .more{margin-top:4px;min-height:44px}
+        .a .sub{font-weight:600;font-size:17px;margin:24px 0 4px}
         .a strong{font-weight:600}.a .small{color:var(--mute);font-size:15px}
-        .steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px 20px;margin:20px 0 24px}
-        .step img{display:block;width:100%;aspect-ratio:780/512;border-radius:14px;border:1px solid var(--line)}
-        .step p{color:var(--mute);font-size:15px;line-height:1.45;margin-top:3px}.step .st{color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;margin-top:12px}
         .more{display:inline-flex;align-items:center;gap:4px;margin-top:14px;min-height:32px}.more .i{width:14px;height:14px}
         .cols{display:grid;grid-template-columns:264px minmax(0,1fr);gap:40px;align-items:start}
         .side{position:sticky;top:calc(var(--kygo-nav-h,65px) + 24px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px}.side nav{display:grid;gap:2px}
         .side-cta{border-top:1px solid var(--line);margin:10px 6px 0;padding:16px 0 8px}
         .side a{display:flex;align-items:center;gap:12px;color:var(--mute);font-weight:500;font-size:15px;line-height:1.3;padding:11px 12px;border-radius:12px}.side a:hover{color:var(--ink);text-decoration:none}.side a:hover{background:#f8fafc}.side a.on{background:var(--page);color:var(--ink);font-weight:600}.side .i{width:20px;height:20px}
-        .back{display:none}
         .title{font-size:32px;margin-bottom:22px}
         .lab{font-size:18px;font-weight:600;margin:32px 0 12px}.lab.big{font-size:24px}.title+.lab,.lab.big:first-child{margin-top:0}
-        .ask{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:48px;padding-top:28px;border-top:1px solid #cbd5e1}.ask h2{font-size:22px;margin-bottom:4px}.ask p{color:var(--mute)}.ask>span{display:flex;align-items:center;gap:20px;flex:none}
+        .askb{background:#fff;border-top:1px solid var(--line);padding-block:40px}.ask{display:flex;align-items:center;justify-content:space-between;gap:24px}
+        :host([data-help]) .askb{background:radial-gradient(420px 300px at 88% 0,rgba(34,197,94,.22),transparent) var(--ink);color:#fff;border:0;padding-block:56px}:host([data-help]) .ask h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;letter-spacing:-.02em}:host([data-help]) .ask p{color:#cbd5e1}:host([data-help]) .ask a:not(.btn){color:#4ade80}:host([data-help]) .ask .btn{background:var(--green);border-color:var(--green);color:var(--ink)}.ask h2{font-size:22px;margin-bottom:4px}.ask p{color:var(--mute)}.ask>span{display:flex;align-items:center;gap:20px;flex:none}
+        .tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+        .tile{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;color:var(--ink);font-weight:600;line-height:1.3;box-shadow:0 8px 24px rgba(15,23,42,.05);transition:border-color .15s,transform .15s}.tile:hover{text-decoration:none;border-color:#86efac;transform:translateY(-2px)}
+        .tile .t{flex:1}.tile small{display:block;font-weight:400;font-size:14px;line-height:1.45;color:var(--mute);margin-top:4px}.tile .end{width:16px;height:16px;color:#64748b}
+        .topic{flex-direction:column;align-items:flex-start;gap:16px;padding:24px;font-size:18px}.topic .end{display:none}
+        .gi{flex:none;width:44px;height:44px;border-radius:12px;background:#dcfce7;color:var(--gtext);display:grid;place-items:center}
+        .crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:20px}.crumbs a{color:var(--mute);font-weight:500}.crumbs .i{width:12px;height:12px}
+        h1.title{font-weight:700;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;margin-bottom:10px}.sum{color:var(--mute);font-size:17px;margin-bottom:24px}
+        .side .cap{font-weight:600;font-size:15px;padding:10px 12px 6px}
+        .art{background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px 40px 32px;box-shadow:0 8px 24px rgba(15,23,42,.05)}.art .a{padding:0}.art .a>p:first-child{font-size:18px;color:var(--mute)}
+        .art .a .sub{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:40px 0 8px}
+        .vsteps{list-style:none;padding:0;margin-top:28px;display:grid;gap:28px}.a .vstep{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:28px;align-items:center;padding:0;border:0}
+        .vstep img{display:block;width:100%;height:auto;aspect-ratio:780/512;border-radius:16px;border:1px solid var(--line)}
+        .vstep .n{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#dcfce7;color:var(--gtext);font-weight:700;font-size:15px;margin-bottom:12px}
+        .vstep h2{font-size:20px;line-height:1.3;margin-bottom:6px}.vstep p{color:var(--mute)}
+        .nextc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nextc a{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);line-height:1.3;font-size:15px}.nextc a:hover{border-color:#86efac;text-decoration:none}.nextc .i{width:14px;height:14px;color:#64748b}
         .cta{background:var(--ink);color:#fff;padding:56px 0;text-align:center}.cta h2{font-size:clamp(26px,4vw,38px);margin-bottom:22px}
         @media(max-width:820px){
          .hero{padding-top:36px}.hero h1{margin-bottom:20px}.tabs{margin-top:18px}
-         .main{padding-block:30px 48px}section+section{margin-top:36px}.head h2{font-size:22px}.head{margin-bottom:12px}
+         .pad{padding-block:20px 48px}.band{padding-block:44px}.lede{font-size:16px;margin-bottom:20px}
+         .tiles,.tiles.three{grid-template-columns:1fr;gap:12px}.tile{padding:16px}.topic{flex-direction:row;align-items:center}
+         .art{padding:22px 18px}.a .vstep{grid-template-columns:1fr;gap:14px}.nextc{grid-template-columns:1fr}
          .guides{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none}
          .guides .guide{flex:0 0 282px;scroll-snap-align:start}
          .two{grid-template-columns:1fr}.two>.row:nth-child(2){border-top:1px solid var(--line)}
          .card{padding:0 16px}.cols{display:block}.side{display:none}
-         .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mute);font-weight:500;margin-top:-14px}.back .i{width:18px;height:18px}
          .title{font-size:28px;margin-bottom:18px}
-         .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}.step{flex:0 0 84%;scroll-snap-align:start}
          .ask{display:block}.ask>span{margin-top:16px;flex-wrap:wrap}
         }
       </style>
-      <div class="hero"><div class="wrap"><h1>How can we help?</h1>
+      <div class="hero"><div class="wrap"><div class="intro"><h1>How can we <span class="hl">help?</span></h1><p class="lede">${this._lede}</p></div>
         <div class="search" role="search">${icon('search-outline')}<input id="s" type="search" placeholder="Search help" aria-label="Search help" autocomplete="off"><button id="x" type="button" aria-label="Clear search" hidden>${icon('close-circle')}</button></div>
         <nav class="tabs" aria-label="Help sections">${tab('about', 'About Kygo')}${tab('help', 'Using Kygo')}</nav></div></div>
-      <div class="main wrap">
-        <div id="results" aria-live="polite" hidden></div>
+      <div class="main">
+        <div id="results" class="wrap pad" aria-live="polite" hidden></div>
         <div id="pages">${this._pages()}</div>
-        <div class="ask"><div><h2>Still stuck?</h2><p>A real person replies, usually within a few hours.</p></div><span><a href="mailto:${SUPPORT}">${SUPPORT}</a><a class="btn" href="https://www.kygo.app/contact">${icon('chatbubble-ellipses-outline')}Message us</a></span></div>
+        ${this._ask()}
       </div>
       ${this._after()}`;
+    }
+
+    _ask() {
+      return `<div class="askb"><div class="wrap ask"><div><h2>Still stuck?</h2><p>A real person replies, usually within a few hours.</p></div><span><a href="mailto:${SUPPORT}">${SUPPORT}</a><a class="btn" href="https://www.kygo.app/contact">${icon('chatbubble-ellipses-outline')}Message us</a></span></div></div>`;
     }
 
     _after() { return ''; }
@@ -4269,6 +4291,7 @@
 
   class KygoHelpCenter extends KygoHelpBase {
     get _side() { return 'help'; }
+    get _lede() { return 'Step by step guides with pictures, for every part of the app.'; }
     get _home() { return 'topics'; }
     get _topics() { return HELP; }
 
@@ -4276,15 +4299,19 @@
     _pages() {
       const card = g => `<a class="guide" href="#${g.id}"><span><img src="${this._img(g.cover)}" alt="" loading="lazy"></span><b>${esc(g.title)}</b><small>${g.steps.length} steps</small></a>`;
       const home = `<div data-page="home">
-        <section><div class="head"><h2>Show me how</h2></div><div class="guides">${POPULAR.map(id => card(FIND[id].q)).join('')}</div></section>
-        <section><div class="head"><h2>Topics</h2></div><div class="card two">${HELP.map(t => `<a class="row" href="#${t.id}">${icon(t.icon)}<span class="t">${t.title}<small>${t.questions.length} guides</small></span>${icon('chevron-forward', 'end')}</a>`).join('')}</div></section>
-        <section><div class="head"><h2>Fix a problem</h2></div><div class="card two">${FIX.map(id => `<a class="row" href="#${id}"><span class="t">${esc(nameOf(FIND[id].q))}</span>${icon('chevron-forward', 'end')}</a>`).join('')}</div></section></div>`;
-      const topic = t => `<div data-page="${t.id}" data-topic="${t.id}" hidden><div class="cols">${this._sideNav(HELP, t)}<div><a class="back" href="#topics">${icon('arrow-back')}All topics</a><h2 class="title">${t.title}</h2><div class="card">${t.questions.map(q => this._row(q, 'h3', '', q.summary)).join('')}</div></div></div></div>`;
+        <section class="band"><div class="wrap"><div class="head"><h2>Browse by topic</h2></div><div class="tiles three">${HELP.map(t => `<a class="tile topic" href="#${t.id}"><span class="gi">${icon(t.icon)}</span><span class="t">${t.title}<small>${t.questions.slice(0, 3).map(q => esc(q.title)).join(' · ')}</small></span></a>`).join('')}</div></div></section>
+        <section class="band w"><div class="wrap"><div class="head"><h2>Popular guides</h2></div><div class="guides">${POPULAR.map(id => card(FIND[id].q)).join('')}</div></div></section>
+        <section class="band"><div class="wrap"><div class="head"><h2>Fix a problem</h2></div><div class="tiles three">${FIX.map(id => `<a class="tile" href="#${id}"><span class="t">${esc(nameOf(FIND[id].q))}<small>${esc(FIND[id].q.summary)}</small></span>${icon('chevron-forward', 'end')}</a>`).join('')}</div></div></section></div>`;
+      const crumbs = (...l) => `<nav class="crumbs" aria-label="Breadcrumb">${l.map(([id, t]) => (id ? `<a href="#${id}">${t}</a>${icon('chevron-forward')}` : `<span aria-current="page">${t}</span>`)).join('')}</nav>`;
+      const cta = '<div class="side-cta"><kygo-cta compact slug="help-side" surface="faq" note=""></kygo-cta></div>';
+      const topic = t => `<div class="wrap pad" data-page="${t.id}" hidden>${crumbs(['topics', 'Help center'], ['', t.title])}<div class="cols">${this._sideNav(HELP, t)}<div><h1 class="title">${t.title}</h1><p class="sum">${t.questions.length} guides</p><div class="tiles">${t.questions.map(q => `<a class="tile" href="#${q.id}"><span class="t">${esc(q.title)}<small>${esc(q.summary)}</small></span>${icon('chevron-forward', 'end')}</a>`).join('')}</div></div></div></div>`
+        + t.questions.map(q => `<div class="wrap pad" data-page="g-${q.id}" hidden>${crumbs(['topics', 'Help center'], [t.id, t.title], ['', esc(q.title)])}<div class="cols"><div class="side"><p class="cap">${t.title}</p><nav aria-label="${t.title} guides">${t.questions.map(o => `<a href="#${o.id}"${o === q ? ' class="on" aria-current="page"' : ''}>${esc(o.title)}</a>`).join('')}</nav>${cta}</div><article class="art"><h1 class="title">${esc(q.title)}</h1><div class="a">${this._answer(q)}</div></article></div></div>`).join('');
       return home + HELP.map(topic).join('');
     }
 
-    _page(topic) {
-      this.shadowRoot.querySelectorAll('[data-page]').forEach(p => { p.hidden = p.dataset.page !== (topic ? topic.id : 'home'); });
+    _page(topic, guide) {
+      const page = guide ? `g-${guide.id}` : topic ? topic.id : 'home';
+      this.shadowRoot.querySelectorAll('[data-page]').forEach(p => { p.hidden = p.dataset.page !== page; });
     }
 
     _seoText() {
@@ -4314,11 +4341,12 @@
 
   class KygoFaqSection extends KygoHelpBase {
     get _side() { return 'about'; }
+    get _lede() { return 'What Kygo does, what it works with and what it costs.'; }
     get _home() { return 'about'; }
     get _topics() { return ABOUT; }
 
     _pages() {
-      return `<div class="cols">${this._sideNav(ABOUT)}<div>${ABOUT.map(t => `<h2 class="lab big" data-topic="${t.id}">${t.title}</h2><div class="card">${t.questions.map(q => this._row(q, 'h3')).join('')}</div>`).join('')}</div></div>`;
+      return `<div class="cols wrap pad">${this._sideNav(ABOUT)}<div>${ABOUT.map(t => `<h2 class="lab big" data-topic="${t.id}">${t.title}</h2><div class="card">${t.questions.map(q => this._row(q, 'h3')).join('')}</div>`).join('')}</div></div>`;
     }
 
     // One page, so nothing to switch: a plain visit opens the first answer.
