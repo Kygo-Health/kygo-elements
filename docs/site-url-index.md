@@ -21,7 +21,7 @@ This is the canonical list of every live URL on kygo.app. Tool descriptions and 
 | Tools (index) | https://www.kygo.app/tools |
 | Blog (index) | https://www.kygo.app/blog |
 | FAQ (`kygo-faq-section`, "About Kygo") | https://www.kygo.app/faq |
-| Help center (`kygo-help-center`, "Using Kygo") | https://www.kygo.app/help (page not created yet, 2026-12-25) |
+| Help center (`kygo-help-center`, "Using Kygo") | https://www.kygo.app/help (live 2026-12-26) |
 | Contact | https://www.kygo.app/contact |
 | Privacy Policy | https://www.kygo.app/privacy-policy |
 | Terms & Conditions | https://www.kygo.app/terms-conditions |

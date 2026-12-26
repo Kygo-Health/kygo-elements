@@ -47,7 +47,7 @@ eight logos:
 | Shape | Where |
 |---|---|
 | `badges` array in `_renderAppCta()` → `.kc-badges` | the 24 tool/factor/comparison pages |
-| `.cta-badges` img list | `kygo-faq-section.js`, `kygo-bundle.js` (`kygo-final-cta`), `kygo-blog.js` (`CTA_BADGES`) |
+| `.cta-badges` img list | `kygo-bundle.js` (`kygo-final-cta`), `kygo-blog.js` (`CTA_BADGES`) |
 | `.works-dots` / `.dots` `.wd` tiles | `kygo-tools.js`, `kygo-blog-post.js` (`WEARABLE_BADGES`) |
 | `.device-logos` `.device-logo-item` | `kygo-bundle.js` (`kygo-social-proof-section`, desktop only) |
 
@@ -185,7 +185,7 @@ affiliate or nav links.** By domain (top sources):
 | `the5krunner.com`, `dcrainmaker.com`, `wareable.com`, `tomsguide.com`, `techcrunch.com`, `9to5mac.com`, `androidpolice.com` | a few each | Wearables press / reviews |
 
 **Pages carrying citation links:** `kygo-calorie-burn-accuracy.js`, `kygo-deep-sleep-factors.js`,
-`kygo-faq-section.js`, `kygo-hrv-factors.js`, `kygo-rhr-factors.js`,
+`kygo-hrv-factors.js`, `kygo-rhr-factors.js`,
 `kygo-sleep-latency-factors.js`, `kygo-staying-asleep-factors.js`, `kygo-wearable-accuracy.js`,
 `kygo-wearable-stress.js`. Stored in factor data as
 `source: { url, label }` and surfaced as in-page source links / JSON-LD `citation`.

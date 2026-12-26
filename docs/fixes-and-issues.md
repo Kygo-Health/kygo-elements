@@ -632,6 +632,11 @@ paths, GA4 ID `G-P2224N75KY`, and GA tracking of both download CTAs (via `href` 
     Missing from the live page although Polar is a live connection.
   - Only on the live page: website email sign-ups (what is kept, how long, unsubscribing), the longer
     ad measurement text naming Meta and TikTok, and section 12 on Washington and Nevada health data.
-- **#22 — Old "day 7" timing lives on in Wix.** First patterns appear on **day 4** (Ryan, 2026-12-25). Fixed
-  in the components. Still in Wix: the "GEO Static" Custom Code texts for About, FAQ, HIW and Directory
-  (served on every page) and the FAQPage JSON-LD in the `/faq` SEO panel.
+- **#22 — Old "day 7" timing in Wix: fixed 2026-12-26, one leftover.** First patterns appear on **day 4**
+  (Ryan, 2026-12-25). Done: components, the GEO Static texts for About, FAQ and HIW, the FAQPage JSON-LD on
+  `/faq`, `llms.txt`. Left: three old HTML boxes (`html1`, in an iframe, not visible) on `/`, `/how-it-works`
+  and `/faq` still say "7 days" and other old claims. They do nothing for search; delete them in the editor
+  (Tools, Layers) once Ryan says yes. The one on `/faq` also leaves a 210px empty strip above the footer.
+- **#23 — Fixed element height in Wix.** Wix gives a custom element the height it had in the editor as a
+  minimum, and the section too. `kygo-help-center.js` clears both (`:host` min-height and `connectedCallback`),
+  so the footer follows the text. In the editor, a new tag name only saves once the script URL loads.

@@ -142,17 +142,14 @@ Two host forms are used inconsistently across files: bare **`https://kygo.app`**
 > No Instagram or Facebook Tenjin links are recorded in this repo; add them here and in both
 > tables if they go on the site.
 >
-> The FAQ answer links in `kygo-faq-section.js` (2026-11-01): the four `app.kygo.app` links carry
-> `data-destination="web"`, and "Where do I get Kygo" links its "App Store" / "Google Play" words
-> to the default Tenjin links with `data-destination="ios"` / `"android"`, so GA4 files them and
-> `KygoAttribution` tags them like any store button. Same words, same place.
+> The rewritten FAQ (2026-12-26, `kygo-help-center.js`) has no store links in its answers; its
+> buttons are `<kygo-cta>`.
 
 **Tenjin iOS CTA (`…/cD7zgIPLuiZMMWmWkXLsvy`) — file location:** `kygo-cta.js` (`TENJIN_IOS`),
 used by every CTA on the site through `<kygo-cta>`.
 
 **Tenjin Android CTA (`…/eMjS3ZkseCvs2lO9AVESkO`) — file location:** `kygo-cta.js`
-(`TENJIN_ANDROID`), plus the FAQ-answer "Google Play" link in `kygo-faq-section.js` (and its iOS
-twin, "App Store", on the Tenjin iOS link).
+(`TENJIN_ANDROID`).
 
 **Direct App Store URL — remaining (JSON-LD only):** homepage `SoftwareApplication.downloadUrl`
 and `Organization.sameAs` (see `docs/wix-snippets/3-homepage-jsonld-head.html` and

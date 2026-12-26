@@ -202,9 +202,9 @@ Dark footer rendered into `<div id="kygo-footer-root">` by an IIFE. Key facts:
 - **Socials:** Facebook `https://www.facebook.com/profile.php?id=61586603470107` ·
   Reddit `https://www.reddit.com/user/KygoApp/` · X `https://x.com/KygoApp`.
   *(These are the only place social URLs appear — not in any component. Recorded here as canonical.)*
-- **Contact:** `Jersey City, NJ` · email **`support@kygo.app`** (`mailto:`; live still shows `info@kygo.app` until the snippet of 2026-12-25 is pasted).
+- **Contact:** `Jersey City, NJ` · email **`support@kygo.app`** (`mailto:`; live since 2026-12-26).
 - **Product col:** `/how-it-works`, `/faq`, **Web app** (`app.kygo.app/start?utm_source=kygo.app&utm_medium=footer`), iPhone app (Tenjin link), Android app (Tenjin link).
-- **Resources col:** `/help` (added 2026-12-25, not live yet), `/blog`, `/tools`, **`/contact-8`**.
+- **Resources col:** `/help` (live since 2026-12-26), `/blog`, `/tools`, `/contact`.
 - **CTA col:** "Open web app" (`app.kygo.app/start`, primary) + iPhone (Tenjin) + Android (Tenjin).
 - **Legal:** `/privacy-policy`, `/terms-conditions`, `/accessibility-statement`. ✅ matches fixes #3.
 - **Disclaimer:** "© **2025** by KYGO Health LLC … not intended to diagnose, treat, cure, or prevent

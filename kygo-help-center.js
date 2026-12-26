@@ -1099,6 +1099,9 @@
         this.render();
         this._bindEvents();
       }
+      // Wix gives the section the height it had in the editor. Drop it so the footer follows the text.
+      const section = this.closest('[data-mesh-id$="gridContainer"]');
+      if (section) section.style.minHeight = '0';
       window.addEventListener('hashchange', this._onHash);
       this._show(false);
       __seo(this, this._seoText());
