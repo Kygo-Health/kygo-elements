@@ -1258,7 +1258,7 @@
       const tab = (side, label) => `<a href="${side === this._side ? '#' + this._home : this._href('', side)}" data-side="${side}">${label}</a>`;
       this.shadowRoot.innerHTML = `<style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
-        :host{display:block;--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--page:#f1f5f9;--green:#22c55e;--gtext:#15803d;background:var(--page);color:var(--ink);font:400 16px/1.55 'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+        :host{display:block;min-height:0!important;--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--page:#f1f5f9;--green:#22c55e;--gtext:#15803d;background:var(--page);color:var(--ink);font:400 16px/1.55 'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
         *{box-sizing:border-box;min-width:0;margin:0}[hidden]{display:none!important}
         button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
         a{color:var(--gtext);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
