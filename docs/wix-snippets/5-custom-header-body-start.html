@@ -1,0 +1,367 @@
+<!-- Kygo Health Custom Header -->
+<div id="kygo-header-root"></div>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #kygo-header-root {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .kygo-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(248, 250, 252, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 14px 24px;
+    z-index: 99999;
+    transition: all 0.3s ease;
+  }
+  .kygo-nav.scrolled {
+    padding: 10px 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  .kygo-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .kygo-nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .kygo-nav-logo:hover {
+    opacity: 0.85;
+  }
+  .kygo-nav-logo img {
+    height: 36px;
+    width: auto;
+  }
+  .kygo-nav-logo span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .kygo-nav-links {
+    display: none;
+    align-items: center;
+    gap: 36px;
+  }
+  .kygo-nav-links a {
+    color: #475569;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .kygo-nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #22C55E;
+    transition: width 0.2s;
+  }
+  .kygo-nav-links a:hover {
+    color: #0F172A;
+  }
+  .kygo-nav-links a:hover::after {
+    width: 100%;
+  }
+  .kygo-nav-cta {
+    background: #22C55E;
+    color: #0F172A !important;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.25);
+    white-space: nowrap;
+  }
+  .kygo-nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
+  }
+  .kygo-hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    margin-right: -8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .kygo-hamburger:hover {
+    background: rgba(0,0,0,0.04);
+  }
+  .kygo-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #0F172A;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .kygo-hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .kygo-hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .kygo-hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+  .kygo-mobile-menu {
+    position: fixed;
+    top: var(--kygo-nav-h, 65px);
+    left: 0;
+    right: 0;
+    background: rgba(248, 250, 252, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    z-index: 99998;
+    border-bottom: none;
+  }
+  .kygo-mobile-menu.open {
+    max-height: calc(100vh - var(--kygo-nav-h, 65px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 16px 24px 28px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  }
+  .kygo-mobile-menu a {
+    display: block;
+    color: #475569;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #E2E8F0;
+    transition: color 0.2s;
+  }
+  .kygo-mobile-menu a:last-of-type {
+    border-bottom: none;
+  }
+  .kygo-mobile-menu a:hover {
+    color: #15803D;
+  }
+  .kygo-mobile-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .kygo-mobile-cta {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #22C55E;
+    color: #0F172A !important;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    border-bottom: none !important;
+    text-decoration: none;
+  }
+  .kygo-mobile-web {
+    text-align: center;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+    padding: 6px 0 !important;
+    border-bottom: none !important;
+  }
+  .kygo-nav-spacer {
+    height: 70px;
+  }
+  @media (min-width: 1024px) {
+    .kygo-nav-links {
+      display: flex;
+    }
+    .kygo-hamburger {
+      display: none;
+    }
+    .kygo-mobile-menu {
+      display: none !important;
+    }
+  }
+  @media (max-width: 1023px) {
+    .kygo-nav-cta {
+      margin-left: auto;
+      margin-right: 12px;
+      padding: 10px 16px;
+    }
+  }
+  .kygo-nav-links a {
+    white-space: nowrap;
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .kygo-nav-links {
+      gap: 26px;
+    }
+  }
+  @media (max-width: 400px) {
+    .kygo-nav-logo span {
+      font-size: 18px;
+    }
+    .kygo-nav-cta {
+      padding: 10px 13px;
+      margin-right: 8px;
+    }
+  }
+</style>
+<script>
+(function() {
+  // Destinations. The stores keep their Tenjin attribution links; the web app
+  // carries its own utm set so header traffic stays separable.
+  var IOS_URL = 'https://track.tenjin.com/v0/click/cD7zgIPLuiZMMWmWkXLsvy';
+  var ANDROID_URL = 'https://track.tenjin.com/v0/click/eMjS3ZkseCvs2lO9AVESkO';
+  var WEB_URL = 'https://app.kygo.app/start?utm_source=kygo.app&utm_medium=header';
+  // kygo-cta.js owns attribution for every app.kygo.app link on the page: it
+  // swaps in a visitor's inbound utm_* (an ad, a newsletter) and forwards
+  // fbclid / gclid when the link is pressed. Loading it here is what makes
+  // that work on pages with no in-page CTA. If it never loads, WEB_URL
+  // above still works as is.
+  if (!window.customElements || !customElements.get('kygo-cta')) {
+    if (!document.querySelector('script[data-kygo-cta-loader]')) {
+      var ctaJs = document.createElement('script');
+      ctaJs.src = 'https://kygo-health.github.io/kygo-elements/kygo-cta.js';
+      ctaJs.setAttribute('data-kygo-cta-loader', '');
+      ctaJs.async = true;
+      document.head.appendChild(ctaJs);
+    }
+  }
+
+  // One button, matched to the device: App Store, Google Play, or on a computer
+  // the "Get Kygo" popup (kygo-cta.js opens it for data-destination="popup";
+  // the link itself is the web app, for a click before that file has loaded).
+  var isIOS = false, isAndroid = false;
+  try {
+    var ua = (navigator && navigator.userAgent) || '';
+    var touch = (navigator && navigator.maxTouchPoints) || 0;
+    isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
+    isAndroid = !isIOS && /Android/i.test(ua);
+  } catch (e) { /* fall back to the web app */ }
+
+  var dest = isIOS ? 'ios' : isAndroid ? 'android' : 'popup';
+  var href = isIOS ? IOS_URL : isAndroid ? ANDROID_URL : WEB_URL;
+  function cta(cls, where) {
+    return '<a href="' + href + '" class="' + cls + '" data-destination="' + dest + '" data-kygo-dest="' + dest + '"'
+      + ' data-track-position="header" data-track-label="' + where + '-' + dest + '" target="_blank" rel="noopener">Start free trial</a>';
+  }
+
+  var headerHTML = '<nav class="kygo-nav" id="kygo-nav"><div class="kygo-nav-inner">'
+    + '<a href="https://www.kygo.app/" class="kygo-nav-logo"><img src="https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png" alt="Kygo Health" /><span>Kygo</span></a>'
+    + '<div class="kygo-nav-links"><a href="https://www.kygo.app/how-it-works">How It Works</a><a href="https://www.kygo.app/faq">FAQ</a><a href="https://www.kygo.app/blog">Blog</a><a href="https://www.kygo.app/tools">Tools</a><a href="https://www.kygo.app/contact">Contact</a></div>'
+    + cta('kygo-nav-cta', 'header')
+    + '<div class="kygo-hamburger" id="kygo-hamburger" onclick="toggleKygoMobile()"><span></span><span></span><span></span></div>'
+    + '</div></nav>'
+    + '<div class="kygo-mobile-menu" id="kygo-mobile-menu">'
+    + '<a href="https://www.kygo.app/how-it-works" onclick="closeKygoMobile()">How It Works</a>'
+    + '<a href="https://www.kygo.app/faq" onclick="closeKygoMobile()">FAQ</a>'
+    + '<a href="https://www.kygo.app/blog" onclick="closeKygoMobile()">Blog</a>'
+    + '<a href="https://www.kygo.app/tools" onclick="closeKygoMobile()">Tools</a>'
+    + '<a href="https://www.kygo.app/contact" onclick="closeKygoMobile()">Contact</a>'
+    + '<div class="kygo-mobile-cta-group">'
+    + cta('kygo-mobile-cta', 'header-menu')
+    + (dest === 'popup' ? '' : '<a href="' + WEB_URL + '" class="kygo-mobile-web" data-kygo-dest="web" data-track-position="header" data-track-label="header-menu-web" target="_blank" rel="noopener">Or use it on the web</a>')
+    + '</div></div>'
+    + '<div class="kygo-nav-spacer"></div>';
+  var rootEl = document.getElementById('kygo-header-root');
+  if (!rootEl) return;
+  rootEl.innerHTML = headerHTML;
+
+  // The page goes on web app links as utm_campaign when the link is pressed
+  // (Wix changes pages without reloading, so it cannot be set once up front).
+  function kygoPageSlug() {
+    var p = (location.pathname || '/').replace(/\/+$/, '').split('/').pop();
+    return p ? p.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 60) : 'home';
+  }
+  ['pointerdown', 'click', 'auxclick'].forEach(function (t) {
+    window.addEventListener(t, function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('#kygo-header-root [data-kygo-dest="web"], #kygo-header-root [data-kygo-dest="popup"]') : null;
+      if (!link) return;
+      try {
+        var u = new URL(link.href);
+        u.searchParams.set('utm_campaign', kygoPageSlug());
+        link.href = u.toString();
+      } catch (err) { /* keep the plain link */ }
+    }, true);
+  });
+
+  // Same event the in-page <kygo-cta> buttons fire, so header and in-page
+  // conversions sit in one report. Never let analytics block a click.
+  rootEl.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('[data-kygo-dest]') : null;
+    if (!link) return;
+    try {
+      var mp = window.mixpanel;
+      if (mp && typeof mp.track === 'function') {
+        mp.track('cta_clicked', { slug: 'nav', surface: 'header', destination: link.getAttribute('data-kygo-dest'), page: kygoPageSlug() });
+      }
+    } catch (err) { /* analytics never blocks navigation */ }
+  });
+  function syncKygoNavHeight() {
+    var nav = document.getElementById('kygo-nav');
+    if (!nav) return;
+    document.documentElement.style.setProperty('--kygo-nav-h', nav.getBoundingClientRect().height + 'px');
+  }
+  window.syncKygoNavHeight = syncKygoNavHeight;
+  syncKygoNavHeight();
+  window.addEventListener('load', syncKygoNavHeight);
+  window.addEventListener('resize', syncKygoNavHeight);
+  window.addEventListener('orientationchange', syncKygoNavHeight);
+  var kygoNavEl = document.getElementById('kygo-nav');
+  if (kygoNavEl) kygoNavEl.addEventListener('transitionend', syncKygoNavHeight);
+  window.addEventListener('scroll', function() {
+    var nav = document.getElementById('kygo-nav');
+    if (window.scrollY > 20) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    syncKygoNavHeight();
+  });
+})();
+function toggleKygoMobile() {
+  if (window.syncKygoNavHeight) window.syncKygoNavHeight();
+  var menu = document.getElementById('kygo-mobile-menu');
+  var hamburger = document.getElementById('kygo-hamburger');
+  menu.classList.toggle('open');
+  hamburger.classList.toggle('active');
+}
+function closeKygoMobile() {
+  var menu = document.getElementById('kygo-mobile-menu');
+  var hamburger = document.getElementById('kygo-hamburger');
+  menu.classList.remove('open');
+  hamburger.classList.remove('active');
+}
+</script>

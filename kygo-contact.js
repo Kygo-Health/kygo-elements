@@ -25,7 +25,7 @@ class KygoContactSection extends HTMLElement {
     this.render();
     this._attachEventListeners();
     this._setupScrollAnimations();
-    __seo(this, 'Contact Kygo Health — Get in touch with the Kygo Health team for support with nutrition tracking, wearable device integration (Apple Watch, Oura Ring, Garmin, WHOOP, Fitbit, Samsung Galaxy Watch), AI food logging, health correlations, or partnership inquiries. Email support@kygo.app for assistance.');
+    __seo(this, 'Contact Kygo Health. Get in touch with the Kygo Health team for support with nutrition tracking, wearable device integration (Apple Watch, Oura Ring, Garmin, WHOOP, Polar, Fitbit, Samsung Galaxy Watch), AI food logging, health correlations, or partnership inquiries. Email support@kygo.app for assistance.');
     this._injectStructuredData();
   }
 
@@ -96,6 +96,13 @@ class KygoContactSection extends HTMLElement {
       clearTimeout(this._submitTimeout);
       
       if (newValue === 'success') {
+        // The send is confirmed: this, not the contactSubmit attempt, is what
+        // kygo-tracking.js files as GA4 contact_submit. Plain data, no PII.
+        this.dispatchEvent(new CustomEvent('contactSubmitted', {
+          detail: { component: 'kygo-contact' },
+          bubbles: true,
+          composed: true
+        }));
         this._showSuccess();
       } else if (newValue.startsWith('error:')) {
         const errorMsg = newValue.substring(6);
@@ -162,17 +169,24 @@ class KygoContactSection extends HTMLElement {
     submitBtn.innerHTML = 'Sending...';
     formError.classList.remove('show');
 
-    // Dispatch event for Wix page code
+    // Dispatch event for Wix page code. detail is plain data only — Wix
+    // bridges Custom Element events to Velo over postMessage / structured
+    // clone, which cannot serialize functions. The host reports the result
+    // back via setAttribute('data-form-result', …), never a callback.
     this.dispatchEvent(new CustomEvent('contactSubmit', {
       detail: formData,
       bubbles: true,
       composed: true
     }));
 
-    // Fallback: show success after 8 seconds if no response
+    // Safety timeout. If the host (Wix Velo) never sets data-form-result,
+    // show an error rather than a fake success — a silent "thank you" would
+    // hide a dropped message from the visitor and from us. The window is
+    // generous so a slow backend isn't mistaken for failure.
+    clearTimeout(this._submitTimeout);
     this._submitTimeout = setTimeout(() => {
-      this._showSuccess();
-    }, 8000);
+      this._showError(submitBtn, formError, 'Something went wrong sending your message. Please try again or email support@kygo.app.');
+    }, 10000);
   }
 
   _showSuccess() {
@@ -201,18 +215,18 @@ class KygoContactSection extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         :host {
-          --dark: #1E293B;
-          --light: #F8FAFC;
+          --dark: #0F172A;
+          --light: #F1F5F9;
           --green: #22C55E;
           --green-dark: #16A34A;
           --green-light: rgba(34, 197, 94, 0.1);
-          --gray-50: #f9fafb;
+          --gray-50: #F1F5F9;
           --gray-200: #E2E8F0;
           --gray-400: #94A3B8;
           --gray-600: #475569;
           --red: #EF4444;
           display: block;
-          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
           background: var(--light);
           color: var(--dark);
           line-height: 1.6;
@@ -242,7 +256,7 @@ class KygoContactSection extends HTMLElement {
         .contact-methods { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
         .contact-method {
           display: flex; align-items: flex-start; gap: 16px; padding: 20px;
-          background: white; border: 1px solid var(--gray-200); border-radius: 16px;
+          background: white; border: 1px solid var(--gray-200); border-radius: 20px;
           text-decoration: none; color: var(--dark); transition: all 0.2s;
         }
         .contact-method:hover { border-color: var(--green); box-shadow: 0 4px 16px rgba(0,0,0,0.06); transform: translateY(-2px); }
@@ -250,23 +264,23 @@ class KygoContactSection extends HTMLElement {
           width: 52px; height: 52px; background: var(--green-light); border-radius: 14px;
           display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .contact-method-icon svg { width: 26px; height: 26px; color: var(--green); }
+        .contact-method-icon svg { width: 26px; height: 26px; color: #15803D; }
         .contact-method-text h3 { font-size: 16px; margin-bottom: 4px; }
         .contact-method-text p { color: var(--gray-600); font-size: 14px; margin-bottom: 6px; }
-        .contact-method-text span { color: var(--green); font-size: 14px; font-weight: 500; }
+        .contact-method-text span { color: #15803D; font-size: 14px; font-weight: 500; }
 
-        .quick-answers { background: var(--gray-50); border-radius: 16px; padding: 24px; }
+        .quick-answers { background: var(--gray-50); border-radius: 20px; padding: 24px; }
         .quick-answers-header { font-size: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-        .quick-answers-header svg { width: 20px; height: 20px; color: var(--green); }
+        .quick-answers-header svg { width: 20px; height: 20px; color: #15803D; }
         .faq-list { display: flex; flex-direction: column; gap: 10px; }
         .faq-item { background: white; border-radius: 10px; overflow: hidden; }
         .faq-question {
           display: flex; align-items: center; justify-content: space-between; gap: 12px;
           padding: 14px 16px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s;
         }
-        .faq-question:hover { color: var(--green); background: var(--green-light); }
-        .faq-question svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.2s; color: var(--gray-400); }
-        .faq-item.open .faq-question svg { transform: rotate(180deg); color: var(--green); }
+        .faq-question:hover { color: #15803D; background: var(--green-light); }
+        .faq-question svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.2s; color: #475569; }
+        .faq-item.open .faq-question svg { transform: rotate(180deg); color: #15803D; }
         .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
         .faq-item.open .faq-answer { max-height: 500px; }
         .faq-answer-content { padding: 0 16px 16px; font-size: 14px; color: var(--gray-600); line-height: 1.7; }
@@ -277,7 +291,7 @@ class KygoContactSection extends HTMLElement {
         .view-all-faqs {
           display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 12px 16px;
           background: white; border-radius: 10px; text-decoration: none; font-size: 14px;
-          font-weight: 500; color: var(--green); transition: all 0.2s;
+          font-weight: 500; color: #15803D; transition: all 0.2s;
         }
         .view-all-faqs:hover { background: var(--green-light); }
         .view-all-faqs svg { width: 16px; height: 16px; }
@@ -289,7 +303,7 @@ class KygoContactSection extends HTMLElement {
         .contact-form h2 { font-size: 22px; margin-bottom: 24px; }
         .form-group { margin-bottom: 20px; }
         .form-group label { display: block; font-weight: 500; font-size: 14px; margin-bottom: 8px; }
-        .form-group label span { color: var(--red); }
+        .form-group label span { color: #B91C1C; }
         .form-group input, .form-group select, .form-group textarea {
           width: 100%; padding: 14px 16px; border: 1px solid var(--gray-200); border-radius: 10px;
           font-size: 15px; font-family: inherit; background: var(--gray-50); transition: all 0.2s;
@@ -297,7 +311,7 @@ class KygoContactSection extends HTMLElement {
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
           outline: none; border-color: var(--green); background: white; box-shadow: 0 0 0 4px var(--green-light);
         }
-        .form-group input::placeholder, .form-group textarea::placeholder { color: var(--gray-400); }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: #475569; }
         .form-group select {
           cursor: pointer; appearance: none;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
@@ -307,15 +321,15 @@ class KygoContactSection extends HTMLElement {
         .form-row { display: grid; gap: 16px; }
         @media (min-width: 480px) { .form-row { grid-template-columns: 1fr 1fr; } }
         .form-submit {
-          width: 100%; background: var(--green); color: white; border: none; padding: 16px 28px;
+          width: 100%; background: var(--green); color: #0F172A; border: none; padding: 16px 28px;
           border-radius: 12px; font-size: 16px; font-weight: 600; font-family: inherit; cursor: pointer;
           display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;
         }
         .form-submit:hover:not(:disabled) { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(34,197,94,0.3); }
         .form-submit:disabled { background: var(--gray-400); cursor: not-allowed; }
         .form-submit svg { width: 20px; height: 20px; }
-        .form-note { margin-top: 16px; font-size: 13px; color: var(--gray-400); text-align: center; }
-        .error-message { color: var(--red); font-size: 14px; margin-bottom: 16px; display: none; padding: 12px; background: rgba(239,68,68,0.1); border-radius: 8px; }
+        .form-note { margin-top: 16px; font-size: 13px; color: #475569; text-align: center; }
+        .error-message { color: #B91C1C; font-size: 14px; margin-bottom: 16px; display: none; padding: 12px; background: rgba(239,68,68,0.1); border-radius: 8px; }
         .error-message.show { display: block; }
 
         .form-success { display: none; text-align: center; padding: 40px 20px; }
@@ -324,7 +338,7 @@ class KygoContactSection extends HTMLElement {
           width: 72px; height: 72px; background: var(--green-light); border-radius: 50%;
           display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
         }
-        .form-success-icon svg { width: 36px; height: 36px; color: var(--green); }
+        .form-success-icon svg { width: 36px; height: 36px; color: #15803D; }
         .form-success h3 { font-size: 22px; margin-bottom: 8px; }
         .form-success p { color: var(--gray-600); font-size: 15px; }
 
@@ -335,7 +349,7 @@ class KygoContactSection extends HTMLElement {
         .response-cards { display: grid; gap: 16px; }
         @media (min-width: 600px) { .response-cards { grid-template-columns: repeat(3, 1fr); } }
         .response-card {
-          background: white; border: 1px solid var(--gray-200); border-radius: 16px;
+          background: white; border: 1px solid var(--gray-200); border-radius: 20px;
           padding: 24px 20px; text-align: center; transition: all 0.2s;
         }
         .response-card:hover { border-color: var(--green); box-shadow: 0 4px 16px rgba(0,0,0,0.06); transform: translateY(-2px); }
@@ -343,7 +357,7 @@ class KygoContactSection extends HTMLElement {
           width: 48px; height: 48px; background: var(--green-light); border-radius: 12px;
           display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
         }
-        .response-card-icon svg { width: 24px; height: 24px; color: var(--green); }
+        .response-card-icon svg { width: 24px; height: 24px; color: #15803D; }
         .response-card h3 { font-size: 15px; margin-bottom: 4px; }
         .response-card p { color: var(--gray-600); font-size: 13px; }
 
@@ -568,16 +582,12 @@ class KygoContactSection extends HTMLElement {
                 </h3>
                 <div class="faq-list">
                   <div class="faq-item">
-                    <div class="faq-question">Is Kygo really free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-                    <div class="faq-answer"><div class="faq-answer-content"><p>Yes—there's a free tier that's free forever. It includes full food logging, all wearable connections, health trends, and macro/micronutrient tracking.</p><p>The correlation engine is premium—upgrade anytime to unlock personalized insights.</p></div></div>
-                  </div>
-                  <div class="faq-item">
                     <div class="faq-question">How is Kygo different from MyFitnessPal?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
                     <div class="faq-answer"><div class="faq-answer-content"><p>MyFitnessPal tracks calories for weight loss. Kygo shows you how food affects your sleep, HRV, energy, and recovery.</p><p>We correlate your nutrition with wearable data to find patterns unique to YOUR body.</p></div></div>
                   </div>
                   <div class="faq-item">
                     <div class="faq-question">Which wearables do you support?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-                    <div class="faq-answer"><div class="faq-answer-content"><p>Oura Ring, Apple Health, Fitbit, Garmin, Whoop, and Health Connect. Connect one or multiple..</p></div></div>
+                    <div class="faq-answer"><div class="faq-answer-content"><p>Oura Ring, Apple Health, Fitbit, Garmin, WHOOP, Polar, and Health Connect. Connect one or multiple.</p></div></div>
                   </div>
                 </div>
                 <a href="${faqUrl}" class="view-all-faqs">View all FAQs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
