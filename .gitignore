@@ -17,3 +17,4 @@ package-lock.json
 # (e.g. the How It Works wearable logos, referenced by absolute github.io URL)
 !assets/
 !assets/*.png
+!assets/referral/*.png

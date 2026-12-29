@@ -203,7 +203,6 @@ textarea{min-height:92px;resize:vertical}
   back:S('<path d="M19 12H5M11 6l-6 6 6 6"/>',18,2.2),
   send:S('<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>'),
   cal:S('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/>'),
-  user:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-6.500 8-6.500s7 1.500 8 6.500"/>'),
   tag:S('<path d="M3 12V4.500A1.500 1.500 0 014.500 3H12l9 9-9 9z"/><circle cx="8" cy="8" r="1.300"/>'),
   key:S('<circle cx="8" cy="15" r="4.500"/><path d="M11.300 11.700L20 3M16 7l3 3"/>'),
   chart:S('<path d="M4 20V4M4 20h16M8 16v-4M12.500 16V8M17 16v-6"/>'),
@@ -386,17 +385,14 @@ textarea{min-height:92px;resize:vertical}
   /* ── /creators ─────────────────────────────────────────────────────────── */
 
   const WEARS = { oura: 'Oura', apple: 'Apple Watch', garmin: 'Garmin', whoop: 'WHOOP', fitbit: 'Fitbit', polar: 'Polar' };
-  const SIDES = [
-    ['For you', I.user, ['Kygo for free, so you can use it yourself', 'A code with your name on it', 'Your own page to link in your bio', 'Your numbers: sign ups, trials and subscriptions']],
-    ['For your audience', I.gift, ['14 days free instead of 7', 'Your name and code at the top of the page', 'Everything in Kygo from the first day', 'The normal price after that, or cancel before it starts']],
-  ];
+  const GETS = ['Kygo for free, to use yourself', 'Your own page to link in your bio', 'Your numbers: sign ups, trials and subscriptions'];
   const HOW = [
     ['Apply', 'Tell us where you post and what you wear. We reply by email.'],
     ['Get set up', 'We turn on Kygo for you and make your code and page.'],
     ['Post and share your code', 'Say you work with Kygo, in your own words. We send you your numbers.'],
   ];
-  const FIT = ['You wear a tracker and post about health, food, training or sleep', 'Your audience trusts what you recommend', 'You want to use Kygo yourself before you talk about it', 'Your posts sound like you, not like an ad'];
   const CREATOR_FAQ = [
+    ['What does my audience get?','14 days free instead of 7, on a page with your name and code at the top. The 14 days come with the yearly plan. After that it’s the normal price, and they can cancel before it starts.'],
     ['Is it paid?','It can be. Tell us how you like to work in the form, and we agree the details with you before you post anything.'],
     ['How will I know if my code works?','Every sign up, trial and subscription from your code is counted, and we’ll share the numbers with you.'],
     ['What do I have to say in my posts?','Say clearly that you’re working with Kygo, at the start of the post and out loud in a video. A code on its own isn’t enough. We’ll help with the wording.'],
@@ -430,15 +426,19 @@ textarea{min-height:92px;resize:vertical}
 .mini{position:absolute;left:22px;right:22px;top:14px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 16px 34px -18px rgba(15,23,42,.45);font-size:14.5px;line-height:1.45}
 .mini .r{display:grid;grid-template-columns:74px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13.5px;margin-top:10px}
 .mini .r i{height:8px;border-radius:9px;background:#e2e8f0;overflow:hidden;display:block}.mini .r i:before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
-.gets h3{font-size:24px;margin:18px 0 18px;letter-spacing:-.01em}.gets .card{padding:32px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px 64px;align-items:start}
+.top h1{font-size:clamp(32px,4.3vw,52px)}.top .lead{margin-top:16px}
+.top .formcard{grid-column:2;grid-row:1/3;scroll-margin-top:80px;box-shadow:0 24px 50px -30px rgba(15,23,42,.35)}
+.top .formcard h2{font-size:23px}.top .f{gap:16px}
+.again{text-align:center;margin-top:36px}
 .how{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 .how b.n{width:48px;height:48px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:21px;font-weight:700}
 .how li{position:relative}.how li:not(:last-child):after{content:"";position:absolute;left:64px;right:-20px;top:23px;height:2px;background:#cbd5e1}
 .how h3{font-size:22px;margin:18px 0 6px}.how p{color:var(--grey)}
-.apply .ticks svg{color:#4ade80}.apply .formcard{color:var(--ink)}.apply .formcard .small{color:var(--grey)}
-@media(min-width:861px){.apply .f{grid-template-columns:repeat(2,minmax(0,1fr))}.apply .f>*{grid-column:1/-1}.apply .f>:nth-child(1),.apply .f>:nth-child(2){grid-column:auto}}
+@media(min-width:861px){.top .f{grid-template-columns:repeat(2,minmax(0,1fr))}.top .f>*{grid-column:1/-1}.top .f>:nth-child(2),.top .f>:nth-child(3){grid-column:auto}}
 @media(max-width:860px){
-.gets .card{padding:26px 22px}
+.band.first.start{padding-top:32px}
+.top{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:22px}.top .formcard{grid-column:1;grid-row:auto;padding:22px 18px}.top .lead{font-size:17px;margin-top:10px}
 .how{grid-template-columns:minmax(0,1fr);gap:0}
 .how li{padding:0 0 30px 66px}.how li:last-child{padding-bottom:0}.how b.n{position:absolute;left:0;top:0}.how h3{margin-top:9px}
 .how li:not(:last-child):after{left:23px;right:auto;top:48px;bottom:0;width:2px;height:auto}
@@ -447,14 +447,6 @@ textarea{min-height:92px;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done:focus{outline:none}
 `;
-    }
-
-    _invite() {
-      return `<div class="phone" role="img" aria-label="A creator’s invite page: Jordan gave you 14 days free, with the code JORDAN and a button to copy it and get Kygo"><div class="scr" aria-hidden="true"><div class="brand"><img class="logo" src="${this._img('logo.png')}" alt="">Kygo</div><div style="padding:16px 18px;text-align:center">
-        <div style="font-size:22px;font-weight:700;line-height:1.2">Jordan gave you <span class="nw">14 days free</span></div>
-        <div class="codebox" style="background:#fff">Your code<b>JORDAN</b></div><div class="fb" style="padding:14px">Copy code and get Kygo</div>
-        <div class="g" style="margin:14px 4px;font-size:13px">See how your meals affect your sleep, energy and recovery. Enter this code when you sign up.</div></div>
-        <img src="${this._img('invite-screen.jpg')}" alt="" style="width:210px;margin:0 auto;border-radius:24px 24px 0 0;border:6px solid #0b0f19;border-bottom:0"></div></div>`;
     }
 
     _ideas() {
@@ -468,7 +460,7 @@ textarea{min-height:92px;resize:vertical}
 
     _form() {
       const chips = (name, label, list) => `<div role="group" aria-label="${label}"><span class="lab">${label}</span><div class="chips">${list.map(([v, html]) => `<label><input type="checkbox" name="${name}" value="${v}"><span>${html || v}</span></label>`).join('')}</div></div>`;
-      return `<div class="card formcard"><form class="f" novalidate>
+      return `<div class="card formcard" id="apply"><form class="f" novalidate><h2>Apply for your code</h2>
         <div><label for="n">Name</label><input type="text" id="n" autocomplete="name" maxlength="80"></div>
         <div><label for="e">Email</label><input type="email" id="e" autocomplete="email" maxlength="120"></div>
         <div><label for="u">Link to your main account</label><input type="text" id="u" inputmode="url" autocapitalize="none" placeholder="tiktok.com/@you" maxlength="200"></div>
@@ -478,19 +470,16 @@ textarea{min-height:92px;resize:vertical}
         <div class="hp" aria-hidden="true"><label for="w">Leave this empty</label><input type="text" id="w" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="form-err" role="alert" hidden></p>
         <button class="btn" id="send">Send application${I.arrow}</button>
-        <p class="small">Next, we reply by email. If it’s a fit, we set up your code and link.</p></form>
+        <p class="small">Any audience size is fine. A real person reads it and replies by email.</p></form>
         <div class="done" tabindex="-1"><span class="ic">${I.check}</span><h3 style="margin-top:16px;font-size:22px">Thanks, we’ve got it</h3><p style="color:var(--grey);margin-top:6px">We’ll reply to your email. In the meantime, you can try Kygo free for 7 days.</p></div></div>`;
     }
 
     _body() {
-      return `<section class="band first"><div class="wrap split"><div><span class="pill">Kygo for creators</span><h1>Get your own Kygo code. <em class="l">Give your audience 14 days free.</em></h1>
-        <p class="lead">For people who wear a tracker and post about food, training, sleep or health.</p>
-        <div class="cta">${btn('Apply for a code', '#apply')}${btn('See how it works', '#how', 'grey')}</div></div>${this._invite()}</div></section>
-      <section class="band soft"><div class="wrap gets"><div class="head"><h2>What everyone gets</h2></div><div class="grid2">${SIDES.map(([t, i, l]) => `<div class="card"><span class="ic">${i}</span><h3>${t}</h3>${ticks(l)}</div>`).join('')}</div></div></section>
-      <section class="band" id="how"><div class="wrap"><div class="head"><h2>How it works</h2></div><ol class="how">${HOW.map(([t, d], n) => `<li><b class="n">${n + 1}</b><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
+      return `<section class="band first start soft"><div class="wrap top"><div><h1>Get your own Kygo code. <em class="l">Give your audience 14 days free.</em></h1>
+        <p class="lead">For people who wear a tracker and post about food, training, sleep or health.</p></div>${this._form()}${ticks(GETS)}</div></section>
+      <section class="band"><div class="wrap"><div class="head"><h2>How it works</h2></div><ol class="how">${HOW.map(([t, d], n) => `<li><b class="n">${n + 1}</b><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
       <section class="band soft"><div class="wrap"><div class="head"><h2>Three ideas for your first post</h2></div>${this._ideas()}</div></section>
-      <section class="band navy apply" id="apply"><div class="wrap split top"><div><h2>Apply for a code</h2><p class="lead" style="margin:14px 0 30px">A real person reads every application. Your audience can be any size. You’re a good fit if:</p>${ticks(FIT)}</div>${this._form()}</div></section>
-      <section class="band"><div class="wrap narrow"><div class="head"><h2>Questions</h2></div>${faq(CREATOR_FAQ)}</div></section>`;
+      <section class="band"><div class="wrap narrow"><div class="head"><h2>Questions</h2></div>${faq(CREATOR_FAQ)}<p class="again">${btn('Apply for a code', '#apply', 'up')}</p></div></section>`;
     }
 
     _bindEvents() {
@@ -530,7 +519,7 @@ textarea{min-height:92px;resize:vertical}
     }
 
     _seoText() {
-      return `Kygo for creators. ${this._page.description} ${SIDES.map(s => `${s[0]}: ${s[2].join(', ')}.`).join(' ')} How it works: ${HOW.map(h => `${h[0]}. ${h[1]}`).join(' ')} ${CREATOR_FAQ.map(f => `${f[0]} ${plain(f[1])}`).join(' ')}`;
+      return `Kygo for creators. ${this._page.description} You get: ${GETS.join('. ')}. How it works: ${HOW.map(h => `${h[0]}. ${h[1]}`).join(' ')} ${CREATOR_FAQ.map(f => `${f[0]} ${plain(f[1])}`).join(' ')}`;
     }
   }
 
