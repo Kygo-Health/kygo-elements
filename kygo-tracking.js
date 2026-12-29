@@ -334,6 +334,12 @@
       if (plat) return { category: plat + '_download', label: getLabel(el), url: href };
     }
 
+    // "Get your code" on /refer opens Settings > Refer a friend for someone who
+    // already has Kygo: not a signup, so it must not count as one (or as a Lead).
+    if (/^https:\/\/app\.kygo\.app\/settings\/refer([\/?#]|$)/i.test(href)) {
+      return { category: 'referral_get_code', label: getLabel(el), url: href };
+    }
+
     // Any link into the web app (the header "Open web app" button, the footer
     // web links) is a web signup, ahead of the class-based buckets below
     // (the footer's kygo-footer-cta-btn would otherwise match 'cta-btn').

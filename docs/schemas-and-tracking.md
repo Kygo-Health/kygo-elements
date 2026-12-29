@@ -58,6 +58,7 @@ Every content component implements `_injectStructuredData()`, called once from
 | `kygo-fitbit-air-vs-whoop.js` | `data-kygo-fitbitair-whoop-ld` | WebApplication, FAQPage, BreadcrumbList, Offer, Organization |
 | `kygo-help-center.js` (`kygo-faq-section`, /faq) | — | **none** (FAQPage intentionally site-level). Source of truth: `seo/faq-page-jsonld.json`, written by `scripts/sync-help.mjs`: one block per line, 23 questions in 2 blocks. `FAQ-Rewrite-2026-09-11.*` is the old version. |
 | `kygo-help-center.js` (`kygo-help-center`, /help) | `data-kygo-help-ld` | WebPage, BreadcrumbList *(no FAQPage: that type belongs to /faq)* |
+| `kygo-referral.js` (`kygo-refer`, `kygo-creators`, `kygo-referral-terms`) | `data-<tag>-ld` | WebPage, BreadcrumbList |
 | `kygo-cta.js` | — | **none** (shared CTA element; the homepage `SoftwareApplication` + `WebApplication` graph in the Wix head covers the platforms) |
 | `kygo-blog-post.js` | — | **none** (5 post-page widget sub-components; post `BlogPosting`/`FAQPage` handled site-level) |
 
@@ -249,6 +250,7 @@ its `position` from the element's `surface`:
 | `ios_download` | **`data-destination="ios"` (any `<kygo-cta>` button)**, `data-action="ios-download"`, or `href` contains `apps.apple.com` **or any known iOS Tenjin link** (`track.tenjin.com/v0/click/<id>`: the default `cD7zgIPLuiZMMWmWkXLsvy`, and since 2026-11-01 the per-campaign, Reddit Organic and email links too, looked up with `KygoAttribution.platformOf(url)` or the fallback table in `kygo-tracking.js`), or `.cta-primary` + apple href / any Tenjin href |
 | `android_download` | **`data-destination="android"`**, `data-action="android-download"`, `.cta-android`, or `href` contains **any known Android Tenjin link** (the default `eMjS3ZkseCvs2lO9AVESkO`, what every `<kygo-cta>` Android button points at, plus the campaign, Reddit Organic and email links), `play.google.com` or `kygo.app/android` |
 | `web_signup` | **`data-destination="web"`** — the "Start on the web" button on every `<kygo-cta>`, pointing at `app.kygo.app/start` with UTMs (or the visitor's inbound UTMs, plus `fbclid` / `gclid`). Since 2026-11-01 also **any `href` on `https://app.kygo.app`** without a `data-destination` (the header "Open web app" button, the footer web links, inline tool-page links), checked before the class buckets below, so the footer's `kygo-footer-cta-btn` no longer files as `primary_cta` |
+| `referral_get_code` | any `href` on `https://app.kygo.app/settings/refer` ("Get your code" on `/refer`). For people who already have Kygo, so it is kept out of `web_signup` and the Reddit `Lead` |
 | `see_how_it_works` | `.cta-secondary` only (since 2026-11-01; before that any label containing "how it works" matched, which filed the nav and footer "How it works" links here) |
 | `tool_interaction` | `data-action` = `calculate`/`compare`/`analyze`, or `.calculate-button` |
 | `header_cta` | `.header-cta` (nav "Get Kygo App") |

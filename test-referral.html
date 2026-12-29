@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Kygo referral pages · Live Preview</title><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body{margin:0}</style></head>
+<body>
+<!-- Three pages in one preview: ?page=refer | creators | referral-terms. The form answers "success" after a second; add &fail to see the error. -->
+<script>
+const q=new URLSearchParams(location.search),page=q.get('page')||'refer',el=document.createElement('kygo-'+page);
+el.setAttribute('asset-base','assets/referral/');document.body.appendChild(el);
+el.addEventListener('contactSubmit',e=>{console.log('contactSubmit',JSON.stringify(e.detail));setTimeout(()=>el.setAttribute('data-form-result',q.has('fail')?'error:Something went wrong':'success'),1000)});
+const s=document.createElement('script');s.src='kygo-referral.js?v='+Date.now();document.body.appendChild(s);
+</script></body></html>

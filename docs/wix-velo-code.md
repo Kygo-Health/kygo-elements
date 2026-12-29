@@ -44,6 +44,8 @@ Components are isolated in Shadow DOM and communicate with the Wix host two ways
 | Component (tag) | Wix element id | Component → event / Wix → attribute | Wix handler does | Backend / collection |
 |---|---|---|---|---|
 | `kygo-contact-section` | `#contactSection` | `contactSubmit` → `data-form-result` | calls `submitContactForm`, sets `data-form-result=success`/`error:…` | `backend/contactForm.web.js` → `ContactSubmissions` |
+| `kygo-creators` (`/creators`) | `CustomElement` (only element on the page) | `contactSubmit` → `data-form-result` | same fields and same backend as the contact form, `subject: 'partnership'`, last name `(creator)`; full page code in `docs/wix-referral-pages.md` | `backend/contactForm.web.js` → `ContactSubmissions` |
+| `kygo-refer`, `kygo-referral-terms` | *(none)* | — | only the crawler markup snippet (`velo/page-seo-snippet.js`) | — |
 | `kygo-tools-page` | `#customElement1` | Wix sets `tools` attr (JSON) | injects the 14-tool grid data | — (data inline in Velo) |
 | `kygo-blog` | `#kygoBlog` | Wix sets `posts`; `postClick` | queries `Blog/Posts`, navigates to `/post/<slug>` | `Blog/Posts` |
 | `kygo-blog-post-categories` | `#kygoCats` | Wix sets `categories`; `categoryClick` | queries `Blog/Categories`, navigates | `Blog/Categories` |
