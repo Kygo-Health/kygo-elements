@@ -17,6 +17,13 @@
 (() => {
   if (customElements.get('kygo-refer')) return;
 
+  /**
+   * Pages waiting for referrals to be switched on in the app. On kygo.app they send visitors to the home
+   * page; the Wix editor and preview still show them. To launch: empty this list, take `hold` off the same
+   * pages in scripts/build-seo-markup.js, and turn search indexing on for them in Wix.
+   */
+  const ON_HOLD = ['kygo-refer', 'kygo-creators'];
+
   const MY_CODE = 'https://app.kygo.app/settings/refer';
   const INVITE = 'https://app.kygo.app/r/';
   const SUPPORT = 'support@kygo.app';
@@ -218,6 +225,10 @@ textarea{min-height:92px;resize:vertical}
     }
 
     connectedCallback() {
+      if (ON_HOLD.includes(this.localName) && /(^|\.)kygo\.app$/.test(location.hostname)) {
+        location.replace('/');
+        return;
+      }
       __ensureKygoCta();
       if (!this.shadowRoot.childNodes.length) {
         this.shadowRoot.innerHTML = `<style>${CSS}${this._css()}</style>${this._body()}`;

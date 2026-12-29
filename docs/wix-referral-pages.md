@@ -3,8 +3,14 @@
 `kygo-referral.js` holds three pages: `/referral-terms` (`kygo-referral-terms`), `/refer` (`kygo-refer`) and
 `/creators` (`kygo-creators`). Preview: `test-referral.html?page=refer`.
 
-**Order.** The app links to `/referral-terms`, so that page goes live first. `/refer` and `/creators` go live the
-day referrals are switched on in the app: until then "Get your code" and invite links have nothing behind them.
+**Order.** The app links to `/referral-terms`, so that page goes live first. `/refer` and `/creators` wait until
+referrals are switched on in the app: until then "Get your code" and invite links have nothing behind them.
+
+**On hold.** Wix publishes every page at once, so the two waiting pages are held in the code: `ON_HOLD` in
+`kygo-referral.js` sends visitors on kygo.app to the home page, and `hold` in `scripts/build-seo-markup.js` leaves
+them without crawler markup. In Wix, both pages have search indexing off and are not in the menu.
+**To launch:** empty `ON_HOLD`, remove both `hold`s, push to `main`, then turn search indexing on for both pages in
+Wix and publish.
 
 1. Merge this branch to `main` (the pages load from GitHub Pages).
 2. Backend file `backend/seoMarkup.web.js`: select all, delete, paste the whole of `velo/seoMarkup.web.js`.

@@ -32,13 +32,14 @@ const OUT = path.join(ROOT, 'seo');
 // tag -> component file + the live page it sits on (the Velo backend maps path -> tag).
 // kygo-blog is left out on purpose: its post list comes from Velo at runtime, so a standalone
 // render has no posts and the markup would not match the page.
+// hold: the page isn't open to visitors yet (see ON_HOLD in its component), so it gets no markup.
 const TOOLS = {
   'kygo-home':                    { file: 'kygo-bundle.js',                    path: '/' },
   'kygo-hiw':                     { file: 'kygo-hiw-bundle.js',                path: '/how-it-works' },
   'kygo-faq-section':             { file: 'kygo-help-center.js',               path: '/faq' },
   'kygo-help-center':             { file: 'kygo-help-center.js',               path: '/help' },
-  'kygo-refer':                   { file: 'kygo-referral.js',                  path: '/refer' },
-  'kygo-creators':                { file: 'kygo-referral.js',                  path: '/creators' },
+  'kygo-refer':                   { file: 'kygo-referral.js',                  path: '/refer', hold: true },
+  'kygo-creators':                { file: 'kygo-referral.js',                  path: '/creators', hold: true },
   'kygo-referral-terms':          { file: 'kygo-referral.js',                  path: '/referral-terms' },
   'kygo-tools-page':              { file: 'kygo-tools.js',                     path: '/tools' },
   'kygo-contact-section':         { file: 'kygo-contact.js',                   path: '/contact' },
@@ -231,7 +232,7 @@ export const getSeoMarkup = webMethod(Permissions.Anyone, async (pathOrTag) => {
     return;
   }
   const only = process.argv.slice(2);
-  const tags = only.length ? only : Object.keys(TOOLS);
+  const tags = only.length ? only : Object.keys(TOOLS).filter(t => !TOOLS[t].hold);
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM
     ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {});
