@@ -18,11 +18,11 @@
   if (customElements.get('kygo-refer')) return;
 
   /**
-   * Pages waiting for referrals to be switched on in the app. On kygo.app they send visitors to the home
-   * page and lose their link on /creators; the Wix editor and preview still show them. To launch: empty this list, take `hold` off the same
-   * pages in scripts/build-seo-markup.js, and turn search indexing on for them in Wix.
+   * Pages to keep from visitors, by tag. On kygo.app a page listed here sends visitors to the home page
+   * (the Wix editor and preview still show it), and /creators drops its link to /refer while that is listed.
+   * Add `hold: true` to the same page in scripts/build-seo-markup.js.
    */
-  const ON_HOLD = ['kygo-refer'];
+  const ON_HOLD = [];
 
   const MY_CODE = 'https://app.kygo.app/settings/refer';
   const INVITE = 'https://app.kygo.app/r/';
@@ -327,7 +327,7 @@ textarea{min-height:92px;resize:vertical}
       <section class="band soft"><div class="wrap"><div class="head"><h2>How it works</h2></div><div class="grid3">${STEPS.map(([i, t, d]) => `<div class="card"><span class="ic">${i}</span><h3 style="margin:18px 0 6px">${t}</h3><p class="small" style="font-size:16px">${d}</p></div>`).join('')}</div></div></section>
       <section class="band navy"><div class="wrap months"><div><h2>Every friend who subscribes <em>moves your next payment back</em></h2>
         <p class="lead" style="margin-top:16px">Tap how many friends you’d bring. You can earn up to 6 free months a year.</p>
-        <div class="pick" role="group" aria-label="Friends who subscribe">${[0, 1, 2, 3, 4, 5, 6].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}</div></div>
+        <div class="pick" role="group" aria-label="Friends who subscribe">${[0, 1, 2, 3, 4, 5, 6].map(n => `<button type="button" data-seo-skip data-n="${n}">${n}</button>`).join('')}</div></div>
         <div><div class="leaf" aria-live="polite"><div class="m"></div><div class="d"></div><div class="n"></div></div>
         <p class="small" style="text-align:center;margin-top:14px">Example: a plan that renews March 1, 2027</p></div></div></section>
       <section class="band"><div class="wrap split top"><div><h2>Questions</h2><p class="sub">The full rules are in the <a class="link" href="/referral-terms">Referral terms</a>.</p>

@@ -3,14 +3,12 @@
 `kygo-referral.js` holds three pages: `/referral-terms` (`kygo-referral-terms`), `/refer` (`kygo-refer`) and
 `/creators` (`kygo-creators`). Preview: `test-referral.html?page=refer`.
 
-**Order.** The app links to `/referral-terms`, so that page goes live first, with `/creators` (its form works without
-the app). `/refer` waits until referrals are switched on in the app: until then "Get your code" and invite links have
-nothing behind them.
+**Status.** All three opened to visitors on 2026-12-29, ahead of the app update that carries referrals. Until that update
+is out, "Get your code" on `/refer`, invite links and creator codes have nothing behind them.
 
-**On hold.** Wix publishes every page at once, so `/refer` is held in the code: `ON_HOLD` in `kygo-referral.js` sends
-visitors on kygo.app to the home page and hides the question on `/creators` that links to it, and `hold` in
-`scripts/build-seo-markup.js` leaves it without crawler markup. In Wix it has search indexing off and is not in the menu.
-**To launch it:** empty `ON_HOLD`, remove the `hold`, push to `main`, then turn search indexing on for it in Wix and publish.
+**To hide `/refer` or `/creators` again** without touching Wix: list its tag in `ON_HOLD` in `kygo-referral.js`, add
+`hold: true` to it in `scripts/build-seo-markup.js`, delete its `seo/` file and push to `main`. Visitors then go to the
+home page.
 
 1. Merge this branch to `main` (the pages load from GitHub Pages).
 2. Backend file `backend/seoMarkup.web.js`: select all, delete, paste the whole of `velo/seoMarkup.web.js`.

@@ -32,13 +32,13 @@ const OUT = path.join(ROOT, 'seo');
 // tag -> component file + the live page it sits on (the Velo backend maps path -> tag).
 // kygo-blog is left out on purpose: its post list comes from Velo at runtime, so a standalone
 // render has no posts and the markup would not match the page.
-// hold: the page isn't open to visitors yet (see ON_HOLD in its component), so it gets no markup.
+// hold: true keeps a page that isn't open to visitors (see ON_HOLD in its component) out of the markup.
 const TOOLS = {
   'kygo-home':                    { file: 'kygo-bundle.js',                    path: '/' },
   'kygo-hiw':                     { file: 'kygo-hiw-bundle.js',                path: '/how-it-works' },
   'kygo-faq-section':             { file: 'kygo-help-center.js',               path: '/faq' },
   'kygo-help-center':             { file: 'kygo-help-center.js',               path: '/help' },
-  'kygo-refer':                   { file: 'kygo-referral.js',                  path: '/refer', hold: true },
+  'kygo-refer':                   { file: 'kygo-referral.js',                  path: '/refer' },
   'kygo-creators':                { file: 'kygo-referral.js',                  path: '/creators' },
   'kygo-referral-terms':          { file: 'kygo-referral.js',                  path: '/referral-terms' },
   'kygo-tools-page':              { file: 'kygo-tools.js',                     path: '/tools' },
@@ -78,7 +78,7 @@ const TOOLS = {
 // accordions). Every control is clicked in turn and the component is re-serialised; the
 // snapshots are merged section by section (a section = a heading and what follows it), so each
 // state's content lands once, in page order. Links, CTAs and submit buttons are never clicked.
-const TAB_SELECTOR = 'button:not([type="submit"]):not(.form-submit), [role="button"], [role="tab"], summary';
+const TAB_SELECTOR = 'button:not([type="submit"]):not(.form-submit):not([data-seo-skip]), [role="button"], [role="tab"], summary';
 
 // Runs in the page: number of tab-like controls, across nested shadow roots.
 function countTabs([tag, sel]) {
