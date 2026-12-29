@@ -418,15 +418,7 @@ textarea{min-height:92px;resize:vertical}
     disconnectedCallback() { clearTimeout(this._timeout); }
 
     _css() {
-      return `.idea{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
-.idea .pic{height:230px;background:#dcf3e4;overflow:hidden;position:relative}
-.idea .pic>img{width:100%;height:100%;object-fit:cover}
-.idea .tx{padding:18px 24px 26px}.idea p{color:var(--grey);font-size:16px;margin-top:6px}
-.tag{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);background:#fff;border-radius:12px;padding:9px 13px;font-size:14.5px;font-weight:600;line-height:1.3;box-shadow:0 10px 24px -10px rgba(15,23,42,.5)}
-.mini{position:absolute;left:22px;right:22px;top:14px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 16px 34px -18px rgba(15,23,42,.45);font-size:14.5px;line-height:1.45}
-.mini .r{display:grid;grid-template-columns:74px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13.5px;margin-top:10px}
-.mini .r i{height:8px;border-radius:9px;background:#e2e8f0;overflow:hidden;display:block}.mini .r i:before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px 64px;align-items:start}
+      return `.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px 64px;align-items:start}
 .top h1{font-size:clamp(32px,4.3vw,52px)}.top .lead{margin-top:16px}
 .top .formcard{grid-column:2;grid-row:1/3;scroll-margin-top:80px;box-shadow:0 24px 50px -30px rgba(15,23,42,.35)}
 .top .formcard h2{font-size:23px}.top .f{gap:16px}
@@ -443,19 +435,9 @@ textarea{min-height:92px;resize:vertical}
 .how li{padding:0 0 30px 66px}.how li:last-child{padding-bottom:0}.how b.n{position:absolute;left:0;top:0}.how h3{margin-top:9px}
 .how li:not(:last-child):after{left:23px;right:auto;top:48px;bottom:0;width:2px;height:auto}
 }
-.eg{position:absolute;left:20px;bottom:12px;font-size:13.5px;color:#475569}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done:focus{outline:none}
 `;
-    }
-
-    _ideas() {
-      const card = (pic, title, text) => `<div class="idea"><div class="pic">${pic}</div><div class="tx"><h3>${title}</h3><p>${text}</p></div></div>`;
-      const bar = (label, w, c, v) => `<div class="r"><span>${label}</span><i style="--w:${w}%;--c:${c}"></i><b>${v} pts</b></div>`;
-      return `<div class="grid3">${
-        card(`<img src="${this._img('post-meal.jpg')}" alt="Plate of salmon, rice and asparagus" loading="lazy"><div class="tag">One photo, meal logged</div>`, 'Log your whole day', 'Film every meal with one photo each. Show how little time it takes.')}${
-        card(`<div class="mini"><b style="font-size:17px">Magnesium glycinate</b><br>Days you take it, your Sleep Score runs <b style="color:var(--deep)">9 pts higher</b> the next day.${bar('Not taken', 62, '#64748b', 71)}${bar('Taken', 80, '#22c55e', 80)}</div><div class="eg">Example from the Kygo app</div>`, 'Show what your data says', 'Open a pattern Kygo found in your own food and sleep, and react to it.')}${
-        card(`<img src="${this._img('post-watch.jpg')}" alt="Hand holding a smartwatch over white sheets" style="object-position:50% 38%" loading="lazy"><div class="tag">So what did you eat?</div>`, 'Fill in what your wearable misses', 'Put last night’s score next to yesterday’s dinner.')}</div>`;
     }
 
     _form() {
@@ -478,8 +460,7 @@ textarea{min-height:92px;resize:vertical}
       return `<section class="band first start soft"><div class="wrap top"><div><h1>Get your own Kygo code. <em class="l">Give your audience 14 days free.</em></h1>
         <p class="lead">For people who wear a tracker and post about food, training, sleep or health.</p></div>${this._form()}${ticks(GETS)}</div></section>
       <section class="band"><div class="wrap"><div class="head"><h2>How it works</h2></div><ol class="how">${HOW.map(([t, d], n) => `<li><b class="n">${n + 1}</b><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></section>
-      <section class="band soft"><div class="wrap"><div class="head"><h2>Three ideas for your first post</h2></div>${this._ideas()}</div></section>
-      <section class="band"><div class="wrap narrow"><div class="head"><h2>Questions</h2></div>${faq(CREATOR_FAQ)}<p class="again">${btn('Apply for a code', '#apply', 'up')}</p></div></section>`;
+      <section class="band soft"><div class="wrap narrow"><div class="head"><h2>Questions</h2></div>${faq(CREATOR_FAQ)}<p class="again">${btn('Apply for a code', '#apply', 'up')}</p></div></section>`;
     }
 
     _bindEvents() {
