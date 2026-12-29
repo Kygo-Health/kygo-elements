@@ -39,7 +39,7 @@ const TOOLS = {
   'kygo-faq-section':             { file: 'kygo-help-center.js',               path: '/faq' },
   'kygo-help-center':             { file: 'kygo-help-center.js',               path: '/help' },
   'kygo-refer':                   { file: 'kygo-referral.js',                  path: '/refer', hold: true },
-  'kygo-creators':                { file: 'kygo-referral.js',                  path: '/creators', hold: true },
+  'kygo-creators':                { file: 'kygo-referral.js',                  path: '/creators' },
   'kygo-referral-terms':          { file: 'kygo-referral.js',                  path: '/referral-terms' },
   'kygo-tools-page':              { file: 'kygo-tools.js',                     path: '/tools' },
   'kygo-contact-section':         { file: 'kygo-contact.js',                   path: '/contact' },

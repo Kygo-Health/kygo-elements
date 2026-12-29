@@ -19,10 +19,10 @@
 
   /**
    * Pages waiting for referrals to be switched on in the app. On kygo.app they send visitors to the home
-   * page; the Wix editor and preview still show them. To launch: empty this list, take `hold` off the same
+   * page and lose their link on /creators; the Wix editor and preview still show them. To launch: empty this list, take `hold` off the same
    * pages in scripts/build-seo-markup.js, and turn search indexing on for them in Wix.
    */
-  const ON_HOLD = ['kygo-refer', 'kygo-creators'];
+  const ON_HOLD = ['kygo-refer'];
 
   const MY_CODE = 'https://app.kygo.app/settings/refer';
   const INVITE = 'https://app.kygo.app/r/';
@@ -397,7 +397,7 @@ textarea{min-height:92px;resize:vertical}
     ['How will I know if my code works?','Every sign up, trial and subscription from your code is counted, and we’ll share the numbers with you.'],
     ['What do I have to say in my posts?','Say clearly that you’re working with Kygo, at the start of the post and out loud in a video. A code on its own isn’t enough. We’ll help with the wording.'],
     ['Can I just share Kygo as a user?','Yes. Every Kygo user has a <a class="link" href="/refer">refer a friend code</a> that earns free months.'],
-  ];
+  ].filter(([, a]) => !(ON_HOLD.includes('kygo-refer') && a.includes('href="/refer"'))); // no link to a page on hold
 
   class KygoCreators extends KygoReferralBase {
     static get observedAttributes() { return ['data-form-result']; }
@@ -451,9 +451,9 @@ textarea{min-height:92px;resize:vertical}
         <div><label for="c">Code you’d like <span class="opt">(optional)</span></label><input type="text" id="c" placeholder="JORDAN" maxlength="20" autocomplete="off" style="text-transform:uppercase"></div>
         <div class="hp" aria-hidden="true"><label for="w">Leave this empty</label><input type="text" id="w" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="form-err" role="alert" hidden></p>
-        <button class="btn" id="send">Send application${I.arrow}</button>
+        <button class="btn" id="send" type="submit">Send application${I.arrow}</button>
         <p class="small">Any audience size is fine. A real person reads it and replies by email.</p></form>
-        <div class="done" tabindex="-1"><span class="ic">${I.check}</span><h3 style="margin-top:16px;font-size:22px">Thanks, we’ve got it</h3><p style="color:var(--grey);margin-top:6px">We’ll reply to your email. In the meantime, you can try Kygo free for 7 days.</p></div></div>`;
+        <div class="done" tabindex="-1" aria-hidden="true"><span class="ic">${I.check}</span><h3 style="margin-top:16px;font-size:22px">Thanks, we’ve got it</h3><p style="color:var(--grey);margin-top:6px">We’ll reply to your email. In the meantime, you can try Kygo free for 7 days.</p></div></div>`;
     }
 
     _body() {
@@ -495,6 +495,7 @@ textarea{min-height:92px;resize:vertical}
 
     _sent() {
       this.$('.formcard').classList.add('sent');
+      this.$('.done').removeAttribute('aria-hidden');
       this.$('.done').focus({ preventScroll: true });
       this._scrollTo('apply');
     }
