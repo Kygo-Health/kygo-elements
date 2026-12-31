@@ -146,6 +146,7 @@ guides, their pictures and icons come from the app: never edit them here, run
 `node scripts/sync-help.mjs` after the app's `mobile/src/data/help/` changes (it also checks
 links and copy rules, and rewrites `seo/faq-page-jsonld.json` for the Wix SEO panel of `/faq`). Run it after an FAQ edit
 too. Preview both pages with `test-help.html`. Each guide is its own view (`/help#log-a-meal`).
+Guides only the website has (Refer a friend) are in `scripts/help-extra.mjs`; the sync adds them.
 `scripts/help-held.mjs` keeps 13 guides at the released app's wording while the app repo is ahead of the
 stores: when that app update is out, empty it, run the sync and push.
 

@@ -8,10 +8,12 @@
  * Writes: the HELP:START..HELP:END block (picture guides, icons), assets/help/*.jpg and
  * seo/faq-page-jsonld.json (one FAQPage block per line; paste each into the Wix SEO panel of /faq).
  * Guides in scripts/help-held.mjs keep the released app's wording until the next update is out.
+ * Guides only the website has are in scripts/help-extra.mjs.
  * Stops if a link is broken or an answer breaks a copy rule. Needs the network for the icons.
  */
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import HELD from './help-held.mjs';
+import EXTRA from './help-extra.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const app = path.join(process.argv[2] || path.join(os.homedir(), 'food-health-tracker'), 'mobile');
@@ -36,7 +38,12 @@ const HELP = await Promise.all(TOPICS.map(async ([, id, icon, title, f]) => ({ i
     ...(g.steps && { steps: g.steps.map(x => ({ ...pick(x, ['title', 'text']), image: image(x.image) })) }),
     ...pick(g, ['after', 'next', 'search', 'was']) })) })));
 
-const guides = HELP.flatMap(t => t.questions), about = ABOUT.flatMap(t => t.questions), bad = [];
+const bad = [];
+Object.entries(EXTRA).forEach(([id, list]) => {
+  const t = HELP.find(x => x.id === id);
+  if (t) t.questions.push(...list); else bad.push(`help-extra.mjs: no topic ${id}`);
+});
+const guides = HELP.flatMap(t => t.questions), about = ABOUT.flatMap(t => t.questions);
 
 // ── Wording held at the released app (help-held.mjs) ──
 Object.entries(HELD).forEach(([id, h]) => {
