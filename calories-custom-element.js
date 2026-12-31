@@ -33,6 +33,29 @@ const Icons = {
   apple: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>`
 };
 
+/** Loads the shared kygo-cta element on demand. Wix embeds this file on its
+ *  own, so the CTA script has to come along rather than be assumed present. */
+function __ensureKygoCta() {
+  if (customElements.get('kygo-cta')) return;
+  if (document.querySelector('script[data-kygo-cta-loader]')) return;
+  const s = document.createElement('script');
+  s.src = 'https://kygo-health.github.io/kygo-elements/kygo-cta.js';
+  s.setAttribute('data-kygo-cta-loader', '');
+  s.async = true;
+  document.head.appendChild(s);
+}
+
+/** Appends a JSON-LD script unless the page already serves that @type from the Wix SEO panel */
+function __kygoAppendLdOnce(script) {
+  let type;
+  try { type = JSON.parse(script.textContent)['@type']; } catch (e) { /* malformed: append as-is */ }
+  const served = type && [...document.querySelectorAll('script[type="application/ld+json"]')].some(s => {
+    if ([...s.attributes].some(a => a.name.startsWith('data-kygo'))) return false;
+    try { return JSON.parse(s.textContent)['@type'] === type; } catch (e) { return false; }
+  });
+  if (!served) document.head.appendChild(script);
+}
+
 class CaloriesInAnything extends HTMLElement {
   constructor() {
     super();
@@ -44,11 +67,12 @@ class CaloriesInAnything extends HTMLElement {
     this.dailyLimit = 20;
     this.supportedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
     this.maxFileSizeMB = 10;
-    this.logoUrl = 'https://static.wixstatic.com/media/273a63_7ac49e91323749f49cadfe795ff3680f~mv2.png';
+    this.logoUrl = 'https://static.wixstatic.com/media/273a63_d0b94a6b9cb54aff93a61cb4f2229b21~mv2.png/v1/crop/x_138,y_134,w_720,h_720/fill/w_160,h_160,al_c/kygo-logo.png';
     this.uploadedImageData = null;
   }
 
   connectedCallback() {
+    __ensureKygoCta();
     this.render();
     __seo(this, 'Kygo Food Scanner \u2014 Free AI-powered tool by Kygo Health. Snap a photo of any meal to get instant calories, macros, health score (0\u2013100), and detailed nutrition insights including protein, carbs, fat, fiber, sugar, and sodium. Powered by AI image recognition trained on over 5 million foods from USDA and international nutrition databases. Identifies individual ingredients, portion sizes, and cooking methods from a single photo. No signup or download required \u2014 works instantly in your browser.');
     this._injectStructuredData();
@@ -226,7 +250,7 @@ class CaloriesInAnything extends HTMLElement {
     const r = this.result;
     const score = r.healthScore ? ` | Health Score: ${r.healthScore}/10` : '';
     const text = `I just scanned "${r.item}" with Kygo Food Scanner — ${r.calories} calories${score}!\n\n"${r.verdict}"\n\nTry it yourself:`;
-    const url = 'https://kygo.app/tools/food-scanner';
+    const url = 'https://www.kygo.app/tools/calories-in-anything';
     if (navigator.share) {
       navigator.share({ text, url }).catch(() => this.copyToClipboard(text + ' ' + url));
     } else {
@@ -265,20 +289,20 @@ class CaloriesInAnything extends HTMLElement {
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         .calories-app {
-          --dark: #1E293B;
-          --light: #F8FAFC;
+          --dark: #0F172A;
+          --light: #F1F5F9;
           --green: #22C55E;
           --green-dark: #16A34A;
           --green-light: rgba(34, 197, 94, 0.1);
           --green-glow: rgba(34, 197, 94, 0.3);
-          --gray-50: #f9fafb;
+          --gray-50: #F1F5F9;
           --gray-100: #F1F5F9;
           --gray-200: #E2E8F0;
           --gray-400: #94A3B8;
           --gray-600: #475569;
           --gray-700: #334155;
 
-          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
           background: var(--light);
           min-height: 100%;
           color: var(--dark);
@@ -319,17 +343,7 @@ class CaloriesInAnything extends HTMLElement {
           text-decoration: none;
         }
         .logo-img { height: 28px; width: auto; }
-        .header-link {
-          color: var(--green);
-          text-decoration: none;
-          font-size: 13px;
-          display: flex;
-          align-items: center;
-          gap: 4px;
-          font-weight: 500;
-          transition: all 0.2s;
-        }
-        .header-link:hover { color: var(--green-dark); }
+        .nav-cta-group { margin-left:auto; display:inline-flex; align-items:center; gap:8px; }
 
         /* MAIN CONTAINER */
         .main {
@@ -345,7 +359,7 @@ class CaloriesInAnything extends HTMLElement {
           align-items: center;
           gap: 6px;
           background: var(--green-light);
-          color: var(--green-dark);
+          color: #166534;
           padding: 6px 14px;
           border-radius: 50px;
           font-size: 12px;
@@ -360,7 +374,7 @@ class CaloriesInAnything extends HTMLElement {
           letter-spacing: -0.5px;
           line-height: 1.15;
         }
-        .hero h1 span { color: var(--green); }
+        .hero h1 span { color: #16A34A; }
         .hero p {
           font-size: 15px;
           color: var(--gray-600);
@@ -382,7 +396,7 @@ class CaloriesInAnything extends HTMLElement {
         .upload-section { padding: 24px 16px; }
         .upload-zone {
           border: 2px dashed var(--gray-200);
-          border-radius: 16px;
+          border-radius: 20px;
           padding: 32px 20px;
           text-align: center;
           cursor: pointer;
@@ -408,7 +422,7 @@ class CaloriesInAnything extends HTMLElement {
           justify-content: center;
           margin: 0 auto 20px;
           transition: all 0.3s;
-          color: var(--green);
+          color: #15803D;
         }
         .upload-icon svg { width: 28px; height: 28px; stroke: currentColor; }
         .upload-zone:hover .upload-icon {
@@ -417,7 +431,7 @@ class CaloriesInAnything extends HTMLElement {
         }
         .upload-text { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
         .upload-hint { color: var(--gray-600); font-size: 14px; margin-bottom: 20px; }
-        .upload-formats { color: var(--gray-400); font-size: 12px; margin-top: 20px; }
+        .upload-formats { color: #475569; font-size: 12px; margin-top: 20px; }
 
         /* BUTTONS */
         .btn {
@@ -436,7 +450,7 @@ class CaloriesInAnything extends HTMLElement {
         }
         .btn-primary {
           background: var(--green);
-          color: white;
+          color: #0F172A;
         }
         .btn-primary:hover {
           background: var(--green-dark);
@@ -465,19 +479,19 @@ class CaloriesInAnything extends HTMLElement {
           color: #92400E;
           margin-top: 16px;
         }
-        .rate-notice a { color: var(--green-dark); font-weight: 600; text-decoration: underline; }
+        .rate-notice a { color: #15803D; font-weight: 600; text-decoration: underline; }
 
         /* ERROR BOX */
         .error-box {
           background: rgba(239, 68, 68, 0.05);
           border: 1px solid rgba(239, 68, 68, 0.15);
-          border-radius: 16px;
+          border-radius: 20px;
           padding: 32px 20px;
           text-align: center;
           margin: 20px;
         }
-        .error-icon { color: #ef4444; margin-bottom: 12px; display: flex; justify-content: center; }
-        .error-text { color: #DC2626; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+        .error-icon { color: #B91C1C; margin-bottom: 12px; display: flex; justify-content: center; }
+        .error-text { color: #B91C1C; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
         .error-hint { color: var(--gray-600); font-size: 14px; margin-bottom: 20px; }
 
         /* ANALYZING STATE */
@@ -486,12 +500,12 @@ class CaloriesInAnything extends HTMLElement {
           width: 72px;
           height: 72px;
           background: var(--green-light);
-          border-radius: 24px;
+          border-radius: 20px;
           display: flex;
           align-items: center;
           justify-content: center;
           margin: 0 auto 24px;
-          color: var(--green);
+          color: #15803D;
           animation: pulse 2s infinite;
         }
         .analyzing-icon svg { stroke: currentColor; width: 32px; height: 32px; }
@@ -536,7 +550,7 @@ class CaloriesInAnything extends HTMLElement {
           right: 16px;
           width: 40px;
           height: 40px;
-          border-radius: 10px;
+          border-radius: 12px;
           background: var(--gray-100);
           border: 1px solid var(--gray-200);
           color: var(--gray-600);
@@ -547,7 +561,7 @@ class CaloriesInAnything extends HTMLElement {
           transition: all 0.2s;
           z-index: 10;
         }
-        .result-share-btn:hover { background: var(--green-light); color: var(--green); border-color: var(--green); }
+        .result-share-btn:hover { background: var(--green-light); color: #15803D; border-color: var(--green); }
 
         .result-top-row {
           display: flex;
@@ -634,7 +648,7 @@ class CaloriesInAnything extends HTMLElement {
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.5px;
-          color: var(--gray-400);
+          color: #475569;
           margin-bottom: 2px;
         }
         .health-score-text { font-size: 13px; color: var(--gray-600); }
@@ -656,7 +670,7 @@ class CaloriesInAnything extends HTMLElement {
           font-family: 'Space Grotesk', sans-serif;
           font-size: 32px;
           font-weight: 800;
-          color: var(--green-dark);
+          color: #15803D;
           line-height: 1;
         }
         .result-cal-unit { font-size: 14px; color: var(--gray-600); font-weight: 400; margin-left: 2px; }
@@ -685,7 +699,7 @@ class CaloriesInAnything extends HTMLElement {
           text-align: center;
         }
         .result-macro-value { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--dark); }
-        .result-macro-label { font-size: 9px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+        .result-macro-label { font-size: 9px; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
 
         /* Dietary tags */
         .dietary-tags {
@@ -699,7 +713,7 @@ class CaloriesInAnything extends HTMLElement {
           align-items: center;
           gap: 4px;
           background: var(--green-light);
-          color: var(--green-dark);
+          color: #15803D;
           padding: 5px 10px;
           border-radius: 20px;
           font-size: 11px;
@@ -718,7 +732,7 @@ class CaloriesInAnything extends HTMLElement {
         .health-insights-title {
           font-size: 11px;
           font-weight: 700;
-          color: var(--green-dark);
+          color: #15803D;
           text-transform: uppercase;
           letter-spacing: 0.5px;
           margin-bottom: 10px;
@@ -737,7 +751,7 @@ class CaloriesInAnything extends HTMLElement {
           margin-bottom: 8px;
         }
         .health-insight-item:last-child { margin-bottom: 0; }
-        .health-insight-item svg { width: 16px; height: 16px; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+        .health-insight-item svg { width: 16px; height: 16px; color: #15803D; flex-shrink: 0; margin-top: 2px; }
 
         /* Vitamins grid */
         .vitamins-section {
@@ -750,7 +764,7 @@ class CaloriesInAnything extends HTMLElement {
         .vitamins-title {
           font-size: 11px;
           font-weight: 700;
-          color: var(--gray-400);
+          color: #475569;
           text-transform: uppercase;
           letter-spacing: 0.5px;
           margin-bottom: 10px;
@@ -768,7 +782,7 @@ class CaloriesInAnything extends HTMLElement {
         .vitamin-dv {
           font-size: 11px;
           font-weight: 600;
-          color: var(--green-dark);
+          color: #15803D;
           background: var(--green-light);
           padding: 2px 8px;
           border-radius: 10px;
@@ -785,7 +799,7 @@ class CaloriesInAnything extends HTMLElement {
         .result-verdict-label {
           font-size: 11px;
           font-weight: 700;
-          color: var(--green-dark);
+          color: #15803D;
           text-transform: uppercase;
           letter-spacing: 0.5px;
           margin-bottom: 4px;
@@ -818,14 +832,14 @@ class CaloriesInAnything extends HTMLElement {
           background: var(--gray-50);
           border-top: 1px solid var(--gray-200);
           font-size: 10px;
-          color: var(--gray-400);
+          color: #475569;
           line-height: 1.4;
         }
         .disclaimer svg { stroke: currentColor; flex-shrink: 0; margin-top: 1px; }
 
         /* CTA SECTION */
         .cta-section {
-          background: linear-gradient(135deg, var(--green), var(--green-dark));
+          background: #0F172A;
           border-radius: 20px;
           padding: 26px 16px;
           text-align: center;
@@ -848,7 +862,7 @@ class CaloriesInAnything extends HTMLElement {
           width: 56px;
           height: 56px;
           background: rgba(255,255,255,0.2);
-          border-radius: 16px;
+          border-radius: 20px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -871,26 +885,6 @@ class CaloriesInAnything extends HTMLElement {
           font-size: 14px;
           line-height: 1.6;
         }
-        .cta-btn-white {
-          background: white;
-          color: var(--green-dark);
-          padding: 14px 28px;
-          border-radius: 12px;
-          font-weight: 600;
-          font-size: 15px;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          transition: all 0.2s;
-          border: none;
-          cursor: pointer;
-        }
-        .cta-btn-white:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .cta-btn-white svg { width: 18px; height: 18px; }
         .cta-features {
           display: flex;
           flex-direction: column;
@@ -902,18 +896,48 @@ class CaloriesInAnything extends HTMLElement {
         }
         .cta-feature { display: flex; align-items: center; justify-content: center; gap: 8px; }
         .cta-check { color: white; display: flex; }
-        .cta-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-        .cta-android{background:white;color:var(--green-dark);padding:14px 28px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;border:none;cursor:pointer;font-family:inherit}
-        .cta-android:hover{background:white;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,0.2)}
-        .cta-android svg{width:18px;height:18px}
-        @media(max-width:480px){.cta-buttons{flex-direction:column;align-items:center}.cta-buttons a{width:100%;max-width:280px;justify-content:center}}
+        .cta-buttons{display:flex;justify-content:center}
+        
+        /* EARLY CONTEXTUAL CTA */
+        .kearly { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 20px; padding: 24px 20px; text-align: center; max-width: 768px; margin: 24px auto 0; }
+        .kearly-copy { font-size: 16px; line-height: 1.5; font-weight: 500; margin: 0 0 16px; color: var(--dark); }
+        .kearly-btns { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+        .kearly-btns > a { width: 100%; max-width: 320px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #0F172A; padding: 14px 28px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; }
+        .kearly-btns > a:hover { background: var(--green-dark); color: #0F172A; }
+        .kearly-btns > a svg { width: 18px; height: 18px; }
+        @media (min-width: 520px) { .kearly-btns { flex-direction: row; justify-content: center; } .kearly-btns > a { width: auto; } }
+        .kband { max-width: 1100px; margin: 0 auto; container-type: inline-size; }
+        .kband-inner { position: relative; overflow: hidden; background: #fff; border: 2px solid #E2E8F0; border-radius: 20px; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .kband-glow { position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(34,197,94,0.14), transparent 65%); pointer-events: none; }
+        .kband-copy { position: relative; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px; min-width: 0; max-width: 620px; }
+        .kband-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: #15803D; }
+        .kband-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: kygoPulse 2s ease-out infinite; flex-shrink: 0; }
+        .kband-headline { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; color: #0F172A; }
+        .kband-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; flex: 0 1 auto; min-width: min(440px, 100%); }
+        @keyframes kygoPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+        /* The band stacks on its own width, not the viewport's: on Wix this
+           strip is sometimes laid out narrow inside a wide document, and a
+           viewport-only breakpoint leaves the buttons hanging off the card.
+           The media query stays as the fallback for browsers without
+           container queries. */
+        @media (max-width: 720px) {
+          .kband-inner { flex-direction: column; align-items: flex-start; gap: 22px; padding: 28px 24px; }
+          .kband-copy { flex: none; max-width: 100%; }
+          .kband-actions { flex: none; width: 100%; min-width: 0; flex-direction: column; justify-content: flex-start; }
+        }
+        @container (max-width: 720px) {
+          .kband-inner { flex-direction: column; align-items: flex-start; gap: 22px; padding: 28px 24px; }
+          .kband-copy { flex: none; max-width: 100%; }
+          .kband-actions { flex: none; width: 100%; min-width: 0; flex-direction: column; justify-content: flex-start; }
+        }
+        @media (prefers-reduced-motion: reduce) { .kband-dot { animation: none; } }
 
         /* EXAMPLES SECTION */
         .examples-section { margin-top: 32px; }
         .examples-title {
           font-size: 11px;
           font-weight: 700;
-          color: var(--gray-400);
+          color: #475569;
           text-transform: uppercase;
           letter-spacing: 2px;
           text-align: center;
@@ -927,7 +951,7 @@ class CaloriesInAnything extends HTMLElement {
         .example-card {
           background: white;
           border: 1px solid var(--gray-200);
-          border-radius: 16px;
+          border-radius: 20px;
           padding: 20px;
           text-align: center;
           transition: all 0.3s;
@@ -957,8 +981,8 @@ class CaloriesInAnything extends HTMLElement {
         .example-icon svg { width: 22px; height: 22px; stroke: currentColor; }
         .example-info { text-align: left; }
         .example-label { font-weight: 600; color: var(--dark); margin-bottom: 2px; font-size: 14px; }
-        .example-calories { color: var(--green-dark); font-weight: 700; font-size: 16px; }
-        .example-health { color: var(--gray-400); font-size: 11px; margin-top: 2px; }
+        .example-calories { color: #15803D; font-weight: 700; font-size: 16px; }
+        .example-health { color: #475569; font-size: 11px; margin-top: 2px; }
 
         /* FAQ SECTION */
         .faq-section { margin-top: 32px; }
@@ -994,7 +1018,7 @@ class CaloriesInAnything extends HTMLElement {
           -webkit-tap-highlight-color: transparent;
         }
         .faq-question:hover { background: var(--gray-50); }
-        .faq-arrow { color: var(--gray-400); transition: transform 0.3s; display: flex; flex-shrink: 0; }
+        .faq-arrow { color: #475569; transition: transform 0.3s; display: flex; flex-shrink: 0; }
         .faq-arrow.open { transform: rotate(180deg); }
         .faq-answer {
           padding: 0 16px 18px;
@@ -1002,7 +1026,7 @@ class CaloriesInAnything extends HTMLElement {
           font-size: 13px;
           line-height: 1.7;
         }
-        .faq-answer a { color: var(--green); text-decoration: none; font-weight: 500; }
+        .faq-answer a { color: #15803D; text-decoration: none; font-weight: 500; }
         .faq-answer a:hover { text-decoration: underline; }
 
         /* FOOTER */
@@ -1022,7 +1046,7 @@ class CaloriesInAnything extends HTMLElement {
           margin-bottom: 6px;
           font-size: 14px;
         }
-        .footer-brand:hover { color: var(--green); }
+        .footer-brand:hover { color: #15803D; }
         .footer-logo { height: 24px; }
         .footer-tagline { color: var(--gray-600); font-size: 12px; margin-bottom: 12px; }
         .footer-links {
@@ -1033,9 +1057,9 @@ class CaloriesInAnything extends HTMLElement {
           margin-bottom: 12px;
           flex-wrap: wrap;
         }
-        .footer-links a { color: var(--gray-400); text-decoration: none; }
+        .footer-links a { color: #475569; text-decoration: none; }
         .footer-links a:hover { color: var(--dark); }
-        .footer-copyright { color: var(--gray-400); font-size: 11px; }
+        .footer-copyright { color: #475569; font-size: 11px; }
 
         /* =============================================
            TABLET BREAKPOINT (min-width: 480px)
@@ -1085,25 +1109,24 @@ class CaloriesInAnything extends HTMLElement {
           .header { padding: 14px 24px; }
           .logo { font-size: 18px; gap: 12px; }
           .logo-img { height: 36px; }
-          .header-link { font-size: 14px; gap: 6px; }
           .main { padding: 48px 24px; }
           .hero { margin-bottom: 40px; }
           .hero h1 { font-size: 40px; letter-spacing: -1px; margin-bottom: 16px; }
           .hero p { font-size: 18px; }
-          .card { border-radius: 24px; }
+          .card { border-radius: 20px; }
           .upload-section { padding: 48px; }
           .upload-zone { padding: 56px 32px; border-radius: 20px; }
           .upload-zone:hover { transform: translateY(-2px); }
-          .upload-icon { width: 80px; height: 80px; border-radius: 24px; margin-bottom: 24px; }
+          .upload-icon { width: 80px; height: 80px; border-radius: 20px; margin-bottom: 24px; }
           .upload-icon svg { width: 36px; height: 36px; }
           .upload-text { font-size: 22px; margin-bottom: 8px; }
           .upload-hint { font-size: 15px; margin-bottom: 28px; }
           .upload-formats { font-size: 13px; margin-top: 24px; }
-          .btn { padding: 14px 28px; border-radius: 14px; font-size: 15px; gap: 10px; }
+          .btn { padding: 14px 28px; border-radius: 12px; font-size: 15px; gap: 10px; }
           .result-compact { padding: 32px; }
           .result-share-btn { top: 24px; right: 24px; }
           .result-top-row { gap: 16px; margin-bottom: 20px; padding-right: 48px; }
-          .result-img { width: 72px; height: 72px; border-radius: 16px; }
+          .result-img { width: 72px; height: 72px; border-radius: 20px; }
           .result-item-name { font-size: 20px; margin-bottom: 4px; }
           .result-intro-text { font-size: 13px; }
           .result-calories-row { padding: 16px 20px; margin-bottom: 16px; }
@@ -1125,7 +1148,7 @@ class CaloriesInAnything extends HTMLElement {
           .error-box { border-radius: 20px; padding: 48px; margin: 32px; }
           .error-text { font-size: 18px; margin-bottom: 8px; }
           .error-hint { font-size: 15px; margin-bottom: 24px; }
-          .cta-section { border-radius: 24px; padding: 44px 32px; margin-top: 48px; }
+          .cta-section { border-radius: 20px; padding: 44px 32px; margin-top: 48px; }
           .cta-icon { width: 64px; height: 64px; border-radius: 20px; margin-bottom: 24px; }
           .cta-section h2 { font-size: 28px; margin-bottom: 12px; }
           .cta-section > .cta-section-content > p { font-size: 16px; margin-bottom: 32px; }
@@ -1134,12 +1157,12 @@ class CaloriesInAnything extends HTMLElement {
           .examples-title { margin-bottom: 24px; }
           .example-card { border-radius: 20px; padding: 28px; }
           .example-card:hover { transform: translateY(-4px); }
-          .example-icon { width: 56px; height: 56px; border-radius: 16px; }
+          .example-icon { width: 56px; height: 56px; border-radius: 20px; }
           .example-icon svg { width: 26px; height: 26px; }
           .faq-section { margin-top: 48px; }
           .faq-title { font-size: 28px; margin-bottom: 28px; }
           .faq-list { gap: 12px; }
-          .faq-item { border-radius: 16px; }
+          .faq-item { border-radius: 20px; }
           .faq-question { padding: 24px; font-size: 16px; gap: 16px; }
           .faq-answer { padding: 0 24px 24px; font-size: 15px; }
           .footer { margin-top: 48px; padding-top: 32px; }
@@ -1198,13 +1221,13 @@ class CaloriesInAnything extends HTMLElement {
       <div class="calories-app">
         <header class="header">
           <div class="header-inner">
-            <a href="https://kygo.app" class="logo" target="_blank">
+            <a href="https://www.kygo.app" class="logo" target="_blank">
               <img src="${this.logoUrl}" alt="Kygo" class="logo-img" />
               Food Scanner
             </a>
-            <a href="https://kygo.app" class="header-link" target="_blank">
-              Get Kygo App ${Icons.arrowRight}
-            </a>
+            <div class="nav-cta-group">
+              <kygo-cta mini slug="calories-subnav" surface="tool"></kygo-cta>
+            </div>
           </div>
         </header>
 
@@ -1229,9 +1252,26 @@ class CaloriesInAnything extends HTMLElement {
           </div>
           ${!this.result && !this.error && !this.analyzing && remaining <= 5 ? `
             <div class="rate-notice">
-              ${Icons.zap} ${remaining} free scan${remaining !== 1 ? 's' : ''} remaining today. <a href="https://kygo.app" target="_blank">Get unlimited with Kygo app</a>
+              ${Icons.zap} ${remaining} free scan${remaining !== 1 ? 's' : ''} remaining today. <a href="https://www.kygo.app" target="_blank">Get unlimited with Kygo app</a>
             </div>
           ` : ''}
+
+          <!-- Early contextual CTA -->
+          <div class="kband animate-on-scroll">
+            <div class="kband-inner">
+              <div class="kband-glow"></div>
+              <div class="kband-copy">
+                <span class="kband-eyebrow"><span class="kband-dot"></span>From guessing to knowing</span>
+                <h2 class="kband-headline">Calorie counts are estimates. Kygo helps you log what you eat in seconds and see how it affects your sleep, energy, and recovery.</h2>
+              </div>
+              <div class="kband-actions">
+                <kygo-cta compact slug="calories-early" surface="tool"
+                  note="7-day free trial, then $49.99/year. Cancel anytime."></kygo-cta>
+              </div>
+            </div>
+          </div>
+
+          <kygo-inline-subscribe source="tool-calories-in-anything" variant="comparison"></kygo-inline-subscribe>
 
           <div class="cta-section animate-on-scroll">
             <div class="cta-section-content">
@@ -1239,18 +1279,12 @@ class CaloriesInAnything extends HTMLElement {
               <h2>Go beyond calories. See cause and effect.</h2>
               <p>Kygo connects your meals with sleep, HRV, and recovery data from Oura, Fitbit, Garmin & Apple Watch to reveal which foods help you perform best.</p>
               <div class="cta-buttons">
-                <a href="https://apps.apple.com/us/app/kygo-nutrition-wearables/id6749870589" class="cta-btn-white" target="_blank">
-                  ${Icons.apple}
-                  Download Free on iOS
-                </a>
-                <a href="https://kygo.app/android" target="_blank" rel="noopener" class="cta-android" data-action="android-download">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 2.246a.75.75 0 0 0-1.046 0l-1.817 1.818a8.212 8.212 0 0 0-5.32 0L7.523 2.246a.75.75 0 1 0-1.046 1.078L8.088 4.92A8.25 8.25 0 0 0 3.75 12v.75a8.25 8.25 0 0 0 16.5 0V12a8.25 8.25 0 0 0-4.338-7.08l1.611-1.596a.75.75 0 0 0 0-1.078zM9 10.5a1.125 1.125 0 1 1 0 2.25 1.125 1.125 0 0 1 0-2.25zm6 0a1.125 1.125 0 1 1 0 2.25 1.125 1.125 0 0 1 0-2.25z"/></svg>
-                  Download for Android
-                </a>
+                <kygo-cta theme="dark" slug="calories-footer" surface="tool"
+                  note="7-day free trial, then $49.99/year. Cancel anytime."></kygo-cta>
               </div>
               <div class="cta-features">
-                <span class="cta-feature"><span class="cta-check">${Icons.check}</span> Free forever plan</span>
-                <span class="cta-feature"><span class="cta-check">${Icons.check}</span> Syncs with 4+ wearables</span>
+                <span class="cta-feature"><span class="cta-check">${Icons.check}</span> 7-day free trial</span>
+                <span class="cta-feature"><span class="cta-check">${Icons.check}</span> Syncs with 7 wearables</span>
                 <span class="cta-feature"><span class="cta-check">${Icons.check}</span> AI food logging</span>
               </div>
             </div>
@@ -1292,22 +1326,22 @@ class CaloriesInAnything extends HTMLElement {
               ${this.renderFaqItem(0, "How accurate are the nutrition estimates?", "Our AI identifies ingredients and estimates portion sizes using visual analysis. Results are reliable for everyday tracking and meal awareness. For clinical dietary planning, we recommend pairing this with a registered dietitian. Accuracy improves with well-lit, overhead photos of plated meals.")}
               ${this.renderFaqItem(1, "What info does each scan include?", "Every scan returns calories, six macronutrients (protein, carbs, fat, fiber, sugar, sodium), a 1\u201310 health score, key vitamins and minerals with % daily value, dietary tags like <strong>High Protein</strong> or <strong>Heart Healthy</strong>, and actionable health insights specific to that food.")}
               ${this.renderFaqItem(2, "What photo formats are supported?", "JPG, PNG, WebP, and HEIC (iPhone photos). You can upload from your camera roll, take a photo directly, or drag and drop. Images are compressed client-side before analysis\u2014your original photo never leaves your device.")}
-              ${this.renderFaqItem(3, "How does this connect to the Kygo app?", "This scanner gives you instant one-off nutrition checks. The <a href=\"https://kygo.app\" target=\"_blank\">Kygo app</a> takes it further\u2014log meals daily and connect your wearable (Oura, Apple Watch, Fitbit, Garmin, Whoop, or Health Connect) to discover how specific foods affect your sleep, HRV, energy, and recovery over time.")}
-              ${this.renderFaqItem(4, "Is there a daily limit?", "You get ${this.dailyLimit} free scans per day with no sign-up required. The Kygo app includes unlimited AI-powered food logging along with wearable correlations and a free forever plan.")}
+              ${this.renderFaqItem(3, "How does this connect to the Kygo app?", "This scanner gives you instant one-off nutrition checks. The <a href=\"https://www.kygo.app\" target=\"_blank\">Kygo app</a> takes it further\u2014log meals daily and connect your wearable (Oura, Apple Watch, Fitbit, Garmin, Whoop, or Health Connect) to discover how specific foods affect your sleep, HRV, energy, and recovery over time.")}
+              ${this.renderFaqItem(4, "Is there a daily limit?", `You get ${this.dailyLimit} free scans per day with no sign-up required. The Kygo app includes unlimited AI-powered food logging and wearable correlations. Try it free for 7 days.`)}
               ${this.renderFaqItem(5, "What if I scan something that isn't food?", "The AI will detect non-food items and let you know. You'll see a notice that the image doesn't appear to be food, along with a prompt to try again with a meal photo.")}
             </div>
           </div>
 
           <footer class="footer">
-            <a href="https://kygo.app" class="footer-brand" target="_blank">
+            <a href="https://www.kygo.app" class="footer-brand" target="_blank">
               <img src="${this.logoUrl}" alt="Kygo Health" class="footer-logo" />
               Kygo Health
             </a>
             <p class="footer-tagline">Stop Guessing. Start Knowing.</p>
             <div class="footer-links">
-              <a href="https://kygo.app" target="_blank">Kygo App</a>
-              <a href="https://kygo.app/privacy" target="_blank">Privacy</a>
-              <a href="https://kygo.app/terms" target="_blank">Terms</a>
+              <a href="https://www.kygo.app" target="_blank">Kygo App</a>
+              <a href="https://www.kygo.app/privacy-policy" target="_blank">Privacy</a>
+              <a href="https://www.kygo.app/terms-conditions" target="_blank">Terms</a>
             </div>
             <p class="footer-copyright">&copy; ${new Date().getFullYear()} Kygo Health LLC</p>
           </footer>
@@ -1326,10 +1360,10 @@ class CaloriesInAnything extends HTMLElement {
           <p class="upload-text">Snap or upload your meal</p>
           <p class="upload-hint">Take a photo or drag and drop to get instant nutrition info</p>
           <div class="btn-row">
-            <button class="btn btn-primary" id="uploadBtn">
+            <button class="btn btn-primary" id="uploadBtn" data-tool-control="photo-upload" data-tool-value="upload">
               <span class="btn-icon">${Icons.upload}</span> Upload Photo
             </button>
-            <button class="btn btn-secondary" id="cameraBtn">
+            <button class="btn btn-secondary" id="cameraBtn" data-tool-control="photo-upload" data-tool-value="camera">
               <span class="btn-icon">${Icons.camera}</span> Take Photo
             </button>
           </div>
@@ -1360,7 +1394,7 @@ class CaloriesInAnything extends HTMLElement {
         <div class="error-icon">${Icons.alertTriangle}</div>
         <p class="error-text">${this.error}</p>
         <p class="error-hint">Let's try that again</p>
-        <button class="btn btn-primary" id="retryBtn">Try Again</button>
+        <button class="btn btn-primary" id="retryBtn" data-tool-control="scan-reset" data-tool-value="retry">Try Again</button>
       </div>
     `;
   }
@@ -1380,7 +1414,7 @@ class CaloriesInAnything extends HTMLElement {
 
     return `
       <div class="result-compact">
-        <button class="result-share-btn" id="shareBtn" title="Share result">${Icons.share}</button>
+        <button class="result-share-btn" id="shareBtn" data-tool-control="share" data-tool-value="scan-result" title="Share result">${Icons.share}</button>
 
         <div class="result-top-row">
           ${this.uploadedImageData ? `<img src="${this.uploadedImageData}" alt="${r.item}" class="result-img" />` : ''}
@@ -1468,7 +1502,7 @@ class CaloriesInAnything extends HTMLElement {
           <p class="result-verdict-text">${r.verdict}</p>
         </div>
 
-        <button class="btn result-action-btn" id="resetBtn">
+        <button class="btn result-action-btn" id="resetBtn" data-tool-control="scan-reset" data-tool-value="new-scan">
           <span class="btn-icon">${Icons.refresh}</span> Scan Another Food
         </button>
       </div>
@@ -1569,9 +1603,17 @@ class CaloriesInAnything extends HTMLElement {
       ['dragleave', 'drop'].forEach(evt => {
         dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.remove('drag-over'); });
       });
+      // GA4 tool_interaction for the two upload paths that are not a declared
+      // button: a drop, and a click on the zone itself (not the file input's
+      // own click that the buttons trigger).
+      const trackUpload = (value) => {
+        const kt = window.KygoTrack;
+        if (kt && kt.toolInteraction) kt.toolInteraction({ tool: 'calories-in-anything', control: 'photo-upload', value, action: 'click' });
+      };
       dropZone.addEventListener('drop', (e) => {
         const file = e.dataTransfer.files[0];
         if (!file) return;
+        trackUpload('drop');
         const validation = this.validateFile(file);
         if (!validation.valid) { this.handleError(validation.error); return; }
         this.analyzing = true;
@@ -1580,6 +1622,7 @@ class CaloriesInAnything extends HTMLElement {
       });
       dropZone.addEventListener('click', (e) => {
         if (e.target.closest('.btn')) return;
+        if (e.target.tagName !== 'INPUT') trackUpload('zone');
         if (fileInput) fileInput.click();
       });
     }
@@ -1612,7 +1655,7 @@ class CaloriesInAnything extends HTMLElement {
         'description': 'Free AI-powered food scanner by Kygo Health. Take a photo of any meal and get instant calorie counts, macronutrient breakdown (protein, carbs, fat, fiber), and full micronutrient analysis. Powered by advanced image recognition trained on 5+ million foods from the USDA FoodData Central database.',
         'applicationCategory': 'HealthApplication',
         'operatingSystem': 'Web',
-        'url': 'https://www.kygo.app/food-scanner',
+        'url': 'https://www.kygo.app/tools/calories-in-anything',
         'datePublished': '2026-01-15',
         'dateModified': '2026-03-18',
         'softwareVersion': '1.0',
@@ -1628,7 +1671,7 @@ class CaloriesInAnything extends HTMLElement {
       script.type = 'application/ld+json';
       script.setAttribute('data-kygo-food-scanner-ld', '');
       script.textContent = JSON.stringify(ld);
-      document.head.appendChild(script);
+      __kygoAppendLdOnce(script);
     }
 
     if (!document.querySelector('script[data-kygo-food-scanner-faq]')) {
@@ -1657,7 +1700,7 @@ class CaloriesInAnything extends HTMLElement {
       faqScript.type = 'application/ld+json';
       faqScript.setAttribute('data-kygo-food-scanner-faq', '');
       faqScript.textContent = JSON.stringify(faqLd);
-      document.head.appendChild(faqScript);
+      __kygoAppendLdOnce(faqScript);
     }
   }
 }
