@@ -56,7 +56,7 @@ Every content component implements `_injectStructuredData()`, called once from
 | `kygo-sensor-comparison.js` | `data-kygo-sensor-comparison-ld` | WebApplication, FAQPage, BreadcrumbList, Offer, Organization |
 | `kygo-oura-ring-comparison.js` | `data-kygo-oura-ld` | WebApplication, FAQPage, BreadcrumbList, Offer, Organization |
 | `kygo-fitbit-air-vs-whoop.js` | `data-kygo-fitbitair-whoop-ld` | WebApplication, FAQPage, BreadcrumbList, Offer, Organization |
-| `kygo-help-center.js` (`kygo-faq-section`, /faq) | — | **none** (FAQPage intentionally site-level). Source of truth: `seo/faq-page-jsonld.json`, written by `scripts/sync-help.mjs`: one block per line, 23 questions in 2 blocks. `FAQ-Rewrite-2026-09-11.*` is the old version. |
+| `kygo-help-center.js` (`kygo-faq-section`, /faq) | — | **none** (FAQPage intentionally site-level). Source of truth: `seo/faq-page-jsonld.json`, written by `scripts/sync-help.mjs`: one block per line, 26 questions. Live as: 25 questions in 2 tags in the Wix SEO panel of /faq, and `about-refer` in a tag at the end of the "GEO Static FAQ" embed (added 2026-12-31 through the Wix connector, so no editor publish was needed). Pasting every block into the SEO panel? Remove that tag from the embed, so no question is there twice. `FAQ-Rewrite-2026-09-11.*` is the old version. |
 | `kygo-help-center.js` (`kygo-help-center`, /help) | `data-kygo-help-ld` | WebPage, BreadcrumbList *(no FAQPage: that type belongs to /faq)* |
 | `kygo-referral.js` (`kygo-refer`, `kygo-creators`, `kygo-referral-terms`) | `data-<tag>-ld` | WebPage, BreadcrumbList |
 | `kygo-cta.js` | — | **none** (shared CTA element; the homepage `SoftwareApplication` + `WebApplication` graph in the Wix head covers the platforms) |

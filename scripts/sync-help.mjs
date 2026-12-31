@@ -6,7 +6,7 @@
  *   node scripts/sync-help.mjs <app repo>
  *
  * Writes: the HELP:START..HELP:END block (picture guides, icons), assets/help/*.jpg and
- * seo/faq-page-jsonld.json (one FAQPage block per line; paste each into the Wix SEO panel of /faq).
+ * seo/faq-page-jsonld.json (one FAQPage block per line, for /faq: see docs/schemas-and-tracking.md for where each question is live).
  * Guides in scripts/help-held.mjs keep the released app's wording until the next update is out.
  * Guides only the website has are in scripts/help-extra.mjs.
  * Stops if a link is broken or an answer breaks a copy rule. Needs the network for the icons.
@@ -95,7 +95,7 @@ fs.writeFileSync(file, src.replace(old, () => `/* HELP:START (written by scripts
 
 // ── FAQPage JSON-LD for Wix, split because Wix caps a script tag at 4,096 bytes ──
 const text = a => a.replace(/\[(.+?)\]\((.+?)\)/g, '$1 ($2)').replace(/\*\*/g, '').replace(/^- /, '')
-  .replace(/([^.!?:])\n+(- )?/g, '$1. ').replace(/\n+(- )?/g, ' ');
+  .replace(/([^.!?:\n])\n+(- )?/g, '$1. ').replace(/\n+(- )?/g, ' ');
 const page = qs => JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs });
 const blocks = [[]];
 ABOUT.flatMap(t => t.questions).forEach(q => {
